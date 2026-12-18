@@ -29,6 +29,7 @@ const COLUMN_MAP = {
 };
 
 const BATCH_LIMIT = 500;
+document.getElementById("batch-limit").textContent = String(BATCH_LIMIT);
 
 /* ── Helpers ─────────────────────────────────────────────────────── */
 const _URL_RE      = /^https?:\/\/[^\s]+$/;
@@ -101,7 +102,7 @@ function hideSpinner() {
 /* ── Read settings from the UI ───────────────────────────────────── */
 function getSettings() {
   return {
-    ecl:    document.getElementById("opt-ecl").value,
+    ecl:    document.querySelector("input[name='opt-ecl']:checked").value,
     scale:  Math.min(20, Math.max(2, parseInt(document.getElementById("opt-scale").value, 10) || 8)),
     format: document.querySelector("input[name='opt-fmt']:checked").value,
     logoSize: Number(document.getElementById("opt-logo-size").value),
@@ -138,7 +139,7 @@ function clearResults() {
   results.length = 0;
   limitWarned = false;
   document.getElementById("results-grid").innerHTML = "";
-  document.getElementById("toolbar").classList.remove("visible");
+  updateBatchControls();
 }
 
 function renderCard(filename, qr) {
@@ -167,14 +168,12 @@ function renderCard(filename, qr) {
 
 const zipLabel = () => tr("全部下載 (ZIP)", "Download all (ZIP)");
 
-function updateToolbar() {
-  const toolbar = document.getElementById("toolbar");
+function updateBatchControls() {
   const zipBtn  = document.getElementById("zip-btn");
   const dlBtn   = document.getElementById("single-dl-btn");
   const n       = results.length;
 
-  toolbar.classList.toggle("visible", n > 0);
-  document.getElementById("count-label").textContent = tr(`已產生 ${n} 張`, `${n} QR code${n === 1 ? "" : "s"} ready`);
+  document.getElementById("count-label").textContent = String(n);
   document.getElementById("zip-label").textContent = zipLabel();
   document.getElementById("label-btn").disabled = n === 0;
   document.getElementById("batch-empty").hidden = n > 0;
@@ -197,7 +196,7 @@ async function addResult(filename, data) {
   const qr = makeQr(data);
   results.push({ filename, qr });
   renderCard(filename, qr);
-  updateToolbar();
+  updateBatchControls();
   // Let the page repaint during large batches.
   if (results.length % 25 === 0) await new Promise(resolve => setTimeout(resolve));
 }
@@ -539,7 +538,7 @@ async function runBatch(work) {
   showSpinner();
   await work();
   hideSpinner();
-  updateToolbar();
+  updateBatchControls();
   updateScaleHint();
   if (results.length === 0) {
     logWarn(tr("沒有產生任何 QR Code，請確認內容或檔案格式", "No QR codes were created. Check the content or file format"));
@@ -668,6 +667,7 @@ function renderQuick() {
   stageEmpty.textContent = emptyMessage();
   stageEmpty.hidden = false;
 
+  qiFont.disabled = !qiCaption.value.trim();
   const fontState = data && qiCaption.value.trim() ? QRPrint.prepareCaptionFont(qiFont.value, renderQuick) : "ready";
   if (fontState === "loading") {
     stageEmpty.textContent = tr("正在下載字型，只有第一次需要…", "Downloading the font. This only happens once…");
@@ -704,7 +704,8 @@ function updateScaleHint() {
   const chosen = document.querySelector("input[name='opt-size']:checked");
   if (chosen.value !== "custom" || radio) (radio || document.querySelector("input[name='opt-size'][value='custom']")).checked = true;
   if (!radio) document.getElementById("opt-scale-row").hidden = false;
-  const qr = quickQr || results[0]?.qr;
+  const batch = QRTabs.current() === "batch";
+  const qr = batch ? results[0]?.qr : quickQr;
   const { scale, format } = getSettings();
   const typed = document.getElementById("opt-scale").value.trim();
   const notes = [];
@@ -718,7 +719,9 @@ function updateScaleHint() {
     } else {
       notes.push(tr(`下載尺寸 ${width} × ${height} px`, `Download size ${width} × ${height} px`));
     }
-    const shown = stage.querySelector("canvas, img")?.getBoundingClientRect().width;
+    const shown = batch
+      ? document.querySelector("#results-grid .qr-canvas-wrap")?.getBoundingClientRect().width
+      : stage.querySelector("canvas, img")?.getBoundingClientRect().width;
     if (shown && shown < width - 1) notes.push(tr("預覽已縮小顯示", "Shown smaller here"));
   }
   if (typed !== String(scale)) notes.unshift(tr(`已改用 ${scale}，範圍是 2 到 20`, `Using ${scale}, since the range is 2 to 20`));
@@ -963,6 +966,17 @@ document.getElementById("qp-sheet-btn").addEventListener("click", () => {
 /* ── Shared settings ─────────────────────────────────────────────── */
 const settingsNode = document.getElementById("qr-settings");
 const settingsNodes = document.querySelectorAll("[data-slot]");
+const styleSections = settingsNode.querySelectorAll("input[name='qr-style-section']");
+const stylePanes = settingsNode.querySelectorAll("[data-style-pane]");
+
+function selectStyleSection(section) {
+  for (const input of styleSections) input.checked = input.value === section;
+  for (const pane of stylePanes) pane.hidden = pane.dataset.stylePane !== section;
+}
+
+settingsNode.addEventListener("change", (event) => {
+  if (event.target.name === "qr-style-section") selectStyleSection(event.target.value);
+});
 
 function updateFormatHint() {
   const hints = {
@@ -976,9 +990,10 @@ function updateFormatHint() {
 
 let settingsTimer = null;
 for (const node of settingsNodes) {
-  node.addEventListener("input", () => {
-    updateFormatHint();
-    updateStepSummaries();
+  node.addEventListener("input", (event) => {
+    const control = event.target;
+    if (control.name === "qr-style-section" || control.type === "file" || control === qiCaption || control === qiFont) return;
+    if (node.dataset.slot === "format") updateFormatHint();
     clearTimeout(settingsTimer);
     settingsTimer = setTimeout(() => {
       renderQuick();
@@ -994,6 +1009,10 @@ document.addEventListener("qrtabchange", (e) => {
     node.hidden = !slot;
     if (slot) slot.appendChild(node);
   }
+  const captionChoice = document.getElementById("qr-caption-choice");
+  captionChoice.hidden = e.detail !== "generate";
+  const activeStyle = settingsNode.querySelector("input[name='qr-style-section']:checked");
+  if (e.detail === "batch" && activeStyle.value === "caption") selectStyleSection("colors");
   updateScaleHint();
 });
 
@@ -1011,16 +1030,6 @@ document.getElementById("qr-output-settings").addEventListener("change", (e) => 
   scaleInput.value = e.target.value;
   scaleInput.dispatchEvent(new Event("input", { bubbles: true }));
 });
-
-// A collapsed step still says what it holds.
-function updateStepSummaries() {
-  const parts = [`${foregroundInput.value.toUpperCase()}／${backgroundInput.value.toUpperCase()}`];
-  if (!document.getElementById("logo-chosen").hidden) parts.push("Logo");
-  if (qiCaption.value.trim()) parts.push(tr("下方文字", "text below"));
-  for (const node of document.querySelectorAll(".style-summary")) node.textContent = parts.join(" · ");
-  const level = document.getElementById("opt-ecl").value;
-  for (const node of document.querySelectorAll(".advanced-summary")) node.textContent = tr(`容錯能力 ${level}`, `Error correction ${level}`);
-}
 
 /* Reads each new code back, so colors, logos and long content can't quietly break it. */
 let scanCheck = 0;
@@ -1054,7 +1063,7 @@ document.addEventListener("qrlangchange", () => {
   updateTypeFields();
   updateFormatHint();
   renderQuick();
-  if (results.length > 0) updateToolbar();
+  if (results.length > 0) updateBatchControls();
 });
 
 /* ── Single-result direct download button ────────────────────────── */
@@ -1099,6 +1108,17 @@ renderQuick();
 /* ── Colors ──────────────────────────────────────────────────────── */
 const foregroundInput = document.getElementById("opt-foreground");
 const backgroundInput = document.getElementById("opt-background");
+const colorPresets = settingsNode.querySelectorAll(".color-preset");
+
+for (const button of colorPresets) {
+  button.style.setProperty("--preset-code", button.dataset.code);
+  button.style.setProperty("--preset-background", button.dataset.background);
+  button.addEventListener("click", () => {
+    foregroundInput.value = button.dataset.code;
+    backgroundInput.value = button.dataset.background;
+    foregroundInput.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
 
 function luminance(hex) {
   const channel = (start) => {
@@ -1142,9 +1162,13 @@ for (const group of COLOR_SWATCHES) {
 }
 
 function updateColorDetails() {
-  if (typeof updateStepSummaries === "function") updateStepSummaries();
-  document.getElementById("opt-foreground-hex").textContent = foregroundInput.value.toUpperCase();
-  document.getElementById("opt-background-hex").textContent = backgroundInput.value.toUpperCase();
+  const foreground = foregroundInput.value.toUpperCase();
+  const background = backgroundInput.value.toUpperCase();
+  document.getElementById("opt-foreground-hex").textContent = foreground;
+  document.getElementById("opt-background-hex").textContent = background;
+  for (const button of colorPresets) {
+    button.setAttribute("aria-pressed", String(button.dataset.code === foreground && button.dataset.background === background));
+  }
   for (const group of COLOR_SWATCHES) {
     const current = group.input.value.toUpperCase();
     for (const button of group.buttons) {
@@ -1170,34 +1194,39 @@ function updateColorDetails() {
   warning.hidden = !warning.textContent;
 }
 
-settingsNode.addEventListener("input", updateColorDetails);
-qiCaption.addEventListener("input", updateStepSummaries);
+foregroundInput.addEventListener("input", updateColorDetails);
+backgroundInput.addEventListener("input", updateColorDetails);
 document.addEventListener("qrlangchange", updateColorDetails);
 updateColorDetails();
 
 /* ── Logo ────────────────────────────────────────────────────────── */
 const logoInput = document.getElementById("opt-logo");
+const logoPick = document.getElementById("logo-pick");
+const logoChange = document.getElementById("logo-change");
 const logoStatus = document.getElementById("logo-status");
-const eclSelect = document.getElementById("opt-ecl");
+const eclOptions = document.getElementById("opt-ecl");
 let logoRun = 0;
 let logoPreviewUrl = "";
 let eclBeforeLogo = "";
 
-// A logo always uses level H, so the menu says so and the earlier choice returns with its removal.
+// A logo uses level H. Keep the previous choice for when the logo is removed.
 function showLogo(file) {
-  document.getElementById("logo-pick").hidden = Boolean(file);
+  const moveFocus = Boolean(file) && document.activeElement === logoPick;
+  logoPick.hidden = Boolean(file);
   document.getElementById("logo-chosen").hidden = !file;
   document.getElementById("logo-hint").hidden = !file;
+  document.getElementById("qr-correction-logo").hidden = !file;
   document.getElementById("logo-size-row").hidden = !file;
   URL.revokeObjectURL(logoPreviewUrl);
   logoPreviewUrl = file ? URL.createObjectURL(file) : "";
   document.getElementById("logo-preview").src = logoPreviewUrl;
   document.getElementById("logo-name").textContent = file ? file.name : "";
-  if (file && !eclSelect.disabled) eclBeforeLogo = eclSelect.value;
-  if (!file && eclSelect.disabled) eclSelect.value = eclBeforeLogo;
-  if (file) eclSelect.value = "H";
-  eclSelect.disabled = Boolean(file);
-  updateStepSummaries();
+  if (file && !eclOptions.disabled) eclBeforeLogo = eclOptions.querySelector(":checked").value;
+  if (file || eclOptions.disabled) {
+    eclOptions.querySelector(`input[value="${file ? "H" : eclBeforeLogo}"]`).checked = true;
+  }
+  eclOptions.disabled = Boolean(file);
+  if (moveFocus) logoChange.focus();
 }
 
 // Tested up to this limit: beyond 28% of the code's width, short links stop scanning.
@@ -1213,6 +1242,8 @@ function rebuildAfterLogo() {
   if (results.length && lastBatchRun) lastBatchRun();
 }
 
+logoPick.addEventListener("click", () => logoInput.click());
+logoChange.addEventListener("click", () => logoInput.click());
 logoInput.addEventListener("change", async () => {
   const file = logoInput.files[0];
   if (!file) return;
@@ -1236,5 +1267,5 @@ document.getElementById("logo-clear").addEventListener("click", async () => {
   logoStatus.textContent = "";
   showLogo(null);
   rebuildAfterLogo();
-  logoInput.focus();
+  logoPick.focus();
 });
