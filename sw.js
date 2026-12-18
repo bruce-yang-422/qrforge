@@ -1,7 +1,7 @@
 /* Bump VERSION whenever a precached file changes, and match it in the ?v= of
    the js/ and css/ addresses in index.html, so CDNs can't serve older copies. Updates activate once all
    existing app windows close, keeping each session on a consistent version. */
-const VERSION = 'v44';
+const VERSION = 'v45';
 const CACHE_PREFIX = `qrforge-${self.registration.scope}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 // Large and rarely needed, so kept from first use and across app versions.
@@ -17,6 +17,16 @@ const ASSETS = [
   'js/share-target.js',
   'js/pwa.js',
   'js/i18n.js',
+  'locales/zh-TW.js',
+  'locales/en.js',
+  'locales/ja.js',
+  'locales/ko.js',
+  'locales/zh-CN.js',
+  'locales/de.js',
+  'locales/fr.js',
+  'locales/es.js',
+  'locales/pt-BR.js',
+  'locales/pt-PT.js',
   'js/print.js',
   'js/share.js',
   'js/tabs.js',
@@ -100,6 +110,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   // Cache only application files, never uploaded data or unrelated origin paths.
   url.search = '';
+  url.hash = '';
   if (url.href.startsWith(FONTS_URL)) {
     event.respondWith((async () => {
       const cache = await caches.open(FONT_CACHE);
@@ -115,6 +126,11 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(url.href);
-    return cached || fetch(event.request);
+    if (!cached) return fetch(event.request);
+    // The share redirect carries its entry ID in the URL, independent of the cached page.
+    if (url.href === APP_URL || url.href === new URL('index.html', APP_URL).href) {
+      return new Response(cached.body, { status: cached.status, headers: cached.headers });
+    }
+    return cached;
   })());
 });

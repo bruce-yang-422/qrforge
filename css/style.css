@@ -290,7 +290,8 @@ textarea { padding: .55rem .75rem; resize: vertical; }
 }
 .segmented input:focus-visible + span { outline: 3px solid #93c5fd; }
 .format-row { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); align-items: center; gap: .5rem; }
-.format-row .field-label { white-space: nowrap; }
+.format-row .segmented { flex-wrap: wrap; }
+.format-row .field-label { overflow-wrap: anywhere; }
 
 /* ── Collapsible sections ──────────────────────────────── */
 .more { margin-top: .9rem; }
@@ -520,6 +521,10 @@ textarea { padding: .55rem .75rem; resize: vertical; }
 .log-err { color: var(--bad); }
 .log-info { color: var(--muted); }
 .log-warn { color: var(--warn); }
+.log-ok::before { content: "✓ "; }
+.log-err::before { content: "✗ "; }
+.log-info::before { content: "ℹ "; }
+.log-warn::before { content: "⚠ "; }
 #results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; }
 .qr-card {
   display: flex;
@@ -717,9 +722,6 @@ body.camera-open { overflow: hidden; }
   .spin-ring { animation-duration: 2s; }
 }
 
-/* Keep content types usable on narrow screens. */
-[role="radiogroup"][data-i18n-label="內容類型|Content type"] { flex-wrap: wrap; }
-[role="radiogroup"][data-i18n-label="內容類型|Content type"] label { flex: 1 0 22%; }
 
 /* ══ Bento workspace ═════════════════════════════════════ */
 :root {
@@ -800,6 +802,13 @@ main { margin-top: var(--grid-gap); }
 .brand p { font-size: .75rem; margin-top: .125rem; }
 .header-actions { gap: .5rem; }
 .header-actions .btn { padding: 0 .875rem; border-radius: var(--control-r); font-size: .75rem; font-weight: 650; }
+.header-actions #language-select {
+  width: auto;
+  max-width: 100%;
+  border-color: var(--line);
+  background-color: var(--surface);
+  font-size: .8125rem;
+}
 #install-btn { background: var(--brand-soft); color: var(--brand-dark); }
 #pwa-status { font-size: .75rem; color: var(--muted); }
 #pwa-status:empty { display: none; }
@@ -827,6 +836,7 @@ main { margin-top: var(--grid-gap); }
   color: var(--text);
   font-weight: 650;
 }
+.tabs button span { min-width: 0; overflow-wrap: anywhere; }
 .tabs button:hover { border-color: var(--brand); }
 .tabs button[aria-selected="true"] {
   border-color: #bfdbfe;
@@ -882,8 +892,17 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .segmented span { height: 30px; border-radius: var(--inner-r); font-size: .75rem; font-weight: 500; color: var(--text); }
 .segmented label:hover input:not(:checked) + span { color: var(--ink); }
 .segmented input:checked + span { background: #fff; color: var(--brand-dark); font-weight: 650; box-shadow: var(--thumb-shadow); }
-[role="radiogroup"][data-i18n-label="內容類型|Content type"] { flex-wrap: nowrap; }
-[role="radiogroup"][data-i18n-label="內容類型|Content type"] label { flex: 1 1 0; min-width: 0; }
+.content-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.content-types label { min-width: 0; }
+.content-types span, .customizer-nav span {
+  height: auto;
+  min-height: var(--control-h-sm);
+  padding: .25rem;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.btn { white-space: normal; }
 
 /* Format and size: a label on the left and a full-width tab switch on the right */
 .format-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; gap: .5rem; }
@@ -1133,8 +1152,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   .swatch { width: 100%; max-width: 32px; height: auto; aspect-ratio: 1; }
   .pair-row { gap: 0; }
   .field { margin-top: .875rem; }
-  [role="radiogroup"][data-i18n-label="內容類型|Content type"] { flex-wrap: wrap; }
-  [role="radiogroup"][data-i18n-label="內容類型|Content type"] label { flex: 1 0 24%; }
+  .header-actions #language-select { font-size: 1rem; }
+  .content-types span, .customizer-nav span { height: auto; }
   .batch-inputs { grid-template-columns: minmax(0, 1fr); }
   .dock { border-top: 1px solid var(--field-line); background: rgba(255, 255, 255, .85); box-shadow: none; -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
   .dock-preview { border: 1px solid var(--field-line); border-radius: var(--inner-r); background: #fff; box-shadow: none; }

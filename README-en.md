@@ -19,7 +19,7 @@ QRForge is a browser app for creating, scanning, and checking QR codes and makin
 
 ## Web app
 
-Open QRForge and pick a tool from the tabs. The language button in the upper-right corner switches between Traditional Chinese and English. [Open QRForge](https://qrforge.stack-base.com/)
+Open QRForge and pick a tool from the tabs. The language menu supports Traditional Chinese, English, Japanese, Korean, Simplified Chinese, German, French, Spanish, Brazilian Portuguese, and European Portuguese. The app remembers your choice in this browser. [Open QRForge](https://qrforge.stack-base.com/)
 
 | Tab | What you can do |
 | --- | --- |
@@ -138,6 +138,7 @@ qrforge/
 │   └── print.js             # PDF, EPS, and label sheet layouts
 ├── assets/                  # Branding, icons, and batch templates
 ├── libs/                    # Bundled browser dependencies
+├── locales/                 # Shared message keys for ten interface languages
 ├── fonts/                   # Web fonts for captions
 ├── main.py                  # Python CLI entry point
 ├── requirements.txt         # Python dependencies
@@ -155,7 +156,7 @@ The web app is served as static files. To preview it, run this command from the 
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Publish `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `libs/`, `fonts/`, and `assets/` to your static host. If you use a different domain, review the configured site URLs in `CNAME`, `robots.txt`, `sitemap.xml`, and `index.html`. When you change a precached file, update `VERSION` in `sw.js` and the matching `?v=` values on the CSS and JavaScript URLs in `index.html`. The new version activates after all tabs and windows using the old version are closed.
+Publish `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `libs/`, `locales/`, `fonts/`, and `assets/` to your static host. If you use a different domain, review the configured site URLs in `CNAME`, `robots.txt`, `sitemap.xml`, and `index.html`. When you change a precached file, update `VERSION` in `sw.js` and the matching `?v=` values on the CSS and JavaScript URLs in `index.html`. The new version activates after all tabs and windows using the old version are closed.
 
 After installing the Python dependencies, run the test suite below. The browser checks use Playwright and Google Chrome against the same local server. [Browser test setup](tests/README.md)
 

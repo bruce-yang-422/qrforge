@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QRForge — 免費 QR Code（二維碼）產生器、掃描與條碼工具</title>
-  <meta name="description" content="免安裝、可離線的 QR Code（二維碼）與條碼工具：免費產生、批次製作、掃描與檢測 QR Code，並可製作 EAN-13、Code 128 等條碼。檔案只在你的裝置上處理，不會上傳。" />
+  <title data-i18n="ui.page_title">QRForge — 免費 QR Code（二維碼）產生器、掃描與條碼工具</title>
+  <meta name="description" data-i18n-content="ui.page_description" content="免安裝、可離線的 QR Code（二維碼）與條碼工具：免費產生、批次製作、掃描與檢測 QR Code，並可製作 EAN-13、Code 128 等條碼。檔案只在你的裝置上處理，不會上傳。" />
   <link rel="canonical" href="https://qrforge.stack-base.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="application-name" content="QRForge" />
@@ -67,7 +67,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=44" />
+  <link rel="stylesheet" href="css/style.css?v=45" />
 
   <!-- Local libraries keep all features available offline. -->
   <script src="libs/qrcode.min.js"></script>
@@ -95,13 +95,24 @@
       <img src="assets/icons/icon-192.png" alt="" width="44" height="44" />
       <div>
         <h1>QRForge</h1>
-        <p data-i18n="QR Code 與條碼工具|QR code and barcode tools"></p>
+        <p data-i18n="ui.qr_code_and_barcode_tools"></p>
       </div>
     </div>
     <div class="header-actions">
       <span id="pwa-status" role="status" aria-live="polite"></span>
-      <button id="install-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="安裝|Install" hidden></button>
-      <button id="lang-btn" class="btn btn-ghost btn-sm" type="button" data-i18n="English|中文"></button>
+      <button id="install-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="ui.install" hidden></button>
+      <select id="language-select" data-i18n-label="ui.language" aria-label="語言">
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="pt-PT" lang="pt-PT">Português (Portugal)</option>
+      </select>
     </div>
   </header>
 
@@ -112,18 +123,18 @@
 
   <!-- ── Tabs ─────────────────────────────────────────────── -->
   <div class="nav-row">
-  <nav class="tabs" role="tablist" data-i18n-label="功能|Tools">
-    <button role="tab" type="button" data-tab="generate" data-views="generate batch"><svg class="icon"><use href="#i-qr"/></svg><span data-i18n="QR Code|QR Code"></span></button>
-    <button role="tab" type="button" data-tab="barcode" data-views="barcode"><svg class="icon"><use href="#i-bars"/></svg><span data-i18n="條碼|Barcode"></span></button>
-    <button role="tab" type="button" data-tab="scan" data-views="scan detect"><svg class="icon"><use href="#i-camera"/></svg><span data-i18n="掃描與檢測|Scan and check"></span></button>
+  <nav class="tabs" role="tablist" data-i18n-label="ui.tools">
+    <button role="tab" type="button" data-tab="generate" data-views="generate batch"><svg class="icon"><use href="#i-qr"/></svg><span data-i18n="ui.qr_code"></span></button>
+    <button role="tab" type="button" data-tab="barcode" data-views="barcode"><svg class="icon"><use href="#i-bars"/></svg><span data-i18n="ui.barcode"></span></button>
+    <button role="tab" type="button" data-tab="scan" data-views="scan detect"><svg class="icon"><use href="#i-camera"/></svg><span data-i18n="ui.scan_and_check"></span></button>
   </nav>
-  <div class="subtabs" role="tablist" data-panel="generate batch" data-i18n-label="產生方式|How many">
-    <button role="tab" type="button" data-tab="generate" data-i18n="單張|One code"></button>
-    <button role="tab" type="button" data-tab="batch" data-i18n="批次|Batch"></button>
+  <div class="subtabs" role="tablist" data-panel="generate batch" data-i18n-label="ui.how_many">
+    <button role="tab" type="button" data-tab="generate" data-i18n="ui.one_code"></button>
+    <button role="tab" type="button" data-tab="batch" data-i18n="ui.batch"></button>
   </div>
-  <div class="subtabs" role="tablist" data-panel="scan detect" data-i18n-label="掃描或檢測|Scan or check">
-    <button role="tab" type="button" data-tab="scan" data-i18n="掃描|Scan"></button>
-    <button role="tab" type="button" data-tab="detect" data-i18n="檢測|Check"></button>
+  <div class="subtabs" role="tablist" data-panel="scan detect" data-i18n-label="ui.scan_or_check">
+    <button role="tab" type="button" data-tab="scan" data-i18n="ui.scan"></button>
+    <button role="tab" type="button" data-tab="detect" data-i18n="ui.check"></button>
   </div>
   </div>
 
@@ -133,16 +144,16 @@
   <section id="panel-generate" role="tabpanel" data-panel="generate">
     <div class="split">
         <details class="step entry-card" open>
-          <summary><span class="step-title" data-i18n="建立 QR Code|Create a QR code"></span></summary>
+          <summary><span class="step-title" data-i18n="ui.create_a_qr_code"></span></summary>
           <div class="step-body">
-        <div class="segmented" role="radiogroup" data-i18n-label="內容類型|Content type">
-          <label><input type="radio" name="qi-type" value="url" checked /><span data-i18n="網址|Link"></span></label>
-          <label><input type="radio" name="qi-type" value="text" /><span data-i18n="文字|Text"></span></label>
+        <div class="segmented content-types" role="radiogroup" data-i18n-label="ui.content_type">
+          <label><input type="radio" name="qi-type" value="url" checked /><span data-i18n="ui.link"></span></label>
+          <label><input type="radio" name="qi-type" value="text" /><span data-i18n="ui.text"></span></label>
           <label><input type="radio" name="qi-type" value="wifi" /><span>WiFi</span></label>
-          <label><input type="radio" name="qi-type" value="vcard" /><span data-i18n="電子名片|vCard"></span></label>
-          <label><input type="radio" name="qi-type" value="email" /><span>Email</span></label>
-          <label><input type="radio" name="qi-type" value="phone" /><span data-i18n="電話|Phone"></span></label>
-          <label><input type="radio" name="qi-type" value="sms" /><span data-i18n="簡訊|SMS"></span></label>
+          <label><input type="radio" name="qi-type" value="vcard" /><span data-i18n="ui.vcard"></span></label>
+          <label><input type="radio" name="qi-type" value="email" /><span data-i18n="ui.email"></span></label>
+          <label><input type="radio" name="qi-type" value="phone" /><span data-i18n="ui.phone"></span></label>
+          <label><input type="radio" name="qi-type" value="sms" /><span data-i18n="ui.sms"></span></label>
         </div>
 
         <div class="field" id="qi-data-row">
@@ -153,75 +164,75 @@
 
         <div id="qi-phone-rows" hidden>
           <div class="field">
-            <label for="qi-country-code" data-i18n="國碼|Country code"></label>
+            <label for="qi-country-code" data-i18n="ui.country_code"></label>
             <div class="country-code-row">
-              <select id="qi-country-select" data-i18n-label="選擇國家或地區|Choose a country or region">
-                <option value="+886" data-i18n="台灣 +886|Taiwan +886"></option>
-                <option value="+86" data-i18n="中國 +86|China +86"></option>
-                <option value="+852" data-i18n="香港 +852|Hong Kong +852"></option>
-                <option value="+853" data-i18n="澳門 +853|Macau +853"></option>
-                <option value="+81" data-i18n="日本 +81|Japan +81"></option>
-                <option value="+82" data-i18n="韓國 +82|South Korea +82"></option>
-                <option value="+65" data-i18n="新加坡 +65|Singapore +65"></option>
-                <option value="+60" data-i18n="馬來西亞 +60|Malaysia +60"></option>
-                <option value="+66" data-i18n="泰國 +66|Thailand +66"></option>
-                <option value="+84" data-i18n="越南 +84|Vietnam +84"></option>
-                <option value="+63" data-i18n="菲律賓 +63|Philippines +63"></option>
-                <option value="+62" data-i18n="印尼 +62|Indonesia +62"></option>
-                <option value="+91" data-i18n="印度 +91|India +91"></option>
-                <option value="+1" data-i18n="美國、加拿大 +1|US, Canada +1"></option>
-                <option value="+44" data-i18n="英國 +44|United Kingdom +44"></option>
-                <option value="+49" data-i18n="德國 +49|Germany +49"></option>
-                <option value="+33" data-i18n="法國 +33|France +33"></option>
-                <option value="+39" data-i18n="義大利 +39|Italy +39"></option>
-                <option value="+34" data-i18n="西班牙 +34|Spain +34"></option>
-                <option value="+31" data-i18n="荷蘭 +31|Netherlands +31"></option>
-                <option value="+61" data-i18n="澳洲 +61|Australia +61"></option>
-                <option value="+64" data-i18n="紐西蘭 +64|New Zealand +64"></option>
-                <option value="+971" data-i18n="阿聯 +971|UAE +971"></option>
-                <option value="+966" data-i18n="沙烏地阿拉伯 +966|Saudi Arabia +966"></option>
-                <option value="+7" data-i18n="俄羅斯 +7|Russia +7"></option>
-                <option value="+55" data-i18n="巴西 +55|Brazil +55"></option>
-                <option value="+52" data-i18n="墨西哥 +52|Mexico +52"></option>
-                <option value="" data-i18n="其他（手動輸入）|Other (type it in)"></option>
+              <select id="qi-country-select" data-i18n-label="ui.choose_a_country_or_region">
+                <option value="+886" data-i18n="ui.taiwan_886"></option>
+                <option value="+86" data-i18n="ui.china_86"></option>
+                <option value="+852" data-i18n="ui.hong_kong_852"></option>
+                <option value="+853" data-i18n="ui.macau_853"></option>
+                <option value="+81" data-i18n="ui.japan_81"></option>
+                <option value="+82" data-i18n="ui.south_korea_82"></option>
+                <option value="+65" data-i18n="ui.singapore_65"></option>
+                <option value="+60" data-i18n="ui.malaysia_60"></option>
+                <option value="+66" data-i18n="ui.thailand_66"></option>
+                <option value="+84" data-i18n="ui.vietnam_84"></option>
+                <option value="+63" data-i18n="ui.philippines_63"></option>
+                <option value="+62" data-i18n="ui.indonesia_62"></option>
+                <option value="+91" data-i18n="ui.india_91"></option>
+                <option value="+1" data-i18n="ui.us_canada_1"></option>
+                <option value="+44" data-i18n="ui.united_kingdom_44"></option>
+                <option value="+49" data-i18n="ui.germany_49"></option>
+                <option value="+33" data-i18n="ui.france_33"></option>
+                <option value="+39" data-i18n="ui.italy_39"></option>
+                <option value="+34" data-i18n="ui.spain_34"></option>
+                <option value="+31" data-i18n="ui.netherlands_31"></option>
+                <option value="+61" data-i18n="ui.australia_61"></option>
+                <option value="+64" data-i18n="ui.new_zealand_64"></option>
+                <option value="+971" data-i18n="ui.uae_971"></option>
+                <option value="+966" data-i18n="ui.saudi_arabia_966"></option>
+                <option value="+7" data-i18n="ui.russia_7"></option>
+                <option value="+55" data-i18n="ui.brazil_55"></option>
+                <option value="+52" data-i18n="ui.mexico_52"></option>
+                <option value="" data-i18n="ui.other_type_it_in"></option>
               </select>
               <input id="qi-country-code" type="text" inputmode="tel" autocomplete="off" value="+886" />
             </div>
           </div>
           <div class="field">
-            <label for="qi-phone" data-i18n="電話號碼|Phone number"></label>
+            <label for="qi-phone" data-i18n="ui.phone_number"></label>
             <input id="qi-phone" type="text" inputmode="tel" autocomplete="off" placeholder="0912 345 678" />
             <span class="hint" id="qi-phone-hint"></span>
           </div>
         </div>
 
-        <div id="qi-contact-rows" hidden><div class="name-row"><div class="field"><label for="qi-contact-family" data-i18n="姓|Family name"></label><input id="qi-contact-family" type="text" autocomplete="off" /></div><div class="field"><label for="qi-contact-given" data-i18n="名|Given name"></label><input id="qi-contact-given" type="text" autocomplete="off" /></div></div>
-<div class="field"><label for="qi-contact-nickname"><span data-i18n="暱稱或英文名|Nickname or English name"></span> <span class="optional" data-i18n="（選填）|(optional)"></span></label><input id="qi-contact-nickname" type="text" autocomplete="off" data-i18n-placeholder="例如 大頭、小呆、毛毛、Tom|Such as Tom or Amy" /></div>
-<div class="field"><label for="qi-contact-displayName"><span data-i18n="顯示名稱|Display name"></span> <span class="optional" data-i18n="（選填）|(optional)"></span></label><input id="qi-contact-displayName" type="text" autocomplete="off" data-i18n-placeholder="留空時自動組成，例如 王小明 Tom|Left empty, it's built for you, such as Ming Wang Tom" /><span class="hint" data-i18n="部分手機的通訊錄會改用姓與名顯示，不一定採用這個名稱。|Some phones' contact apps show the family and given names instead of this."></span></div>
-<div class="field"><label for="qi-contact-org" data-i18n="公司|Organization"></label><input id="qi-contact-org" type="text" /></div>
-<div class="field"><label for="qi-contact-title" data-i18n="職稱|Job title"></label><input id="qi-contact-title" type="text" /></div>
-<div class="field"><label for="qi-contact-code" data-i18n="國碼|Country code"></label><div class="country-code-row"><select id="qi-contact-country" data-i18n-label="選擇國家或地區|Choose a country or region"></select><input id="qi-contact-code" type="text" inputmode="tel" autocomplete="off" value="+886" /></div></div>
-<div class="field"><label for="qi-contact-phone" data-i18n="電話號碼|Phone number"></label><input id="qi-contact-phone" type="text" inputmode="tel" autocomplete="off" placeholder="0912 345 678" /><span class="hint" id="qi-contact-hint"></span></div>
-<div class="field"><label for="qi-contact-email" data-i18n="電子郵件|Email"></label><input id="qi-contact-email" type="text" /></div>
-<div class="field"><label for="qi-contact-url" data-i18n="網站|Website"></label><input id="qi-contact-url" type="text" /></div>
+        <div id="qi-contact-rows" hidden><div class="name-row"><div class="field"><label for="qi-contact-family" data-i18n="ui.family_name"></label><input id="qi-contact-family" type="text" autocomplete="off" /></div><div class="field"><label for="qi-contact-given" data-i18n="ui.given_name"></label><input id="qi-contact-given" type="text" autocomplete="off" /></div></div>
+<div class="field"><label for="qi-contact-nickname"><span data-i18n="ui.nickname_or_english_name"></span> <span class="optional" data-i18n="ui.optional"></span></label><input id="qi-contact-nickname" type="text" autocomplete="off" data-i18n-placeholder="ui.such_as_tom_or_amy" /></div>
+<div class="field"><label for="qi-contact-displayName"><span data-i18n="ui.display_name"></span> <span class="optional" data-i18n="ui.optional"></span></label><input id="qi-contact-displayName" type="text" autocomplete="off" data-i18n-placeholder="ui.left_empty_its_built_for_you_such" /><span class="hint" data-i18n="ui.some_phones_contact_apps_show_the_family"></span></div>
+<div class="field"><label for="qi-contact-org" data-i18n="ui.organization"></label><input id="qi-contact-org" type="text" /></div>
+<div class="field"><label for="qi-contact-title" data-i18n="ui.job_title"></label><input id="qi-contact-title" type="text" /></div>
+<div class="field"><label for="qi-contact-code" data-i18n="ui.country_code"></label><div class="country-code-row"><select id="qi-contact-country" data-i18n-label="ui.choose_a_country_or_region"></select><input id="qi-contact-code" type="text" inputmode="tel" autocomplete="off" value="+886" /></div></div>
+<div class="field"><label for="qi-contact-phone" data-i18n="ui.phone_number"></label><input id="qi-contact-phone" type="text" inputmode="tel" autocomplete="off" placeholder="0912 345 678" /><span class="hint" id="qi-contact-hint"></span></div>
+<div class="field"><label for="qi-contact-email" data-i18n="ui.email"></label><input id="qi-contact-email" type="text" /></div>
+<div class="field"><label for="qi-contact-url" data-i18n="ui.website"></label><input id="qi-contact-url" type="text" /></div>
 </div>
-        <div class="field" id="qi-subject-row" hidden><label for="qi-subject" data-i18n="主旨|Subject"></label><input id="qi-subject" type="text" /></div>
-        <div class="field" id="qi-body-row" hidden><label for="qi-body" data-i18n="訊息內容|Message"></label><textarea id="qi-body" rows="3"></textarea></div>
+        <div class="field" id="qi-subject-row" hidden><label for="qi-subject" data-i18n="ui.subject"></label><input id="qi-subject" type="text" /></div>
+        <div class="field" id="qi-body-row" hidden><label for="qi-body" data-i18n="ui.message_alt"></label><textarea id="qi-body" rows="3"></textarea></div>
         <div id="qi-wifi-rows" hidden>
           <div class="field">
-            <label for="qi-ssid" data-i18n="WiFi 名稱|Network name"></label>
+            <label for="qi-ssid" data-i18n="ui.network_name"></label>
             <input type="text" id="qi-ssid" autocomplete="off" />
           </div>
           <div class="field" id="qi-password-row">
-            <label for="qi-password" data-i18n="密碼|Password"></label>
+            <label for="qi-password" data-i18n="ui.password"></label>
             <input type="text" id="qi-password" autocomplete="off" spellcheck="false" />
           </div>
           <div class="field">
-            <label for="qi-security" data-i18n="加密方式|Security"></label>
+            <label for="qi-security" data-i18n="ui.security"></label>
             <select id="qi-security">
-              <option value="WPA" data-i18n="WPA / WPA2（大多數網路）|WPA / WPA2 (most networks)"></option>
+              <option value="WPA" data-i18n="ui.wpa_wpa2_most_networks"></option>
               <option value="WEP">WEP</option>
-              <option value="nopass" data-i18n="沒有密碼|No password"></option>
+              <option value="nopass" data-i18n="ui.no_password"></option>
             </select>
           </div>
         </div>
@@ -231,7 +242,7 @@
 
       <div class="qr-side">
       <div class="card preview-card">
-        <h2 class="preview-title"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="即時預覽|Live preview"></span></h2>
+        <h2 class="preview-title"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="ui.live_preview"></span></h2>
         <div id="qp-stage" class="qr-stage">
           <p id="qp-empty" class="stage-empty"></p>
           <svg class="icon stage-icon" aria-hidden="true"><use href="#i-qr"/></svg>
@@ -240,47 +251,47 @@
         <div id="qp-scan" class="scan-badge" role="status"></div>
       </div>
       <div class="card output-card output-root">
-          <div class="segmented output-tabs" role="radiogroup" data-i18n-label="輸出方式|Output">
-            <label><input type="radio" name="qp-output" value="download" checked /><span data-i18n="下載|Download"></span></label>
-            <label><input type="radio" name="qp-output" value="print" /><span data-i18n="列印標籤|Print labels"></span></label>
+          <div class="segmented output-tabs" role="radiogroup" data-i18n-label="ui.output">
+            <label><input type="radio" name="qp-output" value="download" checked /><span data-i18n="ui.download"></span></label>
+            <label><input type="radio" name="qp-output" value="print" /><span data-i18n="ui.print_labels"></span></label>
           </div>
           <div class="output-pane" data-pane="download">
             <div id="format-slot-generate"></div>
             <div class="field">
-              <label for="qi-name"><span data-i18n="檔案名稱|File name"></span> <span class="optional" data-i18n="（選填）|(optional)"></span></label>
+              <label for="qi-name"><span data-i18n="ui.file_name"></span> <span class="optional" data-i18n="ui.optional"></span></label>
               <input type="text" id="qi-name" autocomplete="off" />
             </div>
             <button id="qp-download" type="button" class="btn btn-primary btn-lg" disabled>
           <svg class="icon"><use href="#i-down"/></svg><span id="qp-download-label"></span>
         </button>
         <div id="qp-share-row" class="share-row" hidden>
-          <button id="qp-share" type="button" class="btn btn-secondary"><svg class="icon"><use href="#i-share"/></svg><span data-i18n="分享圖片|Share image"></span></button>
-          <button id="qp-copy" type="button" class="btn btn-secondary" data-i18n="複製圖片|Copy image"></button>
+          <button id="qp-share" type="button" class="btn btn-secondary"><svg class="icon"><use href="#i-share"/></svg><span data-i18n="ui.share_image"></span></button>
+          <button id="qp-copy" type="button" class="btn btn-secondary" data-i18n="ui.copy_image"></button>
         </div>
         <p id="qp-share-status" class="hint" role="status" aria-live="polite"></p>
           </div>
           <div class="output-pane" data-pane="print" hidden>
-            <p id="qp-sheet-empty" class="hint" data-i18n="輸入內容後即可列印標籤。|Enter some content first."></p>
+            <p id="qp-sheet-empty" class="hint" data-i18n="ui.enter_some_content_first"></p>
             <div id="qp-sheet" class="sheet-form" hidden>
-            <label for="qp-sheet-layout" data-i18n="選擇標籤紙|Label sheet"></label>
+            <label for="qp-sheet-layout" data-i18n="ui.label_sheet"></label>
             <select id="qp-sheet-layout"></select>
-            <label for="qp-sheet-mode" data-i18n="標籤上的大小|Size on the label"></label>
+            <label for="qp-sheet-mode" data-i18n="ui.size_on_the_label"></label>
             <select id="qp-sheet-mode">
-              <option value="fit" data-i18n="填滿標籤（建議）|Fill the label (recommended)"></option>
-              <option value="actual" data-i18n="指定尺寸|Set a size"></option>
+              <option value="fit" data-i18n="ui.fill_the_label_recommended"></option>
+              <option value="actual" data-i18n="ui.set_a_size"></option>
             </select>
             <div id="qp-sheet-size-row" class="field-inline" hidden>
-              <label for="qp-sheet-size" data-i18n="邊長 (mm)|Side (mm)"></label>
+              <label for="qp-sheet-size" data-i18n="ui.side_mm"></label>
               <input id="qp-sheet-size" type="number" min="5" max="200" step="0.5" value="30" />
             </div>
             <p id="qp-sheet-fit" class="fit-status" role="status" aria-live="polite"></p>
             <div id="qp-sheet-actions" class="fit-actions" hidden>
-              <button id="qp-sheet-adjust" type="button" class="btn btn-secondary btn-sm" data-i18n="調整尺寸以符合這張標籤|Resize to fit this label"></button>
+              <button id="qp-sheet-adjust" type="button" class="btn btn-secondary btn-sm" data-i18n="ui.resize_to_fit_this_label"></button>
               <button id="qp-sheet-switch" type="button" class="btn btn-secondary btn-sm"></button>
             </div>
             <p id="qp-sheet-note" class="hint"></p>
-            <button id="qp-sheet-btn" type="button" class="btn btn-secondary" data-i18n="下載標籤 PDF|Download label PDF"></button>
-            <p class="hint" data-i18n="這張 QR Code 會排滿整張標籤紙。列印時請選 100% 比例，並先用一般紙張試印。|This QR code fills the whole sheet. Print at 100% scale and try plain paper first."></p>
+            <button id="qp-sheet-btn" type="button" class="btn btn-secondary" data-i18n="ui.download_label_pdf"></button>
+            <p class="hint" data-i18n="ui.this_qr_code_fills_the_whole_sheet"></p>
             </div>
           </div>
         </div>
@@ -291,15 +302,15 @@
   <section id="panel-batch" role="tabpanel" data-panel="batch" hidden>
     <div class="split">
         <details class="step entry-card" open>
-          <summary><span class="step-title" data-i18n="批次匯入|Batch input"></span></summary>
+          <summary><span class="step-title" data-i18n="ui.batch_input"></span></summary>
           <div class="step-body">
             <div class="batch-inputs">
-        <div id="drop-zone" class="drop-zone" role="button" tabindex="0" data-i18n-label="上傳檔案|Upload files">
+        <div id="drop-zone" class="drop-zone" role="button" tabindex="0" data-i18n-label="ui.upload_files">
           <svg class="icon icon-lg"><use href="#i-upload"/></svg>
-          <strong data-i18n="選擇或拖曳檔案|Choose or drop files"></strong>
+          <strong data-i18n="ui.choose_or_drop_files"></strong>
           <span class="hint">CSV · Excel · TXT</span>
           <span class="dz-sample">
-            <span data-i18n="沒有檔案？下載範本：|Need a template?"></span>
+            <span data-i18n="ui.need_a_template"></span>
             <a href="assets/sample.csv" download>CSV</a>
             <a href="assets/sample.xlsx" download>Excel</a>
             <a href="assets/sample.txt" download>TXT</a>
@@ -307,10 +318,10 @@
           <input id="file-input" type="file" accept=".csv,.xlsx,.txt" multiple hidden />
         </div>
         <div class="paste-box">
-          <label for="batch-list"><strong data-i18n="或貼上清單，每行一張|Or paste a list, one per line"></strong></label>
+          <label for="batch-list"><strong data-i18n="ui.or_paste_a_list_one_per_line"></strong></label>
           <textarea id="batch-list" rows="5" placeholder="https://example.com&#10;https://github.com"></textarea>
           <div id="batch-list-error" class="error-text" role="alert"></div>
-          <button id="batch-list-btn" type="button" class="btn btn-primary" data-i18n="產生|Create"></button>
+          <button id="batch-list-btn" type="button" class="btn btn-primary" data-i18n="ui.create"></button>
         </div>
             </div>
           </div>
@@ -319,41 +330,41 @@
 
       <div class="qr-side">
       <div class="card preview-card">
-        <h2 class="preview-title"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg><span data-i18n="批次結果|Batch results"></span></h2>
+        <h2 class="preview-title"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg><span data-i18n="ui.batch_results"></span></h2>
         <div class="batch-metrics">
           <div class="batch-metric" role="status" aria-atomic="true">
             <strong class="metric-value" id="count-label">0</strong>
-            <span data-i18n="已產生|QR codes created"></span>
+            <span data-i18n="ui.qr_codes_created"></span>
           </div>
           <div class="batch-metric">
             <strong class="metric-value" id="batch-limit"></strong>
-            <span data-i18n="每批上限|Codes per batch"></span>
+            <span data-i18n="ui.codes_per_batch"></span>
           </div>
         </div>
       </div>
       <div class="card output-card output-root">
-          <div class="segmented output-tabs" role="radiogroup" data-i18n-label="輸出方式|Output">
-            <label><input type="radio" name="batch-output" value="download" checked /><span data-i18n="下載|Download"></span></label>
-            <label><input type="radio" name="batch-output" value="print" /><span data-i18n="列印標籤|Print labels"></span></label>
+          <div class="segmented output-tabs" role="radiogroup" data-i18n-label="ui.output">
+            <label><input type="radio" name="batch-output" value="download" checked /><span data-i18n="ui.download"></span></label>
+            <label><input type="radio" name="batch-output" value="print" /><span data-i18n="ui.print_labels"></span></label>
           </div>
           <div class="output-pane" data-pane="download">
             <div id="format-slot-batch"></div>
             <div class="batch-downloads">
-              <button id="single-dl-btn" type="button" class="btn btn-primary" hidden><svg class="icon"><use href="#i-down"/></svg><span data-i18n="下載|Download"></span></button>
+              <button id="single-dl-btn" type="button" class="btn btn-primary" hidden><svg class="icon"><use href="#i-down"/></svg><span data-i18n="ui.download"></span></button>
               <button id="zip-btn" type="button" class="btn btn-primary" hidden><svg class="icon"><use href="#i-down"/></svg><span id="zip-label"></span></button>
             </div>
-            <p id="batch-empty" class="hint" data-i18n="產生後就能下載。|Create the codes, then download them here."></p>
+            <p id="batch-empty" class="hint" data-i18n="ui.create_the_codes_then_download_them_here"></p>
           </div>
           <div class="output-pane sheet-form" data-pane="print" hidden>
-            <label for="label-layout" data-i18n="選擇標籤紙|Label sheet"></label>
+            <label for="label-layout" data-i18n="ui.label_sheet"></label>
             <select id="label-layout"></select>
             <p id="label-fit" class="fit-status" role="status" aria-live="polite"></p>
-            <label for="label-caption-mode" data-i18n="標籤文字|Label text"></label>
-            <select id="label-caption-mode"><option value="none" data-i18n="不加文字|No text"></option><option value="filename" data-i18n="各筆檔案名稱|Each file name"></option><option value="custom" data-i18n="自訂文字|Custom text"></option></select>
-            <input id="label-caption" type="text" data-i18n-label="自訂標籤文字|Custom label text" hidden />
-            <p class="hint" data-i18n="文字過長時會提示，請縮短後再下載。|If the text is too long, shorten it before downloading."></p>
-            <button id="label-btn" type="button" class="btn btn-secondary" data-i18n="下載標籤 PDF|Download label PDF" disabled></button>
-            <p class="hint" data-i18n="列印時請選 100% 比例，並先用一般紙張試印。|Print at 100% scale and try plain paper first."></p>
+            <label for="label-caption-mode" data-i18n="ui.label_text"></label>
+            <select id="label-caption-mode"><option value="none" data-i18n="ui.no_text"></option><option value="filename" data-i18n="ui.each_file_name"></option><option value="custom" data-i18n="ui.custom_text"></option></select>
+            <input id="label-caption" type="text" data-i18n-label="ui.custom_label_text" hidden />
+            <p class="hint" data-i18n="ui.if_the_text_is_too_long_shorten"></p>
+            <button id="label-btn" type="button" class="btn btn-secondary" data-i18n="ui.download_label_pdf" disabled></button>
+            <p class="hint" data-i18n="ui.print_at_100_scale_and_try_plain"></p>
           </div>
         </div>
       </div>
@@ -361,7 +372,7 @@
 
     <div id="spinner"><div class="spin-ring"></div><span id="spinner-msg"></span></div>
     <details id="log-wrap" hidden>
-      <summary data-i18n="處理明細|Details"></summary>
+      <summary data-i18n="ui.details"></summary>
       <div id="log-area" role="log" aria-live="polite"></div>
     </details>
     <div id="results-grid"></div>
@@ -370,8 +381,8 @@
   <!-- Shared QR settings. Each moves into the matching slot of the active tab. -->
   <div id="qr-output-settings" data-slot="format" hidden>
     <div class="format-row">
-      <span class="field-label" data-i18n="下載格式|Format"></span>
-      <div class="segmented" role="radiogroup" data-i18n-label="下載格式|Format">
+      <span class="field-label" data-i18n="ui.format"></span>
+      <div class="segmented" role="radiogroup" data-i18n-label="ui.format">
         <label><input type="radio" name="opt-fmt" value="PNG" checked /><span>PNG</span></label>
         <label><input type="radio" name="opt-fmt" value="SVG" /><span>SVG</span></label>
         <label><input type="radio" name="opt-fmt" value="JPG" /><span>JPG</span></label>
@@ -380,67 +391,67 @@
     </div>
     <p id="format-hint" class="hint"></p>
     <div class="format-row">
-      <span class="field-label" data-i18n="圖片尺寸|Image size"></span>
-      <div class="segmented" role="radiogroup" data-i18n-label="圖片尺寸|Image size">
-        <label><input type="radio" name="opt-size" value="4" /><span data-i18n="小|Small"></span></label>
-        <label><input type="radio" name="opt-size" value="8" checked /><span data-i18n="中|Medium"></span></label>
-        <label><input type="radio" name="opt-size" value="12" /><span data-i18n="大|Large"></span></label>
-        <label><input type="radio" name="opt-size" value="custom" /><span data-i18n="自訂|Custom"></span></label>
+      <span class="field-label" data-i18n="ui.image_size"></span>
+      <div class="segmented" role="radiogroup" data-i18n-label="ui.image_size">
+        <label><input type="radio" name="opt-size" value="4" /><span data-i18n="ui.small"></span></label>
+        <label><input type="radio" name="opt-size" value="8" checked /><span data-i18n="ui.medium"></span></label>
+        <label><input type="radio" name="opt-size" value="12" /><span data-i18n="ui.large"></span></label>
+        <label><input type="radio" name="opt-size" value="custom" /><span data-i18n="ui.custom"></span></label>
       </div>
     </div>
     <div id="opt-scale-row" class="field-inline" hidden>
-        <label for="opt-scale" data-i18n="每格像素 (2–20)|Pixels per square (2–20)"></label>
+        <label for="opt-scale" data-i18n="ui.pixels_per_square_2_20"></label>
         <input type="number" id="opt-scale" min="2" max="20" value="8" />
       </div>
     <span class="hint" id="opt-scale-hint" role="status"></span>
   </div>
   <div id="qr-settings" data-slot="style" hidden>
-    <h2 class="customizer-title" data-i18n="自訂 QR Code|Customize QR code"></h2>
-    <div class="segmented customizer-nav" role="radiogroup" data-i18n-label="自訂項目|Customization options">
-      <label><input type="radio" name="qr-style-section" value="colors" aria-controls="qr-colors" checked /><span data-i18n="配色|Colors"></span></label>
+    <h2 class="customizer-title" data-i18n="ui.customize_qr_code"></h2>
+    <div class="segmented customizer-nav" role="radiogroup" data-i18n-label="ui.customization_options">
+      <label><input type="radio" name="qr-style-section" value="colors" aria-controls="qr-colors" checked /><span data-i18n="ui.colors"></span></label>
       <label><input type="radio" name="qr-style-section" value="logo" aria-controls="qr-logo" /><span>Logo</span></label>
-      <label id="qr-caption-choice"><input type="radio" name="qr-style-section" value="caption" aria-controls="qr-caption-settings" /><span data-i18n="下方文字|Caption"></span></label>
-      <label><input type="radio" name="qr-style-section" value="correction" aria-controls="qr-correction" /><span data-i18n="容錯|Correction"></span></label>
+      <label id="qr-caption-choice"><input type="radio" name="qr-style-section" value="caption" aria-controls="qr-caption-settings" /><span data-i18n="ui.caption"></span></label>
+      <label><input type="radio" name="qr-style-section" value="correction" aria-controls="qr-correction" /><span data-i18n="ui.correction"></span></label>
     </div>
 
     <div id="qr-colors" class="customizer-pane" data-style-pane="colors">
-      <div class="color-presets" role="group" data-i18n-label="配色範本|Color presets">
+      <div class="color-presets" role="group" data-i18n-label="ui.color_presets">
         <button type="button" class="color-preset" data-code="#000000" data-background="#FFFFFF" aria-pressed="true">
-          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="黑白|Black and white"></span>
+          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="ui.black_and_white"></span>
         </button>
         <button type="button" class="color-preset" data-code="#1E3A8A" data-background="#EFF6FF" aria-pressed="false">
-          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="深藍|Navy"></span>
+          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="ui.navy"></span>
         </button>
         <button type="button" class="color-preset" data-code="#166534" data-background="#F0FDF4" aria-pressed="false">
-          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="深綠|Green"></span>
+          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="ui.green"></span>
         </button>
         <button type="button" class="color-preset" data-code="#6D28D9" data-background="#FFF7E6" aria-pressed="false">
-          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="紫色|Purple"></span>
+          <span class="palette-sample" aria-hidden="true"><svg class="icon"><use href="#i-qr"/></svg></span><span data-i18n="ui.purple"></span>
         </button>
       </div>
       <p id="color-warning" class="warn-text" role="status" hidden></p>
       <details class="custom-colors">
-        <summary data-i18n="個別調整圖案與背景|Edit foreground and background"></summary>
+        <summary data-i18n="ui.edit_foreground_and_background"></summary>
         <div class="color-controls">
           <div class="color-group">
             <div class="color-head">
-              <span class="color-name" data-i18n="圖案顏色|Foreground"></span>
+              <span class="color-name" data-i18n="ui.foreground"></span>
               <span id="opt-foreground-hex" class="color-hex"></span>
             </div>
-            <div id="opt-foreground-swatches" class="swatches" role="group" data-i18n-label="圖案顏色|Foreground color">
+            <div id="opt-foreground-swatches" class="swatches" role="group" data-i18n-label="ui.foreground_color">
               <label class="swatch swatch-custom">
-                <input id="opt-foreground" type="color" value="#000000" data-i18n-label="自訂圖案顏色|Custom foreground color" />
+                <input id="opt-foreground" type="color" value="#000000" data-i18n-label="ui.custom_foreground_color" />
               </label>
             </div>
           </div>
           <div class="color-group">
             <div class="color-head">
-              <span class="color-name" data-i18n="背景顏色|Background"></span>
+              <span class="color-name" data-i18n="ui.background"></span>
               <span id="opt-background-hex" class="color-hex"></span>
             </div>
-            <div id="opt-background-swatches" class="swatches" role="group" data-i18n-label="背景顏色|Background color">
+            <div id="opt-background-swatches" class="swatches" role="group" data-i18n-label="ui.background_color">
               <label class="swatch swatch-custom">
-                <input id="opt-background" type="color" value="#ffffff" data-i18n-label="自訂背景顏色|Custom background color" />
+                <input id="opt-background" type="color" value="#ffffff" data-i18n-label="ui.custom_background_color" />
               </label>
             </div>
           </div>
@@ -453,53 +464,53 @@
       <button id="logo-pick" class="logo-pick" type="button">
         <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
         <span class="logo-pick-text">
-          <strong data-i18n="加入 Logo|Add a logo"></strong>
-          <span class="hint" data-i18n="PNG、JPG 或 WebP，5 MB 以內|PNG, JPG, or WebP, up to 5 MB"></span>
+          <strong data-i18n="ui.add_a_logo"></strong>
+          <span class="hint" data-i18n="ui.png_jpg_or_webp_up_to_5"></span>
         </span>
       </button>
       <div id="logo-chosen" class="logo-chosen" hidden>
         <img id="logo-preview" alt="" width="44" height="44" />
         <span id="logo-name" class="logo-name"></span>
-        <button id="logo-change" class="btn btn-ghost btn-sm" type="button" data-i18n="更換|Replace"></button>
-        <button id="logo-clear" class="btn btn-ghost btn-sm" type="button" data-i18n="移除|Remove"></button>
+        <button id="logo-change" class="btn btn-ghost btn-sm" type="button" data-i18n="ui.replace"></button>
+        <button id="logo-clear" class="btn btn-ghost btn-sm" type="button" data-i18n="ui.remove"></button>
       </div>
       <div id="logo-size-row" class="logo-size" hidden>
-        <label for="opt-logo-size" data-i18n="Logo 大小|Logo size"></label>
+        <label for="opt-logo-size" data-i18n="ui.logo_size"></label>
         <input id="opt-logo-size" type="range" min="10" max="28" step="2" value="24" />
         <output id="logo-size-value" for="opt-logo-size"></output>
       </div>
       <p id="logo-status" class="error-text" role="alert"></p>
-      <p id="logo-hint" class="hint" data-i18n="加入 Logo 後會自動使用 H 級容錯。下載後請實際試掃。|A logo switches recovery to level H. Test the downloaded code with a scanner." hidden></p>
+      <p id="logo-hint" class="hint" data-i18n="ui.a_logo_switches_recovery_to_level_h" hidden></p>
     </div>
 
     <div id="qr-caption-settings" class="customizer-pane" data-style-pane="caption" hidden>
       <div class="caption-controls">
         <div class="field">
-          <label for="qi-caption" data-i18n="QR Code 下方文字|Text below the QR code"></label>
-          <input type="text" id="qi-caption" autocomplete="off" data-i18n-placeholder="例如：掃描加入會員|For example, Scan to join" aria-describedby="qr-caption-hint" />
+          <label for="qi-caption" data-i18n="ui.text_below_the_qr_code"></label>
+          <input type="text" id="qi-caption" autocomplete="off" data-i18n-placeholder="ui.for_example_scan_to_join" aria-describedby="qr-caption-hint" />
         </div>
         <div class="field">
-          <label for="qi-font" data-i18n="字型|Font"></label>
+          <label for="qi-font" data-i18n="ui.font"></label>
           <select id="qi-font" disabled>
-            <option value="sans" data-i18n="正黑體|Sans-serif (Heiti)"></option>
-            <option value="ming" data-i18n="明體|Serif (Ming)"></option>
-            <option value="kai" data-i18n="標楷體|Regular script (Kai)"></option>
+            <option value="sans" data-i18n="ui.sans_serif_heiti"></option>
+            <option value="ming" data-i18n="ui.serif_ming"></option>
+            <option value="kai" data-i18n="ui.regular_script_kai"></option>
           </select>
         </div>
       </div>
-      <p id="qr-caption-hint" class="hint" data-i18n="這段文字會印在圖案下方，掃描時只會讀取 QR Code 內容。|This text appears below the code. Scanners read only what the code encodes."></p>
+      <p id="qr-caption-hint" class="hint" data-i18n="ui.this_text_appears_below_the_code_scanners"></p>
     </div>
 
     <div id="qr-correction" class="customizer-pane" data-style-pane="correction" hidden>
-      <p id="qr-correction-hint" class="hint" data-i18n="一般用途建議 M（15%）。較高的等級可復原更多受損資料，圖案也通常會更密。|Use M (15%) for general use. Higher levels can recover more damaged data and usually make the pattern denser."></p>
+      <p id="qr-correction-hint" class="hint" data-i18n="ui.use_m_15_for_general_use_higher"></p>
       <fieldset id="opt-ecl" class="correction-options" aria-describedby="qr-correction-hint">
-        <legend class="visually-hidden" data-i18n="容錯等級|Error recovery level"></legend>
+        <legend class="visually-hidden" data-i18n="ui.error_recovery_level"></legend>
         <label><input type="radio" name="opt-ecl" value="L" /><span><strong>L</strong><small>7%</small></span></label>
         <label><input type="radio" name="opt-ecl" value="M" checked /><span><strong>M</strong><small>15%</small></span></label>
         <label><input type="radio" name="opt-ecl" value="Q" /><span><strong>Q</strong><small>25%</small></span></label>
         <label><input type="radio" name="opt-ecl" value="H" /><span><strong>H</strong><small>30%</small></span></label>
       </fieldset>
-      <p id="qr-correction-logo" class="customizer-note" role="status" data-i18n="已加入 Logo，容錯固定為 H（30%）。移除 Logo 即可調整。|Recovery is set to H (30%) while a logo is present. Remove the logo to change it." hidden></p>
+      <p id="qr-correction-logo" class="customizer-note" role="status" data-i18n="ui.recovery_is_set_to_h_30_while" hidden></p>
     </div>
   </div>
 
@@ -508,25 +519,25 @@
     <div class="scan-grid">
       <div class="card tool-intro">
         <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
-        <h2 data-i18n="掃描 QR Code 與條碼|Scan QR codes and barcodes"></h2>
-        <p class="hint" data-i18n="支援 EAN、UPC、Code 128、Code 39、ITF、Data Matrix 等常見條碼；每次讀取一個條碼，圖片可同時讀取多個 QR Code。|Reads common formats including EAN, UPC, Code 128, Code 39, ITF and Data Matrix. Reads one barcode at a time, and multiple QR codes per image."></p>
+        <h2 data-i18n="ui.scan_qr_codes_and_barcodes"></h2>
+        <p class="hint" data-i18n="ui.reads_common_formats_including_ean_upc_code"></p>
       </div>
       <div class="choice-grid">
         <button id="scan-camera-btn" type="button" class="choice-btn">
           <svg class="icon icon-lg"><use href="#i-camera"/></svg>
-          <strong data-i18n="用相機掃描|Scan with camera"></strong>
-          <span class="hint" data-i18n="對準 QR Code 或條碼就會自動讀取|Point it at a QR code or barcode to read it"></span>
+          <strong data-i18n="ui.scan_with_camera"></strong>
+          <span class="hint" data-i18n="ui.point_it_at_a_qr_code_or"></span>
         </button>
-        <div id="scan-drop" class="drop-zone" role="button" tabindex="0" data-i18n-label="選擇圖片|Choose an image">
+        <div id="scan-drop" class="drop-zone" role="button" tabindex="0" data-i18n-label="ui.choose_an_image">
           <svg class="icon icon-lg"><use href="#i-image"/></svg>
-          <strong data-i18n="選擇圖片或截圖|Choose an image or screenshot"></strong>
-          <span class="hint" data-i18n="也可以拖曳，或按 Ctrl+V 貼上|You can also drop it, or paste with Ctrl+V"></span>
+          <strong data-i18n="ui.choose_an_image_or_screenshot"></strong>
+          <span class="hint" data-i18n="ui.you_can_also_drop_it_or_paste"></span>
           <input id="scan-file" type="file" accept="image/*,.svg" hidden />
         </div>
       </div>
       <div class="scan-results">
         <p id="scan-status" class="status-text" role="status" aria-live="polite"></p>
-        <button id="scan-to-detect" type="button" class="btn btn-secondary btn-sm" data-i18n="檢測這張圖片|Check this image" hidden></button>
+        <button id="scan-to-detect" type="button" class="btn btn-secondary btn-sm" data-i18n="ui.check_this_image" hidden></button>
         <div id="scan-results"></div>
       </div>
     </div>
@@ -537,13 +548,13 @@
     <div class="scan-grid">
       <div class="card tool-intro">
         <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-        <h2 data-i18n="這張 QR Code 掃得出來嗎？|Will this QR code scan?"></h2>
-        <p class="hint" data-i18n="印刷或發布前先檢查，看是否有對比不足、留白不夠或損傷的問題。|Check before you print or publish: contrast, margins, and damage."></p>
+        <h2 data-i18n="ui.will_this_qr_code_scan"></h2>
+        <p class="hint" data-i18n="ui.check_before_you_print_or_publish_contrast"></p>
       </div>
-      <div id="detect-drop" class="drop-zone" role="button" tabindex="0" data-i18n-label="選擇圖片|Choose an image">
+      <div id="detect-drop" class="drop-zone" role="button" tabindex="0" data-i18n-label="ui.choose_an_image">
         <svg class="icon icon-lg"><use href="#i-image"/></svg>
-        <strong data-i18n="選擇 QR Code 圖片|Choose a QR code image"></strong>
-        <span class="hint" data-i18n="也可以拖曳，或按 Ctrl+V 貼上|You can also drop it, or paste with Ctrl+V"></span>
+        <strong data-i18n="ui.choose_a_qr_code_image"></strong>
+        <span class="hint" data-i18n="ui.you_can_also_drop_it_or_paste"></span>
         <input id="detect-file" type="file" accept="image/*,.svg" hidden />
       </div>
       <div id="detect-report" role="status" aria-live="polite"></div>
@@ -554,14 +565,14 @@
   <section id="panel-barcode" role="tabpanel" data-panel="barcode" hidden>
     <div class="split">
         <details class="step entry-card" open>
-          <summary><span class="step-title" data-i18n="建立條碼|Create a barcode"></span></summary>
+          <summary><span class="step-title" data-i18n="ui.create_a_barcode"></span></summary>
           <div class="step-body">
         <div class="field">
-          <label for="bc-type" data-i18n="條碼類型|Barcode type"></label>
+          <label for="bc-type" data-i18n="ui.barcode_type"></label>
           <select id="bc-type"></select>
         </div>
         <div class="field">
-          <label for="bc-data" data-i18n="內容|Content"></label>
+          <label for="bc-data" data-i18n="ui.content"></label>
           <input type="text" id="bc-data" autocomplete="off" spellcheck="false" />
           <span class="hint" id="bc-data-hint"></span>
         </div>
@@ -569,37 +580,37 @@
         </details>
       <div class="settings-grid">
         <details class="step">
-          <summary><svg class="icon setting-icon" aria-hidden="true"><use href="#i-image"/></svg><span class="step-title" data-i18n="外觀|Appearance"></span><span class="step-summary" id="bc-style-summary"></span></summary>
+          <summary><svg class="icon setting-icon" aria-hidden="true"><use href="#i-image"/></svg><span class="step-title" data-i18n="ui.appearance"></span><span class="step-summary" id="bc-style-summary"></span></summary>
           <div class="step-body">
             <div class="pair-row">
         <div class="field">
-          <label for="bc-caption"><span data-i18n="條碼下方文字|Text below the barcode"></span> <span class="optional" data-i18n="（選填）|(optional)"></span></label>
+          <label for="bc-caption"><span data-i18n="ui.text_below_the_barcode"></span> <span class="optional" data-i18n="ui.optional"></span></label>
           <input type="text" id="bc-caption" autocomplete="off" />
-          <span class="hint" data-i18n="例如商品名稱。只會印在條碼下方，掃描時不會讀到。|For example, a product name. It's only printed, and scanners won't read it."></span>
+          <span class="hint" data-i18n="ui.for_example_a_product_name_its_only"></span>
         </div>
         <div class="field">
-          <label for="bc-font" data-i18n="文字字型|Text font"></label>
+          <label for="bc-font" data-i18n="ui.text_font"></label>
           <select id="bc-font">
-            <option value="sans" data-i18n="正黑體|Sans-serif (Heiti)"></option>
-            <option value="ming" data-i18n="明體|Serif (Ming)"></option>
-            <option value="kai" data-i18n="標楷體|Regular script (Kai)"></option>
+            <option value="sans" data-i18n="ui.sans_serif_heiti"></option>
+            <option value="ming" data-i18n="ui.serif_ming"></option>
+            <option value="kai" data-i18n="ui.regular_script_kai"></option>
           </select>
         </div>
             </div>
-          <label class="check-row" id="bc-text-row"><input type="checkbox" id="bc-text" checked /><span data-i18n="顯示文字|Show text"></span></label>
+          <label class="check-row" id="bc-text-row"><input type="checkbox" id="bc-text" checked /><span data-i18n="ui.show_text"></span></label>
           </div>
         </details>
         <details class="step">
-          <summary><svg class="icon setting-icon" aria-hidden="true"><use href="#i-bars"/></svg><span class="step-title" data-i18n="尺寸|Size"></span><span class="step-summary" id="bc-size-summary"></span></summary>
+          <summary><svg class="icon setting-icon" aria-hidden="true"><use href="#i-bars"/></svg><span class="step-title" data-i18n="ui.size"></span><span class="step-summary" id="bc-size-summary"></span></summary>
           <div class="step-body">
-            <p class="hint step-lead" data-i18n="預設值已符合標準尺寸，一般不需更改。|The defaults are standard sizes, so you rarely need to change them."></p>
+            <p class="hint step-lead" data-i18n="ui.the_defaults_are_standard_sizes_so_you"></p>
             <div class="more-grid">
             <div class="field">
-              <label for="bc-x" data-i18n="線條寬度 X (mm)|Bar width X (mm)"></label>
+              <label for="bc-x" data-i18n="ui.bar_width_x_mm"></label>
               <input type="number" id="bc-x" min="0.1" max="2" step="0.005" />
             </div>
             <div class="field" id="bc-height-row">
-              <label for="bc-height" data-i18n="條碼高度 (mm)|Bar height (mm)"></label>
+              <label for="bc-height" data-i18n="ui.bar_height_mm"></label>
               <input type="number" id="bc-height" min="2" max="200" step="0.05" />
               <span class="hint" id="bc-height-hint"></span>
             </div>
@@ -609,7 +620,7 @@
       </div>
 
       <div class="card preview-card">
-        <h2 class="preview-title"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="即時預覽|Live preview"></span></h2>
+        <h2 class="preview-title"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg><span data-i18n="ui.live_preview"></span></h2>
         <div class="bc-stage">
           <canvas id="bc-preview" hidden></canvas>
           <p id="bc-empty" class="stage-empty"></p>
@@ -620,14 +631,14 @@
         <p id="bc-info" class="hint"></p>
       </div>
       <div id="bc-downloads" class="card output-card output-root" hidden>
-          <div class="segmented output-tabs" role="radiogroup" data-i18n-label="輸出方式|Output">
-            <label><input type="radio" name="bc-output" value="download" checked /><span data-i18n="下載|Download"></span></label>
-            <label><input type="radio" name="bc-output" value="print" /><span data-i18n="列印標籤|Print labels"></span></label>
+          <div class="segmented output-tabs" role="radiogroup" data-i18n-label="ui.output">
+            <label><input type="radio" name="bc-output" value="download" checked /><span data-i18n="ui.download"></span></label>
+            <label><input type="radio" name="bc-output" value="print" /><span data-i18n="ui.print_labels"></span></label>
           </div>
           <div class="output-pane" data-pane="download">
             <div class="bc-primary">
-            <button id="bc-png" type="button" class="btn btn-primary btn-lg"><svg class="icon"><use href="#i-down"/></svg><span data-i18n="下載 PNG|Download PNG"></span></button>
-            <select id="bc-dpi" data-i18n-label="解析度|Resolution">
+            <button id="bc-png" type="button" class="btn btn-primary btn-lg"><svg class="icon"><use href="#i-down"/></svg><span data-i18n="ui.download_png"></span></button>
+            <select id="bc-dpi" data-i18n-label="ui.resolution">
               <option value="300">300 dpi</option>
               <option value="600" selected>600 dpi</option>
               <option value="1200">1200 dpi</option>
@@ -635,28 +646,28 @@
           </div>
             <p id="bc-dpi-note" class="hint"></p>
             <div class="share-row">
-            <button id="bc-share" type="button" class="btn btn-secondary"><svg class="icon"><use href="#i-share"/></svg><span data-i18n="分享圖片|Share image"></span></button>
-            <button id="bc-copy" type="button" class="btn btn-secondary" data-i18n="複製圖片|Copy image"></button>
+            <button id="bc-share" type="button" class="btn btn-secondary"><svg class="icon"><use href="#i-share"/></svg><span data-i18n="ui.share_image"></span></button>
+            <button id="bc-copy" type="button" class="btn btn-secondary" data-i18n="ui.copy_image"></button>
           </div>
             <p id="bc-share-status" class="hint" role="status" aria-live="polite"></p>
             <div class="bc-formats">
-            <span class="field-label" data-i18n="向量檔（印刷廠適用）|Vector (for print shops)"></span>
+            <span class="field-label" data-i18n="ui.vector_for_print_shops"></span>
             <button id="bc-svg" type="button" class="btn btn-secondary btn-sm">SVG</button>
             <button id="bc-eps" type="button" class="btn btn-secondary btn-sm">EPS</button>
             <button id="bc-pdf" type="button" class="btn btn-secondary btn-sm">PDF</button>
           </div>
           </div>
           <div class="output-pane sheet-form" data-pane="print" hidden>
-              <label for="bc-sheet" data-i18n="選擇標籤紙|Label sheet"></label>
+              <label for="bc-sheet" data-i18n="ui.label_sheet"></label>
               <select id="bc-sheet"></select>
               <p id="bc-fit" class="fit-status" role="status" aria-live="polite"></p>
               <div id="bc-fit-actions" class="fit-actions" hidden>
-                <button id="bc-fit-adjust" type="button" class="btn btn-secondary btn-sm" data-i18n="調整條碼以符合這張標籤|Resize the barcode for this label"></button>
+                <button id="bc-fit-adjust" type="button" class="btn btn-secondary btn-sm" data-i18n="ui.resize_the_barcode_for_this_label"></button>
                 <button id="bc-fit-switch" type="button" class="btn btn-secondary btn-sm"></button>
               </div>
               <p id="bc-fit-note" class="hint"></p>
-              <button id="bc-sheet-btn" type="button" class="btn btn-secondary" data-i18n="下載標籤 PDF|Download label PDF"></button>
-              <p class="hint" data-i18n="列印時請選 100% 比例，並先用一般紙張試印。|Print at 100% scale and try plain paper first."></p>
+              <button id="bc-sheet-btn" type="button" class="btn btn-secondary" data-i18n="ui.download_label_pdf"></button>
+              <p class="hint" data-i18n="ui.print_at_100_scale_and_try_plain"></p>
           </div>
         </div>
     </div>
@@ -665,47 +676,58 @@
   </main>
 
   <!-- Full-screen camera, so nothing has to be scrolled into view. -->
-  <div id="scan-overlay" role="dialog" aria-modal="true" data-i18n-label="相機掃描|Camera scanner" hidden>
+  <div id="scan-overlay" role="dialog" aria-modal="true" data-i18n-label="ui.camera_scanner" hidden>
     <div class="scan-view">
       <video id="scan-video" playsinline muted autoplay></video>
       <div class="scan-frame" aria-hidden="true"></div>
       <p id="scan-overlay-hint" class="scan-overlay-hint" role="status" aria-live="polite"></p>
-      <button id="scan-close" type="button" class="btn scan-close" data-i18n="關閉相機|Close camera"></button>
+      <button id="scan-close" type="button" class="btn scan-close" data-i18n="ui.close_camera"></button>
     </div>
     <div id="scan-live" aria-live="polite">
-      <p class="scan-live-empty" data-i18n="掃描到的內容會顯示在這裡|What the camera reads appears here"></p>
+      <p class="scan-live-empty" data-i18n="ui.what_the_camera_reads_appears_here"></p>
     </div>
   </div>
 
   <!-- Phones: the preview and download stay in reach while the steps scroll. -->
   <div id="dock" class="dock" hidden>
-    <button id="dock-preview" type="button" class="dock-preview" data-i18n-label="查看預覽與輸出選項|See the preview and output options"><canvas id="dock-thumb" width="88" height="88"></canvas></button>
+    <button id="dock-preview" type="button" class="dock-preview" data-i18n-label="ui.see_the_preview_and_output_options"><canvas id="dock-thumb" width="88" height="88"></canvas></button>
     <button id="dock-download" type="button" class="btn btn-primary"><svg class="icon"><use href="#i-down"/></svg><span id="dock-label"></span></button>
   </div>
 
   <footer class="app-footer">
-    <span data-i18n="安裝後，可從支援的系統分享選單傳入網址、文字或圖片。|After installing, receive links, text or images from a supported system share sheet."></span>
-    <span data-i18n="所有處理都在你的裝置上完成，檔案不會上傳。|Everything runs on your device. Nothing is uploaded."></span>
+    <span data-i18n="ui.after_installing_receive_links_text_or_images"></span>
+    <span data-i18n="ui.everything_runs_on_your_device_nothing_is"></span>
     <a href="https://github.com/bruce-yang-422/qrforge" rel="noopener">GitHub</a>
   </footer>
 
 </div><!-- /.page-wrap -->
 
 <!-- App logic -->
-<script src="js/i18n.js?v=44"></script>
-<script src="js/print.js?v=44"></script>
-<script src="js/share.js?v=44"></script>
-<script src="js/tabs.js?v=44"></script>
-<script src="js/qr-extras.js?v=44"></script>
-<script src="js/app.js?v=44"></script>
-<script src="js/qr-analyze.js?v=44"></script>
-<script src="js/qr-multi.js?v=44"></script>
-<script src="js/scanner.js?v=44"></script>
-<script src="js/barcode-rules.js?v=44"></script>
-<script src="js/barcode.js?v=44"></script>
-<script src="js/dock.js?v=44"></script>
+<script src="js/i18n.js?v=45"></script>
+<script src="locales/zh-TW.js?v=45"></script>
+<script src="locales/en.js?v=45"></script>
+<script src="locales/ja.js?v=45"></script>
+<script src="locales/ko.js?v=45"></script>
+<script src="locales/zh-CN.js?v=45"></script>
+<script src="locales/de.js?v=45"></script>
+<script src="locales/fr.js?v=45"></script>
+<script src="locales/es.js?v=45"></script>
+<script src="locales/pt-BR.js?v=45"></script>
+<script src="locales/pt-PT.js?v=45"></script>
+<script>QRI18n.start();</script>
+<script src="js/print.js?v=45"></script>
+<script src="js/share.js?v=45"></script>
+<script src="js/tabs.js?v=45"></script>
+<script src="js/qr-extras.js?v=45"></script>
+<script src="js/app.js?v=45"></script>
+<script src="js/qr-analyze.js?v=45"></script>
+<script src="js/qr-multi.js?v=45"></script>
+<script src="js/scanner.js?v=45"></script>
+<script src="js/barcode-rules.js?v=45"></script>
+<script src="js/barcode.js?v=45"></script>
+<script src="js/dock.js?v=45"></script>
 <script>QRTabs.start();</script>
-<script src="js/share-target.js?v=44"></script>
-<script src="js/pwa.js?v=44"></script>
+<script src="js/share-target.js?v=45"></script>
+<script src="js/pwa.js?v=45"></script>
 </body>
 </html>

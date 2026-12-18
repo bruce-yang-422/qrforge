@@ -17,8 +17,7 @@
      minimum for EAN and UPC) or shorter than this stop being dependable to scan. */
   const MIN_X_SHARE = 0.8;
   const MIN_BAR_MM = 5;
-  const WONT_FIT = () => tr(" · 放不下", " · won't fit");
-  const WONT_FIT_PATTERN = / · (放不下|won't fit)$/;
+  const WONT_FIT = () => tr("barcode.wont_fit");
 
   const $ = (id) => document.getElementById(id);
   const typeSelect = $("bc-type");
@@ -49,9 +48,9 @@
     const value = dataInput.value;
     if (!value.trim()) return null;
     const xDim = parseFloat(xInput.value);
-    if (!(xDim >= 0.1 && xDim <= 2)) throw new Error(tr("線條寬度需介於 0.1 到 2 mm", "Bar width must be 0.1 to 2 mm"));
+    if (!(xDim >= 0.1 && xDim <= 2)) throw new QRI18n.LocalizedError("barcode.bar_width_must_be_0_1_to");
     const barHeight = parseFloat(heightInput.value);
-    if (!type.twoD && !(barHeight >= 2 && barHeight <= 200)) throw new Error(tr("條碼高度需介於 2 到 200 mm", "Bar height must be 2 to 200 mm"));
+    if (!type.twoD && !(barHeight >= 2 && barHeight <= 200)) throw new QRI18n.LocalizedError("barcode.bar_height_must_be_2_to_200");
     return { key, type, xDim, barHeight, rule: type.normalize(value) };
   }
 
@@ -98,9 +97,9 @@
 
   function showScan(result, spec) {
     scanBox.className = `scan-badge ${result.ok ? "pass" : "fail"}`;
-    if (result.ok) scanBox.textContent = tr(`✓ 掃描測試通過，讀到 ${result.scanned}`, `✓ Scan test passed: read ${result.scanned}`);
-    else if (result.scanned === null) scanBox.textContent = tr("✗ 掃描測試失敗：讀不到這個條碼", "✗ Scan test failed: couldn't read this barcode");
-    else scanBox.textContent = tr(`✗ 掃描測試失敗：讀到 ${result.scanned}，應為 ${spec.rule.expected}`, `✗ Scan test failed: read ${result.scanned}, expected ${spec.rule.expected}`);
+    if (result.ok) scanBox.textContent = tr("barcode.scan_test_passed_read_value", { value: result.scanned });
+    else if (result.scanned === null) scanBox.textContent = tr("barcode.scan_test_failed_couldnt_read_this_barcode");
+    else scanBox.textContent = tr("barcode.scan_test_failed_read_value_expected_value2", { value: result.scanned, value2: spec.rule.expected });
   }
 
   function clearOutput() {
@@ -115,24 +114,24 @@
 
   function update() {
     if (!ready) return;
-    errorBox.textContent = "";
+    QRI18n.setMessage(errorBox);
     $("bc-share-status").textContent = "";
     $("bc-fit-note").textContent = "";
     clearOutput();
     emptyBox.hidden = false;
-    emptyBox.textContent = tr("輸入內容後，條碼會顯示在這裡", "Enter the content and your barcode appears here");
+    emptyBox.textContent = tr("barcode.enter_the_content_and_your_barcode_appears");
     try {
       const spec = readSpec();
       if (!spec) return;
       const fontState = captionInput.value.trim() ? QRPrint.prepareCaptionFont(fontSelect.value, update) : "ready";
       if (fontState === "loading") {
-        emptyBox.textContent = tr("正在下載字型，只有第一次需要…", "Downloading the font. This only happens once…");
+        emptyBox.textContent = tr("app.downloading_the_font_this_only_happens_once");
         return;
       }
       const unitMm = spec.xDim / VECTOR_SCALE;
       const plainSvg = bwipjs.toSVG(bwipOptions(spec, VECTOR_SCALE));
       const caption = QRPrint.layoutCaption(captionInput.value, QRPrint.parseSvg(plainSvg).width * unitMm, CAPTION, fontSelect.value);
-      if (caption && caption.tooLong) throw new Error(tr("下方文字太長，請縮短文字或加大線條寬度", "The text below the barcode is too long. Shorten it or increase the bar width"));
+      if (caption && caption.tooLong) throw new QRI18n.LocalizedError("barcode.the_text_below_the_barcode_is_too");
       const svg = addCaptionToSvg(plainSvg, caption, unitMm);
       const vector = QRPrint.parseSvg(svg);
 
@@ -143,8 +142,8 @@
       emptyBox.hidden = true;
       current = { spec, svg, vector, unitMm, caption, width: vector.width * unitMm, height: vector.height * unitMm };
 
-      const size = tr(`列印尺寸 ${current.width.toFixed(1)} × ${current.height.toFixed(1)} mm`, `Print size ${current.width.toFixed(1)} × ${current.height.toFixed(1)} mm`);
-      const check = spec.rule.computed ? tr(`，已自動補上校驗碼 ${spec.rule.check}`, `, check digit ${spec.rule.check} added`) : "";
+      const size = tr("app.print_size_value_value2_mm", { value: QRI18n.decimal(current.width), value2: QRI18n.decimal(current.height) });
+      const check = spec.rule.computed ? tr("barcode.check_digit_value_added", { value: spec.rule.check }) : "";
       infoBox.textContent = size + check;
       showScan(scanTest(plain, spec), spec);
       updateDpiNote();
@@ -152,11 +151,11 @@
       downloads.hidden = false;
       updateSheetFit();
       updateStepSummaries();
-      if (fontState === "failed") errorBox.textContent = tr("字型下載失敗，目前顯示的是黑體。連上網路後再改一次文字或字型即可重試。", "The font couldn't be downloaded, so this is using a sans-serif. Once you're online, change the text or font to try again.");
+      if (fontState === "failed") errorBox.textContent = tr("app.the_font_couldnt_be_downloaded_so_this");
     } catch (err) {
       clearOutput();
       emptyBox.hidden = true;
-      errorBox.textContent = String(err.message || err).replace(/^[\w.]+: /, "");
+      QRI18n.setError(errorBox, err, "barcode.render_error");
     }
   }
 
@@ -176,7 +175,7 @@
     const actual = (px / dpi) * 25.4;
     const drift = Math.abs(actual - current.spec.xDim) / current.spec.xDim;
     $("bc-dpi-note").textContent = drift > 0.05
-      ? tr(`⚠ ${dpi} dpi 會讓線條寬度偏差超過 5%，建議選更高的解析度`, `⚠ ${dpi} dpi puts the bar width more than 5% off. Choose a higher resolution`)
+      ? tr("barcode.dpi_dpi_puts_the_bar_width_more", { dpi: dpi })
       : "";
   }
 
@@ -213,7 +212,7 @@
     const plain = bwipjs.toCanvas(document.createElement("canvas"), bwipOptions(current.spec, px));
     const canvas = QRPrint.paintWithCaption(document.createElement("canvas"), plain, current.caption, px / current.spec.xDim);
     if (canvas.width > MAX_CANVAS || canvas.height > MAX_CANVAS) {
-      errorBox.textContent = tr("圖片太大了，請選較低的解析度", "The image is too large. Choose a lower resolution");
+      errorBox.textContent = tr("barcode.the_image_is_too_large_choose_a");
       return;
     }
     canvas.toBlob(async (blob) => {
@@ -238,10 +237,10 @@
   // A collapsed step still says what it holds.
   function updateStepSummaries() {
     const parts = [];
-    if (captionInput.value.trim()) parts.push(tr("下方文字", "text below"));
-    if (!current.spec.type.twoD) parts.push(textInput.checked ? tr("顯示文字", "with text") : tr("不顯示文字", "no text"));
+    if (captionInput.value.trim()) parts.push(tr("barcode.text_below"));
+    if (!current.spec.type.twoD) parts.push(textInput.checked ? tr("barcode.with_text") : tr("barcode.no_text"));
     $("bc-style-summary").textContent = parts.join(" · ");
-    $("bc-size-summary").textContent = `${current.width.toFixed(1)} × ${current.height.toFixed(1)} mm`;
+    $("bc-size-summary").textContent = `${QRI18n.decimal(current.width)} × ${QRI18n.decimal(current.height)} mm`;
   }
 
   /* How the current barcode sits on a label: "over", "tight" (under the margin), or "ok". */
@@ -254,7 +253,7 @@
     return { state, spareWidth, spareHeight };
   }
 
-  const optionName = (option) => option.textContent.replace(WONT_FIT_PATTERN, "");
+  const optionName = (option) => option.dataset.label;
 
   /* The closest label the barcode sits on with room to spare. */
   function bestLabel() {
@@ -277,25 +276,19 @@
     }
     const layout = QRPrint.LABEL_LAYOUTS[sheetSelect.value];
     const fit = labelFit(layout);
-    const size = `${current.width.toFixed(1)} × ${current.height.toFixed(1)}`;
-    const label = `${layout.label[0]} × ${layout.label[1]}`;
+    const size = [current.width, current.height].map(mm => QRI18n.decimal(mm)).join(" × ");
+    const label = layout.label.map(mm => QRI18n.number(mm)).join(" × ");
     const box = $("bc-fit");
     box.className = `fit-status ${fit.state}`;
     if (fit.state === "over") {
       const parts = [];
-      if (fit.spareWidth < 0) parts.push(tr(`寬了 ${(-fit.spareWidth).toFixed(1)} mm`, `${(-fit.spareWidth).toFixed(1)} mm too wide`));
-      if (fit.spareHeight < 0) parts.push(tr(`高了 ${(-fit.spareHeight).toFixed(1)} mm`, `${(-fit.spareHeight).toFixed(1)} mm too tall`));
-      box.textContent = tr(
-        `✗ 放不下：條碼 ${size} mm，標籤 ${label} mm，${parts.join("、")}`,
-        `✗ Won't fit: the barcode is ${size} mm and the label ${label} mm, so it's ${parts.join(" and ")}`,
-      );
+      if (fit.spareWidth < 0) parts.push(tr("app.value_mm_too_wide", { value: QRI18n.decimal(-fit.spareWidth) }));
+      if (fit.spareHeight < 0) parts.push(tr("app.value_mm_too_tall", { value: QRI18n.decimal(-fit.spareHeight) }));
+      box.textContent = tr("barcode.label_overflow", { size, label, parts: QRI18n.list(parts) });
     } else if (fit.state === "tight") {
-      box.textContent = tr(
-        `⚠ 放得下但幾乎貼邊：條碼 ${size} mm，標籤 ${label} mm。印表機稍有偏移就可能切到`,
-        `⚠ Fits, but only just: the barcode is ${size} mm and the label ${label} mm. A small printer shift could clip it`,
-      );
+      box.textContent = tr("barcode.fits_but_only_just_the_barcode_is", { size: size, label: label });
     } else {
-      box.textContent = tr(`✓ 放得下：條碼 ${size} mm，標籤 ${label} mm`, `✓ Fits: the barcode is ${size} mm and the label ${label} mm`);
+      box.textContent = tr("barcode.fits_the_barcode_is_size_mm_and", { size: size, label: label });
     }
 
     const over = fit.state === "over";
@@ -304,7 +297,7 @@
     $("bc-fit-actions").hidden = fit.state === "ok";
     $("bc-fit-switch").hidden = !better;
     if (better) {
-      $("bc-fit-switch").textContent = tr(`改用 ${better.name}`, `Use ${better.name}`);
+      $("bc-fit-switch").textContent = tr("app.use_value", { value: better.name });
       $("bc-fit-switch").dataset.key = better.key;
     }
 
@@ -315,10 +308,10 @@
       hint.textContent = "";
     } else {
       const tallest = Math.floor((current.spec.barHeight + fit.spareHeight) * 10) / 10;
-      const model = layout.model.split("|")[QRI18n.lang === "zh" ? 0 : 1];
+      const model = QRPrint.labelModel(layout);
       hint.textContent = tallest >= MIN_BAR_MM
-        ? tr(`${model} 最高可設 ${tallest} mm`, `Up to ${tallest} mm on ${model}`)
-        : tr(`這個線條寬度放不進 ${model}`, `At this bar width it won't fit ${model}`);
+        ? tr("barcode.up_to_tallest_mm_on_model", { tallest: tallest, model: model })
+        : tr("barcode.at_this_bar_width_it_wont_fit", { model: model });
     }
   }
 
@@ -350,20 +343,19 @@
       xInput.value = startX;
       heightInput.value = startHeight;
       update();
-      $("bc-fit-note").textContent = tr(
-        "這張標籤太小，條碼縮到下限（線條寬度標準的 80%、高度 5 mm）仍放不下。請改用較大的標籤，或縮短內容。",
-        "This label is too small: at its limits (80% of the standard bar width, 5 mm tall) the barcode still won't fit. Use a larger label or shorter content.",
-      );
+      $("bc-fit-note").textContent = tr("barcode.this_label_is_too_small_at_its");
       return;
     }
     const changes = [];
-    if (xInput.value !== startX) changes.push(tr(`線條寬度 ${startX} → ${xInput.value} mm`, `bar width ${startX} → ${xInput.value} mm`));
-    if (heightInput.value !== startHeight) changes.push(tr(`條碼高度 ${startHeight} → ${heightInput.value} mm`, `bar height ${startHeight} → ${heightInput.value} mm`));
+    if (xInput.value !== startX) changes.push(tr("barcode.bar_width_startx_value2_mm", { startX: startX, value2: xInput.value }));
+    if (heightInput.value !== startHeight) changes.push(tr("barcode.bar_height_startheight_value2_mm", { startHeight: startHeight, value2: heightInput.value }));
     const shortened = !spec.type.twoD && spec.key !== "code128" && Number(heightInput.value) < spec.type.barHeight;
-    $("bc-fit-note").textContent = tr(
-      `已調整：${changes.join("、")}。${shortened ? "商品條碼比標準矮時，部分零售掃描器可能較難讀取，請先試掃。" : "請先試掃確認。"}`,
-      `Changed ${changes.join(" and ")}. ${shortened ? "Retail barcodes shorter than standard can be harder for some scanners, so test it first." : "Test it first."}`,
-    );
+    $("bc-fit-note").textContent = changes.length
+      ? tr("barcode.adjusted_label", {
+        changes: QRI18n.list(changes),
+        advice: tr(shortened ? "barcode.test_short_barcode" : "barcode.test_print"),
+      })
+      : tr("barcode.test_print");
   }
 
   $("bc-fit-adjust").addEventListener("click", adjustToLabel);
@@ -442,14 +434,15 @@
   /* The barcode libraries are large, so load them when the tab first opens. */
   document.addEventListener("qrtabchange", async (e) => {
     if (e.detail !== "barcode" || ready) return;
-    emptyBox.textContent = tr("載入中…", "Loading…");
+    QRI18n.setMessage(emptyBox, "barcode.loading");
     try {
       await libraries();
       ready = true;
+      QRI18n.setMessage(emptyBox);
       update();
     } catch {
       emptyBox.hidden = true;
-      errorBox.textContent = tr("條碼工具載入失敗，請連線後重新整理", "Couldn't load the barcode tools. Reconnect and reload the page");
+      QRI18n.setMessage(errorBox, "barcode.couldnt_load_the_barcode_tools_reconnect_and");
     }
   });
 })();

@@ -9,6 +9,8 @@ python -m unittest discover -s tests -p "test_python_*.py" -v
 
 The Python checks cover the four contact types, country codes, Chinese text, multiline messages, vCard escaping, matching CSV/Excel templates, BOM input, English headers, and actual PNG/JPG/SVG batch exports. Files are generated in temporary directories.
 
+Run `node tests/locales.cjs` to check the language menu, offline cache entries, message keys, and interpolation parameters. Keep the same named parameters (such as `{size}`) in all language files. Markup looks up keys with `data-i18n` attributes and scripts use `tr(key, values)`.
+
 The checks use Playwright with an installed Google Chrome. Start a local server from the repository root with `python -m http.server 8765 --bind 127.0.0.1`, then run `node tests/browser-features.cjs` with `playwright` available on Node's module search path.
 
 For an isolated PowerShell setup:

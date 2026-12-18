@@ -19,7 +19,7 @@ QRForge 可產生、掃描與檢測 QR Code，也能製作可列印的條碼與�
 
 ## 網頁版
 
-開啟網頁版後，選擇所需功能。右上角可切換繁體中文與英文。 [開啟 QRForge](https://qrforge.stack-base.com/)
+開啟網頁版後，選擇所需功能。右上角的語言選單支援繁體中文、英文、日文、韓文、簡體中文、德文、法文、西班牙文、巴西葡萄牙文與葡萄牙葡萄牙文。語言偏好會儲存在此瀏覽器。 [開啟 QRForge](https://qrforge.stack-base.com/)
 
 | 分頁 | 操作與輸出 |
 | --- | --- |
@@ -138,6 +138,7 @@ qrforge/
 │   └── print.js             # PDF、EPS 與標籤版型
 ├── assets/                  # 品牌素材、圖示與批次匯入範本
 ├── libs/                    # 隨附的瀏覽器函式庫
+├── locales/                 # 十種網頁介面語系與共用文案鍵
 ├── fonts/                   # 說明文字使用的網頁字型
 ├── main.py                  # Python 命令列工具
 ├── requirements.txt         # Python 相依套件
@@ -155,7 +156,7 @@ qrforge/
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-部署時一併發布 `index.html`、`manifest.webmanifest`、`sw.js`、`css/`、`js/`、`libs/`、`fonts/`、`assets/`。若改用其他網域，也請檢查 `CNAME`、`robots.txt`、`sitemap.xml` 與 `index.html` 裡的正式站網址。更新預先快取的檔案時，請同步調整 `sw.js` 的 `VERSION` 與 `index.html` 中 CSS、JavaScript 路徑的 `?v=`。新版本會在舊版的頁面與視窗都關閉後啟用。
+部署時一併發布 `index.html`、`manifest.webmanifest`、`sw.js`、`css/`、`js/`、`libs/`、`locales/`、`fonts/`、`assets/`。若改用其他網域，也請檢查 `CNAME`、`robots.txt`、`sitemap.xml` 與 `index.html` 裡的正式站網址。更新預先快取的檔案時，請同步調整 `sw.js` 的 `VERSION` 與 `index.html` 中 CSS、JavaScript 路徑的 `?v=`。新版本會在舊版的頁面與視窗都關閉後啟用。
 
 安裝 Python 相依套件後，可執行下列測試。瀏覽器測試使用 Playwright 與 Google Chrome，並連到上方的本機伺服器。 [瀏覽器測試設定](tests/README.md)
 

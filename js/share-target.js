@@ -5,8 +5,8 @@
   const failure = params.get("share_error");
   if (failure) {
     document.getElementById("qi-error").textContent = failure === "size"
-      ? tr("一次最多分享 10 張圖片，每張 20 MB 以內", "Share up to 10 images, each under 20 MB")
-      : tr("無法接收分享內容，請重試或使用貼上與選擇圖片", "Couldn't receive the share. Try again, paste, or choose an image");
+      ? tr("share_target.share_up_to_10_images_each_under")
+      : tr("share_target.couldnt_receive_the_share_try_again_paste");
     params.delete("share_error");
     QRTabs.select("generate");
   }
@@ -34,7 +34,7 @@
       files = entry.files || [];
     } catch {
       QRTabs.select("generate");
-      document.getElementById("qi-error").textContent = tr("分享內容已失效，請重新分享", "This share has expired. Please share it again");
+      document.getElementById("qi-error").textContent = tr("share_target.this_share_has_expired_please_share_it");
     }
     params.delete("share_id");
   }

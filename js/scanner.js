@@ -6,6 +6,7 @@
   const MAX_SIDE = 2000;
   const SVG_SIDE = 1500;
   const $ = (id) => document.getElementById(id);
+  const setMessage = QRI18n.setMessage;
 
   const JSQR = () => QRTabs.loadScript("libs/jsQR.js");
   const ZXING = () => QRTabs.loadScript("libs/zxing.min.js");
@@ -31,7 +32,10 @@
         const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(source));
         const result = reader.decode(bitmap, hints);
         const format = ZXing.BarcodeFormat[result.getBarcodeFormat()];
-        return { text: result.getText(), info: { kind: format === "QR_CODE" ? "QR Code" : tr("條碼", "Barcode"), detail: format } };
+        return { text: result.getText(), info: () => ({
+          kind: format === "QR_CODE" ? tr("ui.qr_code") : tr("ui.barcode"),
+          detail: format,
+        }) };
       } catch { /* No readable barcode in this frame is normal. */ }
       finally { reader.reset(); }
     }
@@ -97,11 +101,11 @@
 
   async function readFile(file) {
     const isSvg = file.type === "image/svg+xml" || /\.svg$/i.test(file.name);
-    if (!isSvg && !file.type.startsWith("image/")) throw new Error(tr("請選擇圖片檔", "Please choose an image file"));
+    if (!isSvg && !file.type.startsWith("image/")) throw new QRI18n.LocalizedError("scanner.please_choose_an_image_file");
     try {
       return await (isSvg ? readSvg(file) : createImageBitmap(file));
     } catch {
-      throw new Error(tr("這個檔案無法開啟，可能已損毀", "This file couldn't be opened. It may be damaged"));
+      throw new QRI18n.LocalizedError("scanner.this_file_couldnt_be_opened_it_may");
     }
   }
 
@@ -145,14 +149,14 @@
   function describe(text) {
     if (/^WIFI:/i.test(text)) {
       const ssid = /[:;]S:((?:\\.|[^;])*)/i.exec(text);
-      return { kind: "WiFi", detail: ssid ? `${tr("網路名稱", "Network")}: ${ssid[1].replace(/\\(.)/g, "$1")}` : "" };
+      return { kind: "WiFi", detail: ssid ? `${tr("scanner.network")}: ${ssid[1].replace(/\\(.)/g, "$1")}` : "" };
     }
-    if (/^https?:\/\//i.test(text)) return { kind: tr("網址", "Link"), href: text };
-    if (/^BEGIN:VCARD/i.test(text)) return { kind: tr("聯絡人", "Contact") };
+    if (/^https?:\/\//i.test(text)) return { kind: tr("ui.link"), href: text };
+    if (/^BEGIN:VCARD/i.test(text)) return { kind: tr("scanner.contact") };
     if (/^mailto:/i.test(text)) return describeEmail(text);
     if (/^tel:/i.test(text)) return describePhone(text);
     if (/^sms(?:to)?:/i.test(text)) return describeSms(text);
-    return { kind: tr("文字", "Text") };
+    return { kind: tr("ui.text") };
   }
 
   const readable = (value) => {
@@ -164,16 +168,16 @@
     const [recipient, query = ""] = text.slice(7).split(/\?(.*)/s);
     const fields = new URLSearchParams(query.replace(/\+/g, "%2B"));
     const detail = namedParts([
-      [tr("收件人", "To"), readable(recipient)],
-      [tr("主旨", "Subject"), fields.get("subject")],
-      [tr("內文", "Body"), fields.get("body")],
+      [tr("scanner.to"), readable(recipient)],
+      [tr("ui.subject"), fields.get("subject")],
+      [tr("scanner.body"), fields.get("body")],
     ]);
-    return { kind: "Email", detail, ...(detail && { href: text, action: tr("寄信", "Send email") }) };
+    return { kind: tr("ui.email"), detail, ...(detail && { href: text, action: tr("scanner.send_email") }) };
   }
 
   function describePhone(text) {
     const number = readable(text.slice(4)).trim();
-    return { kind: tr("電話", "Phone"), ...(/\d/.test(number) && { href: text, action: tr("撥打", "Call") }) };
+    return { kind: tr("ui.phone"), ...(/\d/.test(number) && { href: text, action: tr("scanner.call") }) };
   }
 
   /* SMSTO:number:message is an older form many generators still write. */
@@ -184,8 +188,8 @@
       return [readable(to), new URLSearchParams(query.replace(/\+/g, "%2B")).get("body") || ""];
     })();
     const href = old ? `sms:${encodeURI(number)}?body=${encodeURIComponent(body)}` : text;
-    const detail = namedParts([[tr("內文", "Body"), body]]);
-    return { kind: tr("簡訊", "SMS"), detail, ...(/\d/.test(number) && { href, action: tr("傳簡訊", "Send text") }) };
+    const detail = namedParts([[tr("scanner.body"), body]]);
+    return { kind: tr("ui.sms"), detail, ...(/\d/.test(number) && { href, action: tr("scanner.send_text") }) };
   }
 
   /* jsQR only understands UTF-8 and returns "" for anything else, so try older
@@ -202,69 +206,76 @@
       } catch { /* Not this encoding. */ }
     }
     const pieces = (String.fromCharCode(...bytes).match(/[A-Za-z0-9][\x20-\x7e]{2,}/g) || []).map((piece) => piece.trim()).join(", ");
-    const size = tr(`${bytes.length} 位元組，不是一般文字`, `${bytes.length} bytes that aren't plain text`);
     return {
       text: Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(" "),
-      info: {
-        kind: tr("二進位資料", "Binary data"),
-        detail: pieces ? tr(`${size}。看得出的片段：${pieces}`, `${size}. Readable parts: ${pieces}`) : size,
+      info: () => {
+        const size = tr("scanner.value_bytes_that_arent_plain_text", { value: bytes.length });
+        return {
+          kind: tr("scanner.binary_data"),
+          detail: pieces ? tr("scanner.size_readable_parts_pieces", { size, pieces }) : size,
+        };
       },
     };
   }
 
   /* Returns the row, moving it to the top if this text was already read. */
-  function addScanResult({ text, info = describe(text) }) {
+  function addScanResult({ text, info = () => describe(text) }) {
     if (seen.has(text)) {
-      scanResults.prepend(seen.get(text));
-      return seen.get(text);
+      const { row } = seen.get(text);
+      scanResults.prepend(row);
+      return row;
     }
 
+    const initialInfo = info();
     const row = document.createElement("div");
     row.className = "scan-row";
     const kind = document.createElement("span");
     kind.className = "scan-kind";
-    kind.textContent = info.kind;
     const value = document.createElement("div");
     value.className = "scan-value";
     value.textContent = text;
     row.append(kind, value);
-    if (info.detail) {
-      const detail = document.createElement("div");
-      detail.className = "scan-detail";
-      detail.textContent = info.detail;
-      row.append(detail);
-    }
+    const detail = document.createElement("div");
+    detail.className = "scan-detail";
+    row.append(detail);
 
     const actions = document.createElement("div");
+    let open;
     actions.className = "scan-actions";
     /* Links are never opened automatically: a QR code is untrusted input. */
-    if (info.href) {
-      const open = document.createElement("a");
+    if (initialInfo.href) {
+      open = document.createElement("a");
       open.className = "btn btn-primary btn-sm";
-      open.href = info.href;
+      open.href = initialInfo.href;
       /* Email, phone and SMS addresses hand over to another app, so no blank tab is left behind. */
-      if (!info.action) {
+      if (!initialInfo.action) {
         open.target = "_blank";
         open.rel = "noopener noreferrer";
       }
-      open.textContent = info.action || tr("開啟連結", "Open link");
       actions.append(open);
     }
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "btn btn-secondary btn-sm";
-    copy.textContent = tr("複製", "Copy");
+    QRI18n.setMessage(copy, "scanner.copy");
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(text);
-        copy.textContent = tr("已複製", "Copied");
+        QRI18n.setMessage(copy, "scanner.copied");
       } catch {
-        copy.textContent = tr("無法複製", "Couldn't copy");
+        QRI18n.setMessage(copy, "scanner.couldnt_copy");
       }
     });
     actions.append(copy);
     row.append(actions);
-    seen.set(text, row);
+    function renderInfo(current = info()) {
+      kind.textContent = current.kind;
+      detail.hidden = !current.detail;
+      detail.textContent = current.detail || "";
+      if (open) open.textContent = current.action || tr("scanner.open_link");
+    }
+    renderInfo(initialInfo);
+    seen.set(text, { row, renderInfo });
     scanResults.prepend(row);
     return row;
   }
@@ -312,9 +323,9 @@
 
   async function startCamera() {
     toDetect.hidden = true;
-    scanStatus.textContent = "";
+    setMessage(scanStatus);
     if (!navigator.mediaDevices || !window.isSecureContext) {
-      scanStatus.textContent = tr("這個網址無法使用相機，請改用 HTTPS 開啟，或選擇圖片", "The camera needs HTTPS. Open the app over HTTPS, or choose an image");
+      setMessage(scanStatus, "scanner.the_camera_needs_https_open_the_app");
       return;
     }
     const session = ++cameraSession;
@@ -323,7 +334,7 @@
     overlay.hidden = false;
     document.body.classList.add("camera-open");
     history.pushState({ qrCamera: true }, "");
-    overlayHint.textContent = tr("正在開啟相機…", "Starting the camera…");
+    setMessage(overlayHint, "scanner.starting_the_camera");
     $("scan-close").focus();
     try {
       /* Ask right away, while the tap still counts as the reason for the prompt. */
@@ -339,26 +350,25 @@
       video.srcObject = stream;
       await library;
       if (session !== cameraSession) return;
-      overlayHint.textContent = tr("將 QR Code 或條碼對準框內", "Point the camera at a QR code or barcode");
+      setMessage(overlayHint, "scanner.point_the_camera_at_a_qr_code");
       /* Some browsers only start the picture after a tap on it. */
       video.play().catch(() => {
-        overlayHint.textContent = tr("輕觸畫面開始", "Tap the screen to start");
+        setMessage(overlayHint, "scanner.tap_the_screen_to_start");
       });
       scanFrame();
     } catch (err) {
       cameraOpening = false;
       if (session !== cameraSession) return;
       stopCamera();
-      scanStatus.textContent = err.name === "NotAllowedError"
-        ? tr("相機權限被拒絕，可在瀏覽器設定中允許，或改選圖片", "Camera access was denied. Allow it in your browser settings, or choose an image")
-        : tr(`無法開啟相機（${err.name}），可以改選圖片`, `Couldn't start the camera (${err.name}). Try choosing an image`);
+      if (err.name === "NotAllowedError") setMessage(scanStatus, "scanner.camera_access_was_denied_allow_it_in");
+      else setMessage(scanStatus, "scanner.couldnt_start_the_camera_value_try_choosing", { value: err.name });
     }
   }
 
   $("scan-camera-btn").addEventListener("click", startCamera);
   $("scan-close").addEventListener("click", stopCamera);
   video.addEventListener("click", () => {
-    video.play().then(() => { overlayHint.textContent = tr("將 QR Code 或條碼對準框內", "Point the camera at a QR code or barcode"); }).catch(() => {});
+    video.play().then(() => setMessage(overlayHint, "scanner.point_the_camera_at_a_qr_code")).catch(() => {});
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") stopCamera(); });
   /* On phones, Back should close the camera rather than leave the site. */
@@ -366,7 +376,7 @@
 
   async function scanImage(file) {
     const run = ++scanRun;
-    scanStatus.textContent = tr("讀取中…", "Reading…");
+    setMessage(scanStatus, "scanner.reading");
     toDetect.hidden = true;
     try {
       await ZXING();
@@ -385,15 +395,11 @@
       if (run !== scanRun) return;
       lastFile = file;
       toDetect.hidden = false;
-      if (read.length) {
-        scanStatus.textContent = read.length > 1
-          ? tr(`這張圖片讀到 ${read.length} 個不同的 QR Code 或條碼`, `Found ${read.length} different QR codes or barcodes in this image`)
-          : "";
-      } else {
-        scanStatus.textContent = tr("這張圖片讀不到 QR Code 或條碼", "No QR code or barcode could be read from this image");
-      }
+      if (read.length > 1) setMessage(scanStatus, "scanner.found_value_different_qr_codes_or_barcodes", { value: read.length });
+      else if (read.length) setMessage(scanStatus);
+      else setMessage(scanStatus, "scanner.no_qr_code_or_barcode_could_be");
     } catch (err) {
-      if (run === scanRun) scanStatus.textContent = err.message;
+      if (run === scanRun) QRI18n.setError(scanStatus, err, "scanner.image_read_failed");
     }
   }
 
@@ -411,13 +417,14 @@
   /* ── Check ─────────────────────────────────────────────────────── */
   const report = $("detect-report");
   let detectRun = 0;
+  let renderReport;
 
   const verdictText = (grade) => ({
-    A: tr("可以順利掃描", "Scans reliably"),
-    B: tr("可以掃描，品質良好", "Scans well"),
-    C: tr("大多可以掃描，但有風險", "Usually scans, with some risk"),
-    D: tr("部分手機可能掃不出來", "Some phones may not scan it"),
-    F: tr("很可能掃不出來", "Likely won't scan"),
+    A: tr("scanner.scans_reliably"),
+    B: tr("scanner.scans_well"),
+    C: tr("scanner.usually_scans_with_some_risk"),
+    D: tr("scanner.some_phones_may_not_scan_it"),
+    F: tr("scanner.likely_wont_scan"),
   })[grade];
 
   function statRow(label, value, grade) {
@@ -471,7 +478,7 @@
     canvas.width = canvas.height = (analysis.size + 2) * CELL;
     canvas.className = "detect-map";
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", tr("損傷圖", "Damage map"));
+    canvas.setAttribute("aria-label", tr("scanner.damage_map"));
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -504,20 +511,20 @@
   function showFailure(image) {
     const contrast = imageContrast(image);
     const tips = [
-      tr("確認整個 QR Code 都在圖片內，三個角落的方塊要清楚", "Make sure the whole code is in the image, including the three corner squares"),
-      tr("避免模糊、反光與過度傾斜", "Avoid blur, glare, and steep angles"),
+      tr("scanner.make_sure_the_whole_code_is_in"),
+      tr("scanner.avoid_blur_glare_and_steep_angles"),
     ];
-    if (contrast < 3) tips.push(tr("圖片對比太低，請加深圖案或淡化背景", "Contrast is too low. Darken the code or lighten the background"));
-    report.replaceChildren(verdict("F", tr("找不到可讀取的 QR Code", "No readable QR code found"), tr("可以試試這些方法：", "Try these fixes:")), tipList(tips));
+    if (contrast < 3) tips.push(tr("scanner.contrast_is_too_low_darken_the_code"));
+    report.replaceChildren(verdict("F", tr("scanner.no_readable_qr_code_found"), tr("scanner.try_these_fixes")), tipList(tips));
   }
 
   /* Plain-language advice for whatever lowered the grade. */
   function adviceFor(sample, grades) {
     const tips = [];
-    if (grades.contrast !== "A") tips.push(tr("對比偏低：加深圖案顏色，或使用較淺的背景", "Low contrast: use a darker code or a lighter background"));
-    if (grades.quiet !== "A") tips.push(tr("周圍留白不足：在 QR Code 四周多留一些空白", "Tight margins: leave more blank space around the code"));
-    if (grades.damage !== "A") tips.push(tr("圖案有損傷：請更換圖片，或提高容錯能力後重新產生", "Damage found: use a cleaner image, or recreate the code with more error correction"));
-    if (sample.inverted) tips.push(tr("淺色圖案配深色背景：部分掃描器讀不到，建議改為深色圖案", "Light code on a dark background: some scanners can't read this, so a dark code is safer"));
+    if (grades.contrast !== "A") tips.push(tr("scanner.low_contrast_use_a_darker_code_or"));
+    if (grades.quiet !== "A") tips.push(tr("scanner.tight_margins_leave_more_blank_space_around"));
+    if (grades.damage !== "A") tips.push(tr("scanner.damage_found_use_a_cleaner_image_or"));
+    if (sample.inverted) tips.push(tr("scanner.light_code_on_a_dark_background_some"));
     return tips;
   }
 
@@ -529,12 +536,14 @@
 
     const body = document.createElement("tbody");
     body.append(
-      statRow(tr("內容", "Content"), code.data || tr(`${code.binaryData.length} 位元組的資料`, `${code.binaryData.length} bytes of data`)),
-      statRow(tr("對比", "Contrast"), `${sample.contrast.toFixed(1)}:1`, grades.contrast),
-      statRow(tr("周圍留白", "Margin"), tr(`${sample.quietZone >= 4 ? "足夠" : `${sample.quietZone} 格，建議 4 格`}`, `${sample.quietZone >= 4 ? "Enough" : `${sample.quietZone} of 4 recommended`}`), grades.quiet),
-      statRow(tr("損傷", "Damage"), analysis.erroredCodewords || analysis.functionErrors || analysis.uncorrectable
-        ? tr(`已用掉 ${used}% 的修復能力`, `${used}% of repair capacity used`)
-        : tr("沒有發現損傷", "None found"), grades.damage),
+      statRow(tr("ui.content"), code.data || tr("scanner.value_bytes_of_data", { value: code.binaryData.length })),
+      statRow(tr("scanner.contrast"), `${QRI18n.decimal(sample.contrast)}:1`, grades.contrast),
+      statRow(tr("scanner.margin"), sample.quietZone >= 4
+        ? tr("scanner.margin_enough")
+        : tr("scanner.margin_modules", { margin: sample.quietZone }), grades.quiet),
+      statRow(tr("scanner.damage"), analysis.erroredCodewords || analysis.functionErrors || analysis.uncorrectable
+        ? tr("scanner.used_of_repair_capacity_used", { used: used })
+        : tr("scanner.none_found"), grades.damage),
     );
     const table = document.createElement("table");
     table.className = "detect-table";
@@ -542,10 +551,10 @@
 
     const techBody = document.createElement("tbody");
     techBody.append(
-      statRow(tr("版本", "Version"), `${analysis.version} (${analysis.size} × ${analysis.size})`),
-      statRow(tr("容錯等級", "Error correction"), analysis.level),
-      statRow(tr("遮罩", "Mask"), String(analysis.mask)),
-      statRow(tr("錯誤碼字", "Codeword errors"), `${analysis.erroredCodewords} / ${analysis.totalCodewords}`),
+      statRow(tr("scanner.version"), `${analysis.version} (${analysis.size} × ${analysis.size})`),
+      statRow(tr("scanner.error_correction"), analysis.level),
+      statRow(tr("scanner.mask"), String(analysis.mask)),
+      statRow(tr("scanner.codeword_errors"), `${analysis.erroredCodewords} / ${analysis.totalCodewords}`),
     );
     const techTable = document.createElement("table");
     techTable.className = "detect-table";
@@ -553,7 +562,7 @@
     const tech = document.createElement("details");
     tech.className = "more";
     const techSummary = document.createElement("summary");
-    techSummary.textContent = tr("技術資訊", "Technical details");
+    techSummary.textContent = tr("scanner.technical_details");
     tech.append(techSummary, techTable);
 
     const side = document.createElement("div");
@@ -567,7 +576,7 @@
     keyData.className = "key key-data";
     const keyFunction = document.createElement("span");
     keyFunction.className = "key key-function";
-    caption.append(keyData, tr("內容損傷", "Content damage"), keyFunction, tr("定位區損傷", "Corner or format damage"));
+    caption.append(keyData, tr("scanner.content_damage"), keyFunction, tr("scanner.corner_or_format_damage"));
     figure.append(damageMap(sample, analysis), caption);
 
     const layout = document.createElement("div");
@@ -576,13 +585,10 @@
 
     const note = document.createElement("p");
     note.className = "detect-note";
-    note.textContent = tr(
-      "評等是依圖片估算，不是 ISO/IEC 15415 正式驗證。大量印刷前請先實際印一張測試。",
-      "Grades are estimates from the image, not an ISO/IEC 15415 verification. Test a printed sample before a large print run.",
-    );
+    note.textContent = tr("scanner.grades_are_estimates_from_the_image_not");
 
     const tips = adviceFor(sample, grades);
-    const nodes = [verdict(grades.overall, verdictText(grades.overall), tips.length ? tr("可以這樣改善：", "How to improve it:") : tr("沒有發現問題。", "No problems found."))];
+    const nodes = [verdict(grades.overall, verdictText(grades.overall), tips.length ? tr("scanner.how_to_improve_it") : tr("scanner.no_problems_found"))];
     if (tips.length) nodes.push(tipList(tips));
     nodes.push(layout, note);
     return nodes;
@@ -597,7 +603,7 @@
       const section = document.createElement("section");
       section.className = "detect-item";
       const heading = document.createElement("h3");
-      heading.textContent = tr(`第 ${index + 1} 個 QR Code，共 ${codes.length} 個`, `QR code ${index + 1} of ${codes.length}`);
+      heading.textContent = tr("scanner.qr_code_value_of_value2", { value: index + 1, value2: codes.length });
       section.append(heading, ...reportNodes(code, image));
       return section;
     }));
@@ -605,14 +611,16 @@
 
   async function detectImage(file) {
     const run = ++detectRun;
-    report.textContent = tr("檢測中…", "Checking…");
+    renderReport = null;
+    setMessage(report, "scanner.checking");
     try {
       const { codes, image } = await decodeAll(await readFile(file));
       if (run !== detectRun) return;
-      if (codes.length) showReports(codes, image);
-      else showFailure(image);
+      setMessage(report);
+      renderReport = codes.length ? () => showReports(codes, image) : () => showFailure(image);
+      renderReport();
     } catch (err) {
-      if (run === detectRun) report.textContent = err.message;
+      if (run === detectRun) QRI18n.setError(report, err, "scanner.image_read_failed");
     }
   }
 
@@ -627,6 +635,10 @@
   });
 
   /* Release the camera as soon as it isn't on screen. */
+  document.addEventListener("qrlangchange", () => {
+    for (const { renderInfo } of seen.values()) renderInfo();
+    renderReport?.();
+  });
   document.addEventListener("qrtabchange", stopCamera);
   /* Android hides the page while its own permission dialog is up, so wait that out. */
   document.addEventListener("visibilitychange", () => { if (document.hidden && !cameraOpening) stopCamera(); });

@@ -56,13 +56,13 @@ const QRExtras = (() => {
     const revision = ++logoRevision;
     if (!file) { logo = null; logoUrl = ""; logoAlpha = null; return; }
     if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
-      throw new Error(tr("請選擇 5 MB 以內的 PNG、JPG 或 WebP", "Choose a PNG, JPG or WebP under 5 MB"));
+      throw new QRI18n.LocalizedError("qr_extras.choose_a_png_jpg_or_webp_under");
     }
     let bitmap;
     try {
       bitmap = await createImageBitmap(file);
     } catch {
-      throw new Error(tr("這張圖片無法開啟，可能已損毀", "This image couldn't be opened. It may be damaged"));
+      throw new QRI18n.LocalizedError("qr_extras.this_image_couldnt_be_opened_it_may");
     }
     if (revision !== logoRevision) { bitmap.close(); return; }
     const canvas = document.createElement("canvas");

@@ -67,19 +67,20 @@ function splitTokens(content) {
 const logWrap = document.getElementById("log-wrap");
 const logArea = document.getElementById("log-area");
 
-function log(msg, cls = "log-info") {
+function log(cls, key, values, name) {
   logWrap.hidden = false;
   if (cls === "log-err" || cls === "log-warn") logWrap.open = true;
   const line = document.createElement("div");
   line.className = cls;
-  line.textContent = msg;
+  if (key) QRI18n.setMessage(line, key, values);
+  else line.textContent = name;
   logArea.appendChild(line);
   logArea.scrollTop = logArea.scrollHeight;
 }
-function logOk(msg)   { log("✓ " + msg, "log-ok"); }
-function logErr(msg)  { log("✗ " + msg, "log-err"); }
-function logInfo(msg) { log("ℹ " + msg, "log-info"); }
-function logWarn(msg) { log("⚠ " + msg, "log-warn"); }
+function logOk(name) { log("log-ok", null, null, name); }
+function logErr(key, values) { log("log-err", key, values); }
+function logInfo(key, values) { log("log-info", key, values); }
+function logWarn(key, values) { log("log-warn", key, values); }
 
 function clearLog() {
   logArea.innerHTML = "";
@@ -92,7 +93,7 @@ const spinner    = document.getElementById("spinner");
 const spinnerMsg = document.getElementById("spinner-msg");
 
 function showSpinner() {
-  spinnerMsg.textContent = tr("處理中…", "Working…");
+  QRI18n.setMessage(spinnerMsg, "app.working");
   spinner.classList.add("visible");
 }
 function hideSpinner() {
@@ -157,7 +158,7 @@ function renderCard(filename, qr) {
   const dlBtn = document.createElement("button");
   dlBtn.type = "button";
   dlBtn.className = "btn btn-secondary btn-sm";
-  dlBtn.textContent = tr("下載", "Download");
+  QRI18n.setMessage(dlBtn, "ui.download");
   dlBtn.addEventListener("click", () => downloadSingle(filename, qr));
 
   card.appendChild(wrap);
@@ -166,14 +167,14 @@ function renderCard(filename, qr) {
   document.getElementById("results-grid").appendChild(card);
 }
 
-const zipLabel = () => tr("全部下載 (ZIP)", "Download all (ZIP)");
+const zipLabel = () => tr("app.download_all_zip");
 
 function updateBatchControls() {
   const zipBtn  = document.getElementById("zip-btn");
   const dlBtn   = document.getElementById("single-dl-btn");
   const n       = results.length;
 
-  document.getElementById("count-label").textContent = String(n);
+  document.getElementById("count-label").textContent = QRI18n.number(n);
   document.getElementById("zip-label").textContent = zipLabel();
   document.getElementById("label-btn").disabled = n === 0;
   document.getElementById("batch-empty").hidden = n > 0;
@@ -187,7 +188,7 @@ function limitReached() {
   if (results.length < BATCH_LIMIT) return false;
   if (!limitWarned) {
     limitWarned = true;
-    logWarn(tr(`已達每批 ${BATCH_LIMIT} 張上限，其餘內容未產生`, `Reached the limit of ${BATCH_LIMIT} per batch. The rest was skipped`));
+    logWarn("app.batch_limit_reached", { BATCH_LIMIT: BATCH_LIMIT });
   }
   return true;
 }
@@ -231,12 +232,12 @@ document.getElementById("zip-btn").addEventListener("click", async () => {
   const zipBtn = document.getElementById("zip-btn");
   const label  = document.getElementById("zip-label");
   zipBtn.disabled = true;
-  label.textContent = tr("打包中…", "Packing…");
+  label.textContent = tr("app.packing");
 
   try {
     await QRTabs.loadScript("libs/jszip.min.js");
   } catch {
-    logErr(tr("無法載入 ZIP 工具，請確認網路連線後再試一次", "The ZIP tool couldn't be loaded. Check your connection and try again"));
+    logErr("app.the_zip_tool_couldnt_be_loaded_check");
     zipBtn.disabled = false;
     label.textContent = zipLabel();
     return;
@@ -279,13 +280,13 @@ function updateBatchLabelFit() {
   const densest = Math.max(...results.map(({ qr }) => qr.matrix.size));
   const sideOf = (layout) => Math.min(layout.label[0], layout.label[1]) - 4;
   const tooSmall = (layout) => sideOf(layout) / (densest + 8) < MIN_LABEL_MODULE_MM;
-  for (const option of labelSelect.options) markSheet(option, tooSmall(QRPrint.LABEL_LAYOUTS[option.value]) ? tr("太小", "too small") : "");
+  for (const option of labelSelect.options) markSheet(option, tooSmall(QRPrint.LABEL_LAYOUTS[option.value]) ? tr("app.too_small") : "");
   const layout = QRPrint.LABEL_LAYOUTS[labelSelect.value];
-  const side = sideOf(layout).toFixed(1);
+  const side = QRI18n.decimal(sideOf(layout));
   box.className = `fit-status ${tooSmall(layout) ? "small" : "ok"}`;
   box.textContent = tooSmall(layout)
-    ? tr(`⚠ 太小：最多約 ${side} mm，內容最多的 QR Code 可能難以掃描`, `⚠ Too small: about ${side} mm at most, so the densest QR code may be hard to scan`)
-    : tr(`✓ 每張自動符合標籤，最多約 ${side} mm`, `✓ Each fits its label, at about ${side} mm at most`);
+    ? tr("app.too_small_about_side_mm_at_most", { side: side })
+    : tr("app.each_fits_its_label_at_about_side", { side: side });
 }
 labelSelect.addEventListener("change", updateBatchLabelFit);
 
@@ -306,7 +307,7 @@ document.getElementById("label-btn").addEventListener("click", () => {
       const text = mode === "filename" ? filename : mode === "custom" ? document.getElementById("label-caption").value : "";
       const widthMm = Math.min(cell.width - 4, cell.height - (text ? 9 : 4));
       const caption = QRPrint.layoutCaption(text, widthMm, captionLimits(widthMm), "sans");
-      if (caption?.tooLong) throw new Error(tr("標籤文字太長，請縮短文字", "Label text is too long. Please shorten it"));
+      if (caption?.tooLong) throw new QRI18n.LocalizedError("app.label_text_is_too_long_please_shorten");
       const moduleMm = widthMm / (qr.matrix.size + 8);
       if (moduleMm < MIN_LABEL_MODULE_MM) tooSmall++;
       const canvas = QRPrint.paintWithCaption(document.createElement("canvas"), qr.canvas, caption, qr.canvas.width / widthMm);
@@ -314,15 +315,15 @@ document.getElementById("label-btn").addEventListener("click", () => {
       return QRPrint.vectorOps(QRExtras.vector(canvas), cell.x + (cell.width-widthMm)/2, cell.y + (cell.height-heightMm)/2, widthMm/canvas.width, pageHeight);
     });
     if (tooSmall) {
-      logWarn(tr(
-        `${tooSmall} 張 QR Code 在這種標籤上會太小，可能難以掃描，建議改用較大的標籤`,
-        `${tooSmall} QR code(s) would be too small on this label and may be hard to scan. Try a larger label`,
-      ));
+      logWarn("app.batch_label_too_small", { tooSmall: tooSmall });
     }
     const url = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
     const a = document.createElement("a"); a.href = url; a.download = `qrcode-labels-${key}.pdf`; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch (err) { logErr(err.message); }
+  } catch (err) {
+    if (err instanceof QRI18n.LocalizedError) logErr(err.key, err.values);
+    else logErr("app.label_export_failed");
+  }
 });
 
 /* ── Business logic ──────────────────────────────────────────────── */
@@ -342,7 +343,7 @@ function formatQrData(row) {
     // Earlier files kept the number in 資料, and a contact's name in `name`.
     const number = t === "vcard" ? row.phone : row.phone || row.data;
     const full = QRExtras.phoneNumber(row.country, number);
-    if (full === null) throw new Error(tr(`國碼「${row.country}」不正確，請輸入 1 到 4 位數字`, `Country code "${row.country}" isn't valid. Use 1 to 4 digits`));
+    if (full === null) throw new QRI18n.LocalizedError("app.country_code_value_isnt_valid_use_1", { value: row.country });
     if (t === "vcard") return QRExtras.payload(t, { ...row, name: row.fullName || row.name });
     return QRExtras.payload(t, { ...row, data: full });
   }
@@ -352,7 +353,7 @@ function formatQrData(row) {
     const security = row.security || "WPA";
     return wifiPayload(security, row.ssid || "", row.password || "");
   }
-  throw new Error(tr(`不支援的類型「${row.type}」`, `Unsupported type: "${row.type}"`));
+  throw new QRI18n.LocalizedError("app.unsupported_type_value", { value: row.type });
 }
 
 function generateFilename(row, index) {
@@ -365,13 +366,13 @@ function generateFilename(row, index) {
 /* ── TXT processing ──────────────────────────────────────────────── */
 async function processTxt(content, stem) {
   const trimmed = content.trim();
-  if (!trimmed) { logWarn(tr(`${stem}.txt：檔案是空的`, `${stem}.txt: the file is empty`)); return; }
+  if (!trimmed) { logWarn("app.stem_txt_the_file_is_empty", { stem: stem }); return; }
 
   const tokens = splitTokens(trimmed);
   const flags  = tokens.map(isUrl);
 
   if (tokens.length > 0 && flags.every(Boolean)) {
-    logInfo(tr(`${stem}.txt：判斷為 ${tokens.length} 個網址`, `${stem}.txt: found ${tokens.length} URL(s)`));
+    logInfo("app.stem_txt_found_value2_url_s", { stem: stem, value2: tokens.length });
     if (tokens.length === 1) {
       await addResult(stem, tokens[0]);
       logOk(`${stem}`);
@@ -384,7 +385,7 @@ async function processTxt(content, stem) {
       }
     }
   } else {
-    logInfo(tr(`${stem}.txt：判斷為純文字，整份檔案產生一張`, `${stem}.txt: treated as plain text, one code for the whole file`));
+    logInfo("app.stem_txt_treated_as_plain_text_one", { stem: stem });
     await addResult(stem, trimmed);
     logOk(stem);
   }
@@ -394,11 +395,11 @@ async function processTxt(content, stem) {
 async function processCsv(content, stem) {
   const text = content.replace(/^﻿/, "");
   const lines = text.split(/\r?\n/);
-  if (lines.length === 0) { logWarn(tr(`${stem}.csv：檔案是空的`, `${stem}.csv: the file is empty`)); return; }
+  if (lines.length === 0) { logWarn("app.stem_csv_the_file_is_empty", { stem: stem }); return; }
 
   const headers = parseCsvLine(lines[0]);
   if (!headers.includes("類型")) {
-    logErr(tr(`${stem}.csv：缺少必要欄位「類型」，可下載範本參考`, `${stem}.csv: missing the required column "類型". See the template`));
+    logErr("app.csv_type_column_missing", { stem: stem });
     return;
   }
 
@@ -419,10 +420,11 @@ async function processCsv(content, stem) {
       logOk(fname);
       count++;
     } catch (err) {
-      logErr(tr(`${stem}.csv 第 ${i} 行：${err.message}`, `${stem}.csv line ${i}: ${err.message}`));
+      const detail = err instanceof QRI18n.LocalizedError ? err : new QRI18n.LocalizedError("app.row_encode_error");
+      logErr("app.stem_csv_line_i_value3", { stem, i, value3: detail });
     }
   }
-  if (count === 0) logWarn(tr(`${stem}.csv：沒有可產生的內容`, `${stem}.csv: nothing to create`));
+  if (count === 0) logWarn("app.stem_csv_nothing_to_create", { stem: stem });
 }
 
 function parseCsvLine(line) {
@@ -450,20 +452,20 @@ async function processExcel(arrayBuffer, stem) {
   try {
     await QRTabs.loadScript("libs/xlsx.full.min.js");
   } catch {
-    logErr(tr(`${stem}.xlsx：無法載入 Excel 工具，請確認網路連線後再試一次`, `${stem}.xlsx: the Excel tool couldn't be loaded. Check your connection and try again`));
+    logErr("app.stem_xlsx_the_excel_tool_couldnt_be", { stem: stem });
     return;
   }
 
   const wb    = XLSX.read(arrayBuffer, { type: "array" });
   const sheet = wb.Sheets[wb.SheetNames[0]];
-  if (!sheet) { logErr(tr(`${stem}.xlsx：無法讀取工作表`, `${stem}.xlsx: can't read the sheet`)); return; }
+  if (!sheet) { logErr("app.stem_xlsx_cant_read_the_sheet", { stem: stem }); return; }
 
   const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
-  if (aoa.length === 0) { logWarn(tr(`${stem}.xlsx：工作表是空的`, `${stem}.xlsx: the sheet is empty`)); return; }
+  if (aoa.length === 0) { logWarn("app.stem_xlsx_the_sheet_is_empty", { stem: stem }); return; }
 
   const headers = aoa[0].map(h => String(h ?? "").trim());
   if (!headers.includes("類型")) {
-    logErr(tr(`${stem}.xlsx：缺少必要欄位「類型」，可下載範本參考`, `${stem}.xlsx: missing the required column "類型". See the template`));
+    logErr("app.xlsx_type_column_missing", { stem: stem });
     return;
   }
 
@@ -485,10 +487,11 @@ async function processExcel(arrayBuffer, stem) {
       logOk(fname);
       count++;
     } catch (err) {
-      logErr(tr(`${stem}.xlsx 第 ${i} 行：${err.message}`, `${stem}.xlsx row ${i}: ${err.message}`));
+      const detail = err instanceof QRI18n.LocalizedError ? err : new QRI18n.LocalizedError("app.row_encode_error");
+      logErr("app.stem_xlsx_row_i_value3", { stem, i, value3: detail });
     }
   }
-  if (count === 0) logWarn(tr(`${stem}.xlsx：沒有可產生的內容`, `${stem}.xlsx: nothing to create`));
+  if (count === 0) logWarn("app.stem_xlsx_nothing_to_create", { stem: stem });
 }
 
 /* ── File dispatcher ─────────────────────────────────────────────── */
@@ -504,7 +507,7 @@ async function processFile(file) {
   } else if (ext === ".xlsx") {
     await processExcel(await readAsArrayBuffer(file), stem);
   } else {
-    logErr(tr(`不支援這種檔案：${name}`, `Unsupported file: ${name}`));
+    logErr("app.unsupported_file_name", { name: name });
   }
 }
 
@@ -541,7 +544,7 @@ async function runBatch(work) {
   updateBatchControls();
   updateScaleHint();
   if (results.length === 0) {
-    logWarn(tr("沒有產生任何 QR Code，請確認內容或檔案格式", "No QR codes were created. Check the content or file format"));
+    logWarn("app.no_qr_codes_were_created_check_the");
   }
 }
 
@@ -551,7 +554,11 @@ function handleFiles(fileList) {
   runBatch(async () => {
     for (const file of files) {
       if (limitReached()) break;
-      await processFile(file);
+      try {
+        await processFile(file);
+      } catch {
+        logErr("app.input_file_error", { name: file.name });
+      }
     }
   });
 }
@@ -561,8 +568,8 @@ document.getElementById("batch-list-btn").addEventListener("click", () => {
   const lines = document.getElementById("batch-list").value
     .split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const error = document.getElementById("batch-list-error");
-  error.textContent = "";
-  if (lines.length === 0) { error.textContent = tr("請至少輸入一行", "Enter at least one line"); return; }
+  QRI18n.setMessage(error);
+  if (lines.length === 0) { QRI18n.setMessage(error, "app.enter_at_least_one_line"); return; }
 
   runBatch(async () => {
     for (let i = 0; i < lines.length; i++) {
@@ -572,7 +579,7 @@ document.getElementById("batch-list-btn").addEventListener("click", () => {
         await addResult(fname, lines[i]);
         logOk(fname);
       } catch (err) {
-        logErr(tr(`第 ${i + 1} 行：內容太長`, `Line ${i + 1}: the content is too long`));
+        logErr("app.line_value_the_content_is_too_long", { value: i + 1 });
       }
     }
   });
@@ -627,8 +634,8 @@ function quickPayload() {
 }
 
 function emptyMessage() {
-  if (qiType() === "wifi") return tr("輸入 WiFi 名稱後，QR Code 會顯示在這裡", "Enter a network name and your QR code appears here");
-  return tr("開始輸入，QR Code 就會顯示在這裡", "Start typing and your QR code appears here");
+  if (qiType() === "wifi") return tr("app.enter_a_network_name_and_your_qr");
+  return tr("app.start_typing_and_your_qr_code_appears");
 }
 
 // Sized from the code's width, so the text keeps its proportions at any size.
@@ -670,29 +677,29 @@ function renderQuick() {
   qiFont.disabled = !qiCaption.value.trim();
   const fontState = data && qiCaption.value.trim() ? QRPrint.prepareCaptionFont(qiFont.value, renderQuick) : "ready";
   if (fontState === "loading") {
-    stageEmpty.textContent = tr("正在下載字型，只有第一次需要…", "Downloading the font. This only happens once…");
+    stageEmpty.textContent = tr("app.downloading_the_font_this_only_happens_once");
   } else if (data) {
     try {
       quickQr = withCaption(makeQr(data));
-      stage.appendChild(previewNode(tr("QR Code 預覽", "QR code preview"), quickQr));
+      stage.appendChild(previewNode(tr("app.qr_code_preview"), quickQr));
       stageEmpty.hidden = true;
-      if (fontState === "failed") qiError.textContent = tr("字型下載失敗，目前顯示的是黑體。連上網路後再改一次文字或字型即可重試。", "The font couldn't be downloaded, so this is using a sans-serif. Once you're online, change the text or font to try again.");
+      if (fontState === "failed") qiError.textContent = tr("app.the_font_couldnt_be_downloaded_so_this");
     } catch (err) {
       qiError.textContent = err instanceof RangeError
-        ? tr("下方文字太長，請縮短文字", "The text below the code is too long. Please shorten it")
-        : tr("內容太長，放不進一張 QR Code。請縮短內容或降低容錯能力。", "That's too much for one QR code. Shorten it or lower the error correction.");
+        ? tr("app.the_text_below_the_code_is_too")
+        : tr("app.thats_too_much_for_one_qr_code");
     }
   }
   qiDownload.disabled = !quickQr;
   updateShareRow();
   const typed = qiData.value.trim();
   document.getElementById("qi-data-hint").textContent = qiType() === "url" && data && data !== typed
-    ? tr(`會自動加上 https://，掃描後開啟 ${data}`, `https:// was added, so it opens ${data}`)
+    ? tr("app.https_was_added_so_it_opens_data", { data: data })
     : "";
   updatePhoneHints();
   updateScaleHint();
   checkQuickScan(data);
-  document.getElementById("qp-download-label").textContent = tr(`下載 ${getSettings().format}`, `Download ${getSettings().format}`);
+  document.getElementById("qp-download-label").textContent = tr("app.download_value", { value: getSettings().format });
 }
 
 // Shows the number the code will really dial, since a leading 0 may have been dropped.
@@ -713,24 +720,24 @@ function updateScaleHint() {
     const { width, height } = qr.canvas;
     if (format === "PDF") {
       const toMm = qr.moduleMm / scale;
-      notes.push(tr(`列印尺寸 ${(width * toMm).toFixed(1)} × ${(height * toMm).toFixed(1)} mm`, `Print size ${(width * toMm).toFixed(1)} × ${(height * toMm).toFixed(1)} mm`));
+      notes.push(tr("app.print_size_value_value2_mm", { value: QRI18n.decimal(width * toMm), value2: QRI18n.decimal(height * toMm) }));
     } else if (format === "SVG") {
-      notes.push(tr(`基準尺寸 ${width} × ${height} px，SVG 可任意放大`, `Base size ${width} × ${height} px. SVG scales to any size`));
+      notes.push(tr("app.base_size_width_height_px_svg_scales", { width: width, height: height }));
     } else {
-      notes.push(tr(`下載尺寸 ${width} × ${height} px`, `Download size ${width} × ${height} px`));
+      notes.push(tr("app.download_size_width_height_px", { width: width, height: height }));
     }
     const shown = batch
       ? document.querySelector("#results-grid .qr-canvas-wrap")?.getBoundingClientRect().width
       : stage.querySelector("canvas, img")?.getBoundingClientRect().width;
-    if (shown && shown < width - 1) notes.push(tr("預覽已縮小顯示", "Shown smaller here"));
+    if (shown && shown < width - 1) notes.push(tr("app.shown_smaller_here"));
   }
-  if (typed !== String(scale)) notes.unshift(tr(`已改用 ${scale}，範圍是 2 到 20`, `Using ${scale}, since the range is 2 to 20`));
-  hint.textContent = notes.join(tr("。", ". "));
+  if (typed !== String(scale)) notes.unshift(tr("app.using_scale_since_the_range_is_2", { scale: scale }));
+  hint.textContent = notes.join(tr("app.sentence_separator"));
 }
 
 function phoneHint(code, number, describe) {
   const full = QRExtras.phoneNumber(code, number);
-  if (full === null) return number.trim() ? tr("國碼請輸入 1 到 4 位數字，例如 +886", "Enter a country code of 1 to 4 digits, such as +886") : "";
+  if (full === null) return number.trim() ? tr("app.enter_a_country_code_of_1_to") : "";
   const shown = full.replace(/[^+\d*#,;]/g, "");
   return /\d/.test(shown) ? describe(shown) : "";
 }
@@ -739,11 +746,11 @@ function updatePhoneHints() {
   const type = qiType();
   document.getElementById("qi-phone-hint").textContent = ["phone", "sms"].includes(type)
     ? phoneHint(qiCountryCode.value, document.getElementById("qi-phone").value, number => type === "phone"
-      ? tr(`掃描後會撥打 ${number}`, `Scanning it calls ${number}`)
-      : tr(`掃描後會傳簡訊給 ${number}`, `Scanning it texts ${number}`))
+      ? tr("app.scanning_it_calls_number", { number: number })
+      : tr("app.scanning_it_texts_number", { number: number }))
     : "";
   document.getElementById("qi-contact-hint").textContent = type === "vcard"
-    ? phoneHint(qiContactCode.value, document.getElementById("qi-contact-phone").value, number => tr(`聯絡人的電話會存成 ${number}`, `The contact's number is saved as ${number}`))
+    ? phoneHint(qiContactCode.value, document.getElementById("qi-contact-phone").value, number => tr("app.the_contacts_number_is_saved_as_number", { number: number }))
     : "";
 }
 
@@ -754,12 +761,12 @@ function updateTypeFields() {
   document.getElementById("qi-data-row").hidden = isWifi || type === "vcard" || isPhone;
   document.getElementById("qi-phone-rows").hidden = !isPhone;
   document.getElementById("qi-wifi-rows").hidden = !isWifi;
-  document.getElementById("qi-data-label").textContent = type === "url" ? tr("網址", "Link") : tr("文字內容", "Text");
+  document.getElementById("qi-data-label").textContent = type === "url" ? tr("ui.link") : tr("app.text");
   document.getElementById("qi-contact-rows").hidden = type !== "vcard";
   document.getElementById("qi-subject-row").hidden = type !== "email";
   document.getElementById("qi-body-row").hidden = !["email", "sms"].includes(type);
-  if (type === "email") document.getElementById("qi-data-label").textContent = tr("收件人 Email", "Recipient email");
-  qiData.placeholder = type === "url" ? "https://example.com" : tr("在這裡輸入文字…", "Type your text here…");
+  if (type === "email") document.getElementById("qi-data-label").textContent = tr("app.recipient_email");
+  qiData.placeholder = type === "url" ? "https://example.com" : tr("app.type_your_text_here");
   document.getElementById("qi-password-row").hidden = document.getElementById("qi-security").value === "nopass";
 }
 
@@ -843,11 +850,8 @@ QRPrint.wireLabelSelect(quickSheetSelect);
 
 // Room to leave on each side when following Image size, so a printer shift doesn't clip it.
 const LABEL_MARGIN_MM = 1;
-const SHEET_MARK = / · (放不下|太小|won't fit|too small)$/;
-
 function markSheet(option, mark) {
-  const name = option.textContent.replace(SHEET_MARK, "");
-  option.textContent = mark ? `${name} · ${mark}` : name;
+  option.textContent = mark ? `${option.dataset.label} · ${mark}` : option.dataset.label;
 }
 
 // Either fills the label, or uses the same true size as a single PDF download.
@@ -874,27 +878,27 @@ function updateQuickSheet() {
   for (const option of quickSheetSelect.options) {
     const layout = QRPrint.LABEL_LAYOUTS[option.value];
     const { state } = quickSheetSize(layout);
-    markSheet(option, state === "over" ? tr("放不下", "won't fit") : state === "small" ? tr("太小", "too small") : "");
+    markSheet(option, state === "over" ? tr("app.wont_fit") : state === "small" ? tr("app.too_small") : "");
     const area = layout.label[0] * layout.label[1];
     if (state === "ok" && (!best || area < best.area)) best = { key: option.value, area, name: option.textContent };
   }
   const layout = QRPrint.LABEL_LAYOUTS[quickSheetSelect.value];
   const fit = quickSheetSize(layout);
-  const size = `${fit.widthMm.toFixed(1)} × ${fit.heightMm.toFixed(1)}`;
-  const label = `${layout.label[0]} × ${layout.label[1]}`;
+  const size = [fit.widthMm, fit.heightMm].map(mm => QRI18n.decimal(mm)).join(" × ");
+  const label = layout.label.map(mm => QRI18n.number(mm)).join(" × ");
   const box = document.getElementById("qp-sheet-fit");
   box.className = `fit-status ${fit.state}`;
   if (fit.state === "over") {
     const parts = [];
-    if (fit.spareWidth < 0) parts.push(tr(`寬了 ${(-fit.spareWidth).toFixed(1)} mm`, `${(-fit.spareWidth).toFixed(1)} mm too wide`));
-    if (fit.spareHeight < 0) parts.push(tr(`高了 ${(-fit.spareHeight).toFixed(1)} mm`, `${(-fit.spareHeight).toFixed(1)} mm too tall`));
-    box.textContent = tr(`✗ 放不下：QR Code ${size} mm，標籤 ${label} mm，${parts.join("、")}`, `✗ Won't fit: the QR code is ${size} mm and the label ${label} mm, so it's ${parts.join(" and ")}`);
+    if (fit.spareWidth < 0) parts.push(tr("app.value_mm_too_wide", { value: QRI18n.decimal(-fit.spareWidth) }));
+    if (fit.spareHeight < 0) parts.push(tr("app.value_mm_too_tall", { value: QRI18n.decimal(-fit.spareHeight) }));
+    box.textContent = tr("app.qr_label_overflow", { size, label, parts: QRI18n.list(parts) });
   } else if (fit.state === "small") {
-    box.textContent = tr(`⚠ 太小：每張 ${size} mm，可能難以掃描。請改用較大的標籤或縮短內容`, `⚠ Too small: ${size} mm each, which may be hard to scan. Use a larger label or shorter content`);
+    box.textContent = tr("app.too_small_size_mm_each_which_may", { size: size });
   } else if (fit.state === "tight") {
-    box.textContent = tr(`⚠ 放得下但幾乎貼邊：QR Code ${size} mm，標籤 ${label} mm`, `⚠ Fits, but only just: the QR code is ${size} mm and the label ${label} mm`);
+    box.textContent = tr("app.fits_but_only_just_the_qr_code", { size: size, label: label });
   } else {
-    box.textContent = tr(`✓ 每張印出 ${size} mm，標籤 ${label} mm`, `✓ Prints at ${size} mm on a ${label} mm label`);
+    box.textContent = tr("app.prints_at_size_mm_on_a_label", { size: size, label: label });
   }
   const actual = quickSheetMode.value === "actual";
   document.getElementById("qp-sheet-size-row").hidden = !actual;
@@ -904,7 +908,7 @@ function updateQuickSheet() {
   const switchButton = document.getElementById("qp-sheet-switch");
   switchButton.hidden = !best;
   if (best) {
-    switchButton.textContent = tr(`改用 ${best.name}`, `Use ${best.name}`);
+    switchButton.textContent = tr("app.use_value", { value: best.name });
     switchButton.dataset.key = best.key;
   }
 }
@@ -934,10 +938,7 @@ document.getElementById("qp-sheet-adjust").addEventListener("click", () => {
   const largest = Math.min(layout.label[0] - room, (layout.label[1] - room) * canvas.width / canvas.height);
   quickSheetSizeInput.value = Math.floor(largest * 10) / 10;
   updateQuickSheet();
-  document.getElementById("qp-sheet-note").textContent = tr(
-    `已將邊長從 ${before} 改為 ${quickSheetSizeInput.value} mm。`,
-    `Side changed from ${before} to ${quickSheetSizeInput.value} mm.`,
-  );
+  document.getElementById("qp-sheet-note").textContent = tr("app.side_changed_from_before_to_value2_mm", { before: before, value2: quickSheetSizeInput.value });
 });
 
 document.getElementById("qp-sheet-btn").addEventListener("click", () => {
@@ -981,9 +982,9 @@ settingsNode.addEventListener("change", (event) => {
 function updateFormatHint() {
   const hints = {
     PNG: "",
-    SVG: tr("可任意放大不失真，適合設計與大型印刷", "Scales to any size. Best for design work and large prints"),
-    JPG: tr("適合只接受 JPG 的系統", "For systems that only accept JPG"),
-    PDF: tr("可直接列印或交給印刷廠", "Ready to print or send to a print shop"),
+    SVG: tr("app.scales_to_any_size_best_for_design"),
+    JPG: tr("app.for_systems_that_only_accept_jpg"),
+    PDF: tr("app.ready_to_print_or_send_to_a"),
   };
   document.getElementById("format-hint").textContent = hints[getSettings().format];
 }
@@ -1054,8 +1055,8 @@ function checkQuickScan(data) {
     const ok = Boolean(read) && read.data === data;
     badge.className = `scan-badge ${ok ? "pass" : "fail"}`;
     badge.textContent = ok
-      ? tr("✓ 掃描測試通過", "✓ Scan test passed")
-      : tr("✗ 掃描測試失敗，請調整顏色、Logo 或內容", "✗ Scan test failed. Adjust the colors, logo, or content");
+      ? tr("app.scan_test_passed")
+      : tr("app.scan_test_failed_adjust_the_colors_logo");
   }, 250);
 }
 
@@ -1131,26 +1132,25 @@ function luminance(hex) {
 // Only dark codes on light backgrounds, since some scanners can't read inverted codes.
 const COLOR_SWATCHES = [
   { input: foregroundInput, colors: [
-    ["#000000", "黑", "Black"], ["#1E3A8A", "深藍", "Navy"], ["#2563EB", "藍", "Blue"], ["#166534", "綠", "Green"],
-    ["#B91C1C", "紅", "Red"], ["#6D28D9", "紫", "Purple"], ["#78350F", "棕", "Brown"],
+    ["#000000", "colors.black"], ["#1E3A8A", "ui.navy"], ["#2563EB", "colors.blue"], ["#166534", "colors.green"],
+    ["#B91C1C", "colors.red"], ["#6D28D9", "ui.purple"], ["#78350F", "colors.brown"],
   ] },
   { input: backgroundInput, colors: [
-    ["#FFFFFF", "白", "White"], ["#FFF7E6", "米", "Cream"], ["#F1F5F9", "淺灰", "Light gray"], ["#EFF6FF", "淺藍", "Light blue"],
-    ["#F0FDF4", "淺綠", "Light green"], ["#FEFCE8", "淺黃", "Light yellow"], ["#FFF1F2", "淺粉", "Light pink"],
+    ["#FFFFFF", "colors.white"], ["#FFF7E6", "colors.cream"], ["#F1F5F9", "colors.light_gray"], ["#EFF6FF", "colors.light_blue"],
+    ["#F0FDF4", "colors.light_green"], ["#FEFCE8", "colors.light_yellow"], ["#FFF1F2", "colors.light_pink"],
   ] },
 ];
 
 for (const group of COLOR_SWATCHES) {
   const custom = group.input.closest(".swatch-custom");
   group.custom = custom;
-  group.buttons = group.colors.map(([hex, zh, en]) => {
+  group.buttons = group.colors.map(([hex, message]) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = luminance(hex) > 0.5 ? "swatch is-light" : "swatch";
     button.style.background = hex;
     button.dataset.color = hex;
-    button.dataset.zh = zh;
-    button.dataset.en = en;
+    button.dataset.colorMessage = message;
     button.addEventListener("click", () => {
       group.input.value = hex.toLowerCase();
       // The same event a picked color sends, so the code redraws the same way.
@@ -1172,7 +1172,7 @@ function updateColorDetails() {
   for (const group of COLOR_SWATCHES) {
     const current = group.input.value.toUpperCase();
     for (const button of group.buttons) {
-      const name = tr(button.dataset.zh, button.dataset.en);
+      const name = tr(button.dataset.colorMessage);
       button.title = name;
       button.setAttribute("aria-label", name);
       button.setAttribute("aria-pressed", String(button.dataset.color === current));
@@ -1180,16 +1180,16 @@ function updateColorDetails() {
     const custom = !group.buttons.some(button => button.dataset.color === current);
     group.custom.classList.toggle("is-active", custom);
     group.custom.style.background = custom ? current : "";
-    group.custom.title = tr("自訂顏色", "Custom color");
+    group.custom.title = tr("app.custom_color");
   }
   const code = luminance(foregroundInput.value);
   const back = luminance(backgroundInput.value);
   const contrast = (Math.max(code, back) + 0.05) / (Math.min(code, back) + 0.05);
   const warning = document.getElementById("color-warning");
   warning.textContent = contrast < 3
-    ? tr("對比太低，可能掃不出來。請加深圖案或淡化背景。", "The contrast is too low to scan reliably. Darken the code or lighten the background.")
+    ? tr("app.the_contrast_is_too_low_to_scan")
     : code > back
-      ? tr("淺色圖案配深色背景，部分掃描器可能讀不到。", "Some scanners can't read a light code on a dark background.")
+      ? tr("app.some_scanners_cant_read_a_light_code")
       : "";
   warning.hidden = !warning.textContent;
 }
@@ -1251,11 +1251,11 @@ logoInput.addEventListener("change", async () => {
   try {
     await QRExtras.setLogo(file);
     if (run !== logoRun) return;
-    logoStatus.textContent = "";
+    QRI18n.setMessage(logoStatus);
     showLogo(file);
     rebuildAfterLogo();
   } catch (err) {
-    if (run === logoRun) logoStatus.textContent = err.message;
+    if (run === logoRun) QRI18n.setError(logoStatus, err, "qr_extras.this_image_couldnt_be_opened_it_may");
   } finally {
     // Lets the same file be chosen again.
     logoInput.value = "";
@@ -1264,7 +1264,7 @@ logoInput.addEventListener("change", async () => {
 document.getElementById("logo-clear").addEventListener("click", async () => {
   ++logoRun;
   await QRExtras.setLogo(null);
-  logoStatus.textContent = "";
+  QRI18n.setMessage(logoStatus);
   showLogo(null);
   rebuildAfterLogo();
   logoPick.focus();

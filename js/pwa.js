@@ -7,8 +7,8 @@
   let failed = false;
 
   function updateStatus() {
-    if (failed) status.textContent = tr('離線功能尚未就緒', 'Offline mode not ready');
-    else status.textContent = offlineReady && !navigator.onLine ? tr('離線模式', 'Offline') : '';
+    if (failed) status.textContent = tr("pwa.offline_mode_not_ready");
+    else status.textContent = offlineReady && !navigator.onLine ? tr("pwa.offline") : '';
   }
 
   window.addEventListener('beforeinstallprompt', (event) => {

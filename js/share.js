@@ -31,7 +31,7 @@ const QRShare = (() => {
       } catch (err) {
         /* AbortError means the user closed the share sheet, which isn't a failure. */
         if (err.name !== "AbortError") {
-          status.textContent = tr("無法分享，請改用下載或複製圖片", "Couldn't share. Try downloading or copying the image");
+          status.textContent = tr("share.couldnt_share_try_downloading_or_copying_the");
         }
       }
     });
@@ -43,9 +43,9 @@ const QRShare = (() => {
       try {
         /* Safari needs the clipboard write to start before the image is ready. */
         await navigator.clipboard.write([new ClipboardItem({ [type]: toBlob(getCanvas(), type) })]);
-        status.textContent = tr("已複製，到 LINE 或其他對話貼上即可", "Copied. Paste it into LINE or any other chat");
+        status.textContent = tr("share.copied_paste_it_into_line_or_any");
       } catch {
-        status.textContent = tr("無法複製，請改用下載", "Couldn't copy. Try downloading instead");
+        status.textContent = tr("share.couldnt_copy_try_downloading_instead");
       }
     });
 
