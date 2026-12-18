@@ -1,302 +1,170 @@
-![QRForge — QR Code（二維碼）與條碼工具](assets/brand/qrforge-banner-github.png)
+<p align="center">
+  <img src="assets/brand/qrforge-mark-on-white.png" alt="QRForge 標誌" width="128" />
+</p>
 
-# QRForge
+<h1 align="center">QRForge</h1>
 
-[![Web App](https://img.shields.io/website?url=https%3A%2F%2Fqrforge.stack-base.com&label=web%20app)](https://qrforge.stack-base.com)
-[![PWA: offline ready](https://img.shields.io/badge/PWA-offline%20ready-5A0FC8?logo=pwa&logoColor=white)](#網頁版)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![Languages: 繁體中文 and English](https://img.shields.io/badge/languages-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%20%7C%20English-orange)](README.en.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://qrforge.stack-base.com/"><img src="https://img.shields.io/badge/%E7%B6%B2%E9%A0%81%E7%89%88-QRForge-005CAF" alt="網頁版" /></a>
+  <a href="#網頁版"><img src="https://img.shields.io/badge/PWA-%E9%9B%A2%E7%B7%9A%E4%BD%BF%E7%94%A8-5A0FC8" alt="PWA" /></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB" alt="Python 3.10+" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-MIT-3B7D49" alt="MIT 授權" /></a>
+</p>
 
-**繁體中文** | [English](README.en.md)
+<p align="center">
+  <strong>繁體中文</strong> · <a href="README-en.md">English</a>
+</p>
 
-產生、掃描與檢測 QR Code（二維碼），也能掃描條碼並製作可直接印刷的條碼。可在瀏覽器中使用;批次產生 QR Code 也可用命令列。
+QRForge 可產生、掃描與檢測 QR Code，也能製作可列印的條碼與標籤。網頁版在瀏覽器內處理資料，檔案不會上傳。若要把整個資料夾裡的 CSV、Excel 或 TXT 檔案轉成 QR Code，可用 Python 命令列工具批次處理。
 
-**[開啟網頁版](https://qrforge.stack-base.com)** · [回報問題](https://github.com/bruce-yang-422/qrforge/issues)
+## 網頁版
 
-QRForge 提供兩種使用方式，兩者讀取相同的輸入格式：
+開啟網頁版後，選擇所需功能。右上角可切換繁體中文與英文。 [開啟 QRForge](https://qrforge.stack-base.com/)
 
-- **網頁版：** 可安裝的 PWA，不需任何設定。檔案只在瀏覽器內處理，不會上傳。
-- **命令列工具：** Python 腳本，一次轉換資料夾內的所有檔案。
+| 分頁 | 操作與輸出 |
+| --- | --- |
+| **QR Code → 單張** | 為網址、純文字、Wi-Fi、電子名片（vCard 3.0）、Email、電話或簡訊產生 QR Code。輸入時即時預覽，可加上說明文字，並下載 PNG、JPG、SVG、PDF 或標籤紙 PDF。 |
+| **QR Code → 批次** | 每行貼上一筆內容，或匯入 CSV、Excel（`.xlsx`）、TXT 檔案。每批最多產生 500 張，可單張下載、打包成 ZIP，或依序排入標籤紙 PDF。 |
+| **掃描與檢測 → 掃描** | 使用相機、圖片（含 SVG）或貼上的截圖讀取 QR Code 與條碼。一張圖片可辨識多個 QR Code，內容相同的結果會合併。 |
+| **掃描與檢測 → 檢測** | 從圖片估算 QR Code 的可讀性，顯示評等、對比、四周留白與受損模組圖。評等為影像估算，僅供參考。 |
+| **條碼** | 製作 EAN-13、EAN-8、UPC-A、UPC-E、ISBN-13、Code 128、ITF-14、GS1-128、SSCC-18 與 Data Matrix。支援的類型會自動補上或驗證校驗碼，並用另一套解碼器試掃。可輸出 300、600 或 1200 dpi 的 PNG，以及 SVG、EPS、PDF 或標籤紙 PDF。 |
 
-網頁介面為繁體中文與英文雙語。
+- **外觀與尺寸**可調整 QR Code 的前景色、背景色、容錯等級與模組大小。加入 PNG、JPG 或 WebP 標誌時，檔案上限為 5 MB，容錯等級會切換至 `H`。
+- **標籤紙**提供鶴屋、龍德與 Avery 的 A4 或美規 Letter 版型，實際選項依品牌與型號而定。單張 QR Code 與條碼會將同一個圖樣排滿標籤紙，批次 QR Code 則依序排列。依程式內的版型尺寸，列印時請選 100% 比例。
+- **離線與安裝**需要支援 Service Worker 的瀏覽器，並透過 HTTPS 或本機伺服器首次連線開啟，待快取就緒後即可離線使用。瀏覽器提供安裝提示時，頁面會顯示「安裝」按鈕。明體與標楷體的網頁字型則在需要時才載入。 [字型說明](fonts/README.md)
+- **分享**功能取決於瀏覽器與作業系統。安裝後，若系統分享選單支援 QRForge，網址與文字會帶入單張 QR Code 表單，圖片則交給掃描工具。一次最多接收 10 張圖片，每張上限 20 MB。
 
-## 目錄
-
-- [功能特色](#功能特色)
-- [開始使用](#開始使用)
-- [網頁版工具](#網頁版工具)
-- [輸入格式](#輸入格式)
-- [輸出檔名](#輸出檔名)
-- [設定](#設定)
-- [專案結構](#專案結構)
-- [部署網頁版](#部署網頁版)
-- [已知限制](#已知限制)
-- [參與貢獻](#參與貢獻)
-- [授權條款](#授權條款)
-
-## 功能特色
-
-- 可為網址、純文字、WiFi、電子名片（vCard）、Email、電話與簡訊產生 QR Code
-- 支援讀取 CSV、Excel(`.xlsx`)與 TXT 檔案
-- 自動判斷 TXT 檔的內容是網址或純文字
-- 可輸出 PNG、JPG 或 SVG，並可調整容錯等級與縮放比例
-- **網頁版：** 提供輸入時即時預覽、每批最多 500 張的批次產生、ZIP 與 PDF 下載、可加文字的標籤紙與離線使用
-- **僅限網頁版：**
-  - 自訂 QR Code 顏色與加入 Logo
-  - QR Code 與條碼掃描，一張圖片可讀取多個 QR Code
-  - QR Code 品質檢測與條碼產生器
-  - 接收其他 App 分享的文字、連結與圖片
-- **命令列工具：** 遞迴掃描輸入資料夾，每次執行都會產生帶時間戳記的記錄檔
-
-## 開始使用
-
-### 網頁版
-
-開啟 <https://qrforge.stack-base.com>，在「QR Code」分頁輸入內容，QR Code 會立即出現，可直接下載。要一次產生多張，請切換到「批次」，那裡也可以下載範本檔案。介面支援繁體中文與英文，可用右上角的按鈕切換。
-
-如需離線使用，請先在連線狀態下開啟一次，之後即可離線開啟。如需安裝，請使用「安裝」按鈕或瀏覽器選單的安裝功能;iPhone 和 iPad 請在 Safari 分享選單選擇「加入主畫面」。
-
-### 命令列工具
-
-需要 Python 3.10 以上版本。
-
-```bash
-git clone https://github.com/bruce-yang-422/qrforge.git
-cd qrforge
-
-python -m venv .venv
-source .venv/bin/activate     # Windows:.venv\Scripts\activate
-
-pip install -r requirements.txt
+```mermaid
+flowchart TD
+    Form["單張表單或批次匯入"] --> QR["編碼並預覽 QR Code"]
+    QR --> QRExport["下載單張、批次 ZIP 或標籤紙 PDF"]
+    Camera["相機或圖片"] --> Scan["掃描 QR Code 與條碼"]
+    Image["圖片"] --> Check["檢測 QR Code 並顯示評等"]
+    Barcode["條碼類型與內容"] --> Validate["驗證內容、產生條碼並試掃"]
+    Validate --> BarcodeExport["下載條碼或標籤紙 PDF"]
+    Share["系統分享選單"] --> Local["Service Worker 暫存於 IndexedDB"]
+    Local -->|取出文字或網址後刪除| Form
+    Local -->|取出圖片後刪除| Scan
 ```
 
-將來源檔案放入 `input/`，然後在專案根目錄執行：
+## 命令列工具
 
-```bash
+需要 Python 3.10 以上版本。下載專案後，在根目錄安裝相依套件。
+
+```sh
+git clone https://github.com/bruce-yang-422/qrforge.git
+cd qrforge
+python -m pip install -r requirements.txt
+```
+
+將來源檔案放入 `input/`，再從專案根目錄執行。
+
+```sh
 python main.py
 ```
 
-QR Code 會輸出至 `output/`，記錄檔則寫入 `logs/run_YYYYMMDD_HHMMSS.log`。
+程式會遞迴掃描來源資料夾，並將圖片寫入 `output/`。處理進度與錯誤會顯示在終端機，也會寫入 `logs/run_YYYYMMDD_HHMMSS.log`。所有圖片都輸出到同一個資料夾，檔名相同時會覆寫。
 
 > [!WARNING]
-> 每次執行都會刪除並重建記錄資料夾，只保留最新一份記錄檔，請勿在其中存放其他檔案。
+> 每次執行都會刪除並重建設定的記錄資料夾（預設為 `logs/`），請把其他要保留的檔案放在別處。
 
-## 網頁版工具
+```mermaid
+flowchart TD
+    Start["執行 main.py"] --> Setup["讀取設定、建立輸出資料夾並重建記錄資料夾"]
+    Setup --> Walk["遞迴掃描輸入資料夾"]
+    Walk -->|CSV 或 XLSX| Rows["讀取欄位、逐列轉換"]
+    Walk -->|TXT| Text["辨識網址清單或純文字"]
+    Rows --> Generate["以 Segno 產生 QR Code"]
+    Text --> Generate
+    Generate --> Output["儲存 SVG、PNG 或 JPG"]
+    Rows -.-> Log["記錄處理進度與錯誤"]
+    Text -.-> Log
+```
 
-這些工具僅限網頁版。所有處理都在本機進行，圖片不會上傳。
+## 批次輸入格式
 
-| 位置 | 功能 |
-| --- | --- |
-| **QR Code：單張** | 從網址、文字、WiFi、電子名片、Email、電話或簡訊產生單張 QR Code，輸入時即時預覽。只輸入網域時會自動加上 `https://`，可在下方加上文字並選擇字型，也可將圖片傳到 LINE 或其他 App，或排滿整張標籤紙列印 |
-| **QR Code：批次** | 從貼上的清單或 CSV、Excel、TXT 檔案產生最多 500 張，可輸出 PNG、JPG、SVG 或 PDF 並打包成 ZIP，也可排版成標籤紙 |
-| **掃描與檢測：掃描** | 從相機、照片、SVG 檔或貼上的截圖讀取 QR Code 與條碼。一張圖片有多個 QR Code 時會全部讀取。相機可連續掃描，並在畫面下方即時顯示結果。掃到網址、Email、電話或簡訊時，會出現對應的開啟、寄信、撥打或傳簡訊按鈕，只有你點選後才會開啟 |
-| **掃描與檢測：檢測** | 告訴你 QR Code 能否掃描及如何改善，並提供評等、對比、周圍留白與損傷模組圖。一張圖片有多個 QR Code 時，會逐一列出報告 |
-| **條碼** | 以實際列印尺寸製作條碼，每次變更都會用另一套解碼器重新讀取驗證，也可分享或複製圖片。列印標籤時會即時檢查放不放得下，並可一鍵調整條碼或改用合適的標籤 |
-
-**電話、簡訊與電子名片：** 國碼可從選單選擇或手動輸入，預設為台灣 +886。電話號碼開頭的 0 會自動移除（義大利除外），並在欄位下方顯示實際的號碼。號碼以 `+` 開頭時會直接使用，不再加上國碼。
-
-**電子名片的名字：** 姓與名分開填寫，也可以加上暱稱或英文名，例如 Tom。顯示名稱留空時會組成 `王小明 Tom`，也可以自行填寫。部分手機的通訊錄會改用姓與名顯示，暱稱則另外列出。
-
-**QR Code 外觀：** 在「外觀」步驟可自訂圖案與背景顏色，並加入 PNG、JPG 或 WebP 的 Logo（5 MB 以內）。加入 Logo 時會自動使用最高容錯等級（H），並可調整大小（QR Code 寬度的 10% 到 28%）。去背的 PNG 會沿著圖案留白，未去背的圖片則留出整個長方形。請選擇深色圖案配淺色背景，並在下載後實際掃描確認。
-
-**掃描的條碼類型：** 不需切換模式，相機與圖片都能讀取 EAN、UPC、Code 128、Code 39、ITF、Data Matrix 等常見條碼，也能和 QR Code 一起讀取。每張圖片或每次相機讀取最多讀出一個條碼，結果會顯示條碼類型。
-
-**接收分享：** 安裝 PWA 後，可在支援的系統分享選單選擇 QRForge。文字與連結會填入「QR Code」分頁，圖片則會開啟「掃描」分頁（最多 10 張，每張 20 MB 以內）。分享內容只暫存在裝置上，讀取後即刪除。是否出現在分享選單，取決於瀏覽器與作業系統。
-
-**可製作的條碼類型：** EAN-13、EAN-8、UPC-A、UPC-E、ISBN、Code 128、ITF-14、GS1-128、SSCC-18 與 Data Matrix。校驗碼省略時會自動計算，填寫時會加以驗證。也可以在條碼下方加上文字並選擇字型，例如商品名稱。這段文字只會印出來，掃描時不會讀到。
-
-**條碼下載：** 300、600 或 1200 dpi 的 PNG，以毫米為單位的 SVG、EPS、PDF，或整張標籤紙 PDF。
-
-**標籤紙：** 「QR Code」與「條碼」分頁會將同一張圖排滿整張標籤紙，「批次」分頁則將每筆內容依序排入，並可加上各筆檔案名稱或自訂的共用文字。顏色與 Logo 都會套用。QR Code 單張可選擇填滿標籤或指定邊長（mm）；放不下或太小的標籤會在選單上標示。請以 100% 比例列印，並先用一般紙張試印。
-
-| 分類 | 型號 |
-| --- | --- |
-| 台灣常用 A4 | 鶴屋 C149210、C149105、C74105、C59105、C50105、L4567、L3867、C3770、C3070、L2138;龍德 LD-805、LD-832、LD-836、LD-802、LD-848、LD-892、LD-806 |
-| 國際常用 A4 | Avery L7165、L7173、L7163、L7162、L7160、L7651 |
-| 美規 Letter | Avery 5164、5163、5161、5160、5167 |
-
-尺寸依鶴屋與龍德的套印檔及公開的標籤紙規格設定，QRForge 與這些品牌沒有關聯。
-
-> [!NOTE]
-> 檢測的評等是依影像估算，並非 ISO/IEC 15415 或 15416 正式驗證。大量印刷前請先實際列印測試。
-
-## 輸入格式
-
-範本檔案：[CSV](assets/sample.csv) · [Excel](assets/sample.xlsx) · [TXT](assets/sample.txt)
+下載範本並保留第一列的欄位名稱。 [CSV](assets/sample.csv) · [Excel](assets/sample.xlsx) · [TXT](assets/sample.txt)
 
 ### CSV 與 Excel
 
-第一列為標題列，之後每一列產生一張 QR Code。欄位名稱必須與下表完全相同。Excel 檔案只會讀取第一個工作表（網頁版）或作用中工作表（命令列工具）。
+網頁版要求 `類型` 欄位，CSV 使用逗號分隔，且引號內的欄位值須在同一行。命令列工具接受 `類型` 或 `type`，也接受其他欄位對應的英文鍵名。兩種工具均支援 UTF-8 CSV（含 BOM）。網頁版讀取 Excel 的第一個工作表，命令列工具讀取作用中的工作表。電話號碼與國碼可在 Excel 設成文字格式，以保留開頭的 `0` 與 `+`。
 
-Python 批次版同樣支援 `vcard`、`email`、`phone`、`sms`；新版 CSV／Excel 範本已包含範例。電話號碼與國碼請在 Excel 中設為「文字」，以保留前導 0 與 `+`。命令列工具也接受對應的英文欄位名稱，例如 `type`、`country`、`phone`、`subject`、`body`、`family`、`given`、`fullName`、`email`、`url`、`name`。
+| `類型` 值 | 對應欄位 |
+| --- | --- |
+| `url`、`text`、`line` | 以 `資料` 作為 QR Code 內容。 |
+| `wifi` | 填寫 `WiFi名稱`、`WiFi密碼` 與 `加密方式`（`WPA`、`WEP` 或 `nopass`）。開放網路選用 `nopass`，密碼留空。 |
+| `phone`、`sms` | 填寫 `電話號碼`（也可用舊格式的 `資料`）及選填的 `國碼`。簡訊可加上 `內文`。 |
+| `email` | 收件人填在 `資料`，可另填 `主旨` 與 `內文`。命令列工具在 `資料` 留空時也會讀取 `Email`。 |
+| `vcard` | 可用 `姓`、`名` 或舊格式的 `姓名`，也可填 `暱稱` 或直接指定 `顯示名稱`。其他欄位包括 `公司`、`職稱`、`國碼`、`電話號碼`、`Email` 與 `網站`。 |
 
-| 欄位名稱 | 必填 | 說明 |
-| --- | --- | --- |
-| `類型` | 是 | `url`、`text`、`line`、`wifi`、`phone`、`sms`、`email` 或 `vcard` |
-| `資料` | `url`、`text`、`line`、`email` 類型必填 | 要編碼的內容，會原樣寫入;`email` 類型為收件人 |
-| `WiFi名稱` | `wifi` 類型必填 | 網路名稱(SSID) |
-| `WiFi密碼` | `wifi` 類型必填 | 網路密碼;開放網路請留空 |
-| `加密方式` | `wifi` 類型必填 | `WPA`、`WEP` 或 `nopass` |
-| `國碼` | 否 | `phone`、`sms`、`vcard` 使用，例如 `+886`;留空時不加國碼 |
-| `電話號碼` | `phone`、`sms` 類型必填 | 開頭的 0 會自動移除（義大利除外） |
-| `主旨` | 否 | `email` 使用 |
-| `內文` | 否 | `email`、`sms` 使用 |
-| `姓`、`名` | `vcard` 類型至少填一欄 | 聯絡人的姓與名。舊檔案的 `姓名` 欄仍可使用 |
-| `暱稱` | 否 | `vcard` 使用，例如英文名 Tom |
-| `顯示名稱` | 否 | `vcard` 使用;留空時由姓名與暱稱組成，例如 `王小明 Tom` |
-| `公司`、`職稱`、`Email`、`網站` | 否 | `vcard` 使用 |
-| `Qr-code檔案名稱` | 否 | 輸出檔名，不含副檔名 |
+有效資料列各產生一張 QR Code。輸出檔名依序採用 `Qr-code檔案名稱`、組合後的聯絡人顯示名稱、Wi-Fi 名稱，最後才使用 `類型_五位數序號`，例如 `url_00001`。
 
-沒有可編碼內容的資料列會被略過。無效的資料列會記錄錯誤，但不會中斷執行。範本檔案包含每種類型的範例。
-
-```csv
-類型,資料,WiFi名稱,WiFi密碼,加密方式,國碼,電話號碼,主旨,內文,姓,名,暱稱,顯示名稱,公司,職稱,Email,網站,Qr-code檔案名稱
-url,https://example.com,,,,,,,,,,,,,,,,官網
-wifi,,MySSID,MyPassword,WPA,,,,,,,,,,,,,辦公室WiFi
-phone,,,,,+886,0912345678,,,,,,,,,,,客服電話
-sms,,,,,+886,0912345678,,您好，我想詢問,,,,,,,,,客服簡訊
-email,service@example.com,,,,,,產品詢問,您好,,,,,,,,,客服信箱
-vcard,,,,,+886,0912345678,,,王,小明,Tom,,範例公司,業務經理,ming@example.com,https://example.com,王小明名片
-```
-
-欄位順序不限，用不到的欄位可以省略。舊檔案把 `phone`、`sms` 的號碼放在 `資料` 欄仍然可以使用。
-
-`email` 可填收件人、主旨與內文；Python 批次版在 `資料` 留空時也會讀取 `Email` 欄。`vcard` 的聯絡人姓名與 `Qr-code檔案名稱` 分別設定；公司、職稱、電話、Email、網站均為選填。Python 批次版支援內文欄位中的換行，CSV 請用雙引號包住整個多行欄位；網頁版尚不支援此種多行 CSV。
+Wi-Fi 的 `加密方式` 留空時，網頁版會套用 `WPA`。命令列工具會保留空白欄位的值，只有省略整個欄位時才套用 `WPA`。
 
 ### TXT
 
-內容會先以逗號和換行分割，再依內容決定處理方式：
+程式以逗號與換行分割內容。若所有項目均通過網址判斷（以 `http://` 或 `https://` 開頭，並符合程式的字元檢查），就逐筆產生 QR Code。其餘內容會將整份文字編碼成一張。單張使用來源檔名，多張會加上 `_00001` 等序號，副檔名依輸出格式決定。網址若含逗號，可改用 CSV，或在網頁版「批次」中每行貼上一個網址。
 
-| 內容 | 判定結果 | 輸出 |
+## 命令列設定
+
+從專案根目錄執行時，程式會載入以下設定。 [`config/settings.py`](config/settings.py)
+
+| 設定 | 預設值 | 用途 |
 | --- | --- | --- |
-| 單一網址 | 網址 | `{檔名}.png` |
-| 多個網址 | 每個網址各一張 | `{檔名}_00001.png`、`{檔名}_00002.png`… |
-| 其他內容，包含網址與文字混合 | 純文字 | `{檔名}.png`，將整個檔案編碼為一張 |
-
-`{檔名}` 是來源檔案不含副檔名的名稱，副檔名則依輸出格式而定。網址必須以 `http://` 或 `https://` 開頭，且不可包含空白、中日韓文字或全形字元。
-
-```text
-https://example.com
-https://github.com
-```
-
-## 輸出檔名
-
-CSV 與 Excel 的資料列依下列順序決定檔名，採用第一個符合的項目：
-
-1. `Qr-code檔案名稱` 欄位的值
-2. 電子名片的顯示名稱
-3. WiFi 名稱(SSID)
-4. `{類型}_{序號}`，例如 `url_00001`
-
-檔名中的不合法字元(`\ / : * ? " < > |`)會被移除。
-
-在「QR Code」分頁中，檔名留空時預設為 `Qrcode_YYYYMMDD_HHMM_001`。
-
-## 設定
-
-命令列工具的設定位於 [`config/settings.py`](config/settings.py)。網頁版的格式與圖片尺寸在右側的「下載」中選擇，顏色與 Logo 在「外觀」，容錯能力在「進階」。
-
-| 設定項目 | 預設值 | 說明 |
-| --- | --- | --- |
-| `paths.input_dir` | `input` | 掃描來源檔案的資料夾 |
-| `paths.output_dir` | `output` | 圖片輸出資料夾 |
-| `paths.log_dir` | `logs` | 記錄檔資料夾，每次執行時清空 |
-| `qr.error_correction` | `M` | `L`、`M`、`Q` 或 `H` |
-| `qr.scale` | `8` | 每個 QR 模組的像素數 |
-| `output.format` | `SVG` | `PNG`、`JPG` 或 `SVG`，須為大寫 |
-| `csv.delimiter` | `,` | CSV 分隔符號;TSV 請使用 `"\t"` |
-
-網頁版預設輸出 PNG，圖片尺寸可選小、中、大或自訂（每格 2 到 20 像素）,CSV 一律以逗號分隔讀取。
-
-容錯等級越高，可容許的損壞越多，但圖案也越密集：
-
-| 等級 | 可復原比例 | 適用情境 |
-| --- | --- | --- |
-| `L` | 約 7% | 環境乾淨 |
-| `M` | 約 15% | 一般用途 |
-| `Q` | 約 25% | 可能有部分遮蔽或髒污 |
-| `H` | 約 30% | 損壞風險高，例如貼紙或衣物 |
+| `paths.input_dir` | `input` | 遞迴掃描來源檔案。 |
+| `paths.output_dir` | `output` | 儲存 QR Code 圖片。 |
+| `paths.log_dir` | `logs` | 儲存本次執行記錄。 |
+| `qr.error_correction` | `M` | 容錯等級，可選 `L`、`M`、`Q`、`H`。 |
+| `qr.scale` | `8` | 每個 QR Code 模組的縮放倍率。 |
+| `output.format` | `SVG` | 請使用大寫的 `PNG`、`JPG` 或 `SVG`。 |
+| `csv.delimiter` | `,` | CSV 欄位分隔符號。若 `.csv` 檔案以 Tab 分隔，請設定為 `"\t"`。 |
 
 ## 專案結構
 
 ```text
 qrforge/
-├── main.py                 # 命令列工具進入點
-├── requirements.txt        # Python 相依套件
-├── config/settings.py      # 命令列工具設定
-├── input/                  # 命令列工具來源檔案(不納入 Git)
-├── output/                 # 命令列工具輸出圖片(不納入 Git)
-├── logs/                   # 命令列工具記錄檔(不納入 Git)
-├── index.html              # 網頁版進入點
-├── css/style.css           # 網頁版樣式
-├── js/app.js               # QR Code 產生,main.py 的瀏覽器移植版
-├── js/qr-extras.js         # 電子名片、Email、電話與簡訊內容,以及顏色、Logo 與繪製
-├── js/i18n.js              # 介面語言
-├── js/tabs.js              # 分頁切換與函式庫延遲載入
-├── js/scanner.js           # 掃描與檢測分頁
-├── js/qr-analyze.js        # 模組取樣、錯誤更正與評等
-├── js/qr-multi.js          # 讀取同一張圖片中的多個 QR Code
-├── js/barcode.js           # 條碼產生器介面
-├── js/barcode-rules.js     # 條碼驗證與校驗碼
-├── js/print.js             # PDF、EPS 與標籤紙輸出
-├── js/share.js             # 分享與複製按鈕
-├── js/share-target.js      # 接收其他 App 分享的內容
-├── js/dock.js              # 手機底部的預覽與下載列
-├── js/pwa.js               # 安裝提示與離線狀態
-├── tests/                  # 瀏覽器功能檢查
-├── sw.js                   # Service Worker
-├── manifest.webmanifest    # PWA manifest
-├── robots.txt              # 搜尋引擎爬取規則
-├── sitemap.xml             # 提供給搜尋引擎的網址清單
-├── libs/                   # 內附的瀏覽器函式庫
-├── fonts/                  # 下方文字用的明體與楷體
-└── assets/                 # 範本檔案、應用程式圖示、標誌與橫幅
+├── index.html               # 網頁版進入點
+├── manifest.webmanifest     # 安裝資訊與系統分享目標
+├── sw.js                    # 離線快取與接收分享
+├── css/
+│   └── style.css            # 網頁版樣式
+├── js/
+│   ├── app.js               # 單張與批次 QR Code
+│   ├── qr-extras.js         # 聯絡資料、顏色與標誌
+│   ├── scanner.js           # 相機、圖片掃描與檢測介面
+│   ├── qr-analyze.js        # QR Code 影像分析
+│   ├── barcode.js           # 條碼產生與試掃
+│   ├── barcode-rules.js     # 條碼輸入規則與校驗碼
+│   └── print.js             # PDF、EPS 與標籤版型
+├── assets/                  # 品牌素材、圖示與批次匯入範本
+├── libs/                    # 隨附的瀏覽器函式庫
+├── fonts/                   # 說明文字使用的網頁字型
+├── main.py                  # Python 命令列工具
+├── requirements.txt         # Python 相依套件
+├── config/
+│   └── settings.py          # 命令列設定
+├── input/                   # 預設的批次輸入資料夾
+└── tests/                   # Python 與瀏覽器功能測試
 ```
 
-## 部署網頁版
+## 本機預覽、部署與測試
 
-網頁版是靜態網站，不需要建置步驟。本機預覽方式：
+網頁版可直接由靜態伺服器提供。從專案根目錄執行下列指令後，開啟 <http://127.0.0.1:8765/>。
 
-```bash
-python -m http.server 8000
+```sh
+python -m http.server 8765 --bind 127.0.0.1
 ```
 
-然後開啟 <http://localhost:8000>。
+部署時一併發布 `index.html`、`manifest.webmanifest`、`sw.js`、`css/`、`js/`、`libs/`、`fonts/`、`assets/`。若改用其他網域，也請檢查 `CNAME`、`robots.txt`、`sitemap.xml` 與 `index.html` 裡的正式站網址。更新預先快取的檔案時，請同步調整 `sw.js` 的 `VERSION` 與 `index.html` 中 CSS、JavaScript 路徑的 `?v=`。新版本會在舊版的頁面與視窗都關閉後啟用。
 
-部署時，請將 `index.html`、`manifest.webmanifest`、`sw.js`、`robots.txt`、`sitemap.xml`、`css/`、`js/`、`libs/`、`fonts/` 與 `assets/` 發布到任一靜態主機。應用程式的路徑皆為相對路徑，因此也支援 GitHub Pages 的 `/qrforge/` 這類子目錄。
+安裝 Python 相依套件後，可執行下列測試。瀏覽器測試使用 Playwright 與 Google Chrome，並連到上方的本機伺服器。 [瀏覽器測試設定](tests/README.md)
 
-`robots.txt`、`sitemap.xml` 與 `index.html` 的 SEO 標籤都寫死了 `https://qrforge.stack-base.com/`，部署到其他網域時請一併修改。搜尋引擎只會在網域根目錄讀取 `robots.txt`，放在子目錄不會生效。
+```sh
+python -m unittest discover -s tests -p "test_python_*.py" -v
+```
 
-離線功能需要 HTTPS 或 `localhost`。直接以 `file://` 開啟仍可使用網頁，但無法離線使用或安裝。詳情請參閱 MDN 的 [Service Worker API](https://developer.mozilla.org/zh-TW/docs/Web/API/Service_Worker_API)。
+## 問題回報與授權
 
-> [!IMPORTANT]
-> 快取的檔案有變更時，請遞增 [`sw.js`](sw.js) 中的 `VERSION` 與 `index.html` 中對應的 `?v=`，否則已造訪過的使用者會繼續使用舊版。新版本會在關閉應用程式所有已開啟的視窗與分頁後生效;更新失敗時，舊版本仍可離線使用。
+QRForge 由 Bruce Yang 維護。歡迎透過 GitHub 詢問使用問題、回報錯誤或提交 Pull Request。 [GitHub Issues](https://github.com/bruce-yang-422/qrforge/issues)
 
-## 已知限制
-
-- **命令列工具的檔名衝突：** 不論來源檔案位於哪個子資料夾，圖片都會直接輸出到 `output/`，同名檔案會被覆蓋。每個來源檔案的自動編號都會重新起算，因此不同檔案中未命名的資料列可能互相覆蓋。填寫檔名欄位即可避免。
-- **CSV 編碼（命令列工具）:** 支援一般 UTF-8 與 Excel 匯出的含 BOM「CSV UTF-8」。
-- **WiFi 加密方式預設值：** 網頁版會將空白的加密方式視為 `WPA`;命令列工具只有在整個欄位不存在時才會如此，因此使用命令列工具時請填寫此欄位。
-- **網址中的逗號：** TXT 檔以逗號作為分隔符號，因此含逗號的網址會被拆開。請改用「批次」的貼上清單或 CSV 檔。
-- **分享：** 圖片在瀏覽器允許時為 PNG，否則為 JPG。「分享圖片」按鈕需要支援檔案分享的瀏覽器，並透過 HTTPS 或 `localhost` 開啟。不支援時按鈕會隱藏，可改用複製或下載。
-- **LINE：** 網頁無法直接選擇對話或將圖片傳進 LINE。手機上請在分享選單選 LINE，電腦上圖片會先複製，再到對話中貼上。
-- **掃描與檢測：** 內容相同的 QR Code 只會列出一次。相機每次只讀取一個 QR Code，要讀整張標籤紙請改用照片。小條碼的線條較細，用相機掃描時請靠近一點。「檢測」只檢測 QR Code，不檢測條碼。
-- **掃描結果的按鈕：** 「寄信」「撥打」「傳簡訊」需要裝置上有對應的 App，例如電腦沒有設定郵件程式時，「寄信」可能沒有反應。電子名片、WiFi 與條碼只提供複製。
-- **UPC-E 的掃描測試：** 「條碼」分頁的 UPC-E 一律顯示掃描測試失敗，不論尺寸，因此無法用來確認。使用前請以實體掃描器試掃。
-- **多行 CSV 欄位（網頁版）:** 瀏覽器端的 CSV 解析器逐行讀取，不支援引號內含換行的欄位。
-
-## 參與貢獻
-
-歡迎提交 Issue 與 Pull Request。提交變更前請留意：
-
-- `js/app.js`、`js/qr-extras.js` 與 `main.py` 的邏輯相互對應，修改輸入、內容格式或檔名規則時請同步更新。
-- 網頁版的瀏覽器功能檢查位於 [`tests/`](tests/README.md)，執行方式請見該處說明。命令列工具目前沒有自動化測試，請使用[範本檔案](assets/)手動測試。
-- 更新瀏覽器函式庫時，請依照 [`libs/README.md`](libs/README.md) 的步驟操作。
-
-## 授權條款
-
-本專案採用 [MIT 授權條款](LICENSE)。
-
-命令列工具使用 [segno](https://github.com/heuer/segno)、[Pillow](https://python-pillow.org/) 與 [openpyxl](https://openpyxl.readthedocs.io/);網頁版使用 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)、[SheetJS](https://sheetjs.com/)、[JSZip](https://stuk.github.io/jszip/)、[jsQR](https://github.com/cozmo/jsQR)、[bwip-js](https://github.com/metafloor/bwip-js) 與 [ZXing for JS](https://github.com/zxing-js/library)。瀏覽器函式庫的版本與授權檔案列於 [`libs/README.md`](libs/README.md)。
+本專案採用 MIT 授權條款，隨附的函式庫與字型各有授權說明。 [專案授權](LICENSE) · [瀏覽器函式庫](libs/README.md) · [字型](fonts/README.md)
