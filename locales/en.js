@@ -394,5 +394,15 @@ QR_MESSAGES["en"] = {
   "app.input_file_error": "Could not process “{name}”. Check its format and try again.",
   "barcode.render_error": "Could not create the barcode. Check the content and dimensions.",
   "app.label_export_failed": "Could not export the label PDF. Try again.",
-  "app.row_encode_error": "This row could not be encoded."
+  "app.row_encode_error": "This row could not be encoded.",
+  "guide.title": "Features and usage",
+  "guide.summary": "QRForge is a free browser tool for QR codes and barcodes. It creates QR codes in batches, scans and checks codes from images, generates barcodes, and exports printable label PDFs.",
+  "guide.generate_title": "How do I create one QR code or a batch?",
+  "guide.generate_answer": "Create a single QR code for a URL, plain text, Wi-Fi, a vCard contact, email, a phone number, or SMS. For a batch, paste a list or import CSV, Excel (.xlsx), or TXT. Each batch can contain up to 500 codes.",
+  "guide.scan_title": "How do I scan or check a QR code?",
+  "guide.scan_answer": "Use your camera or import an image to read QR codes and barcodes. An image can contain several QR codes. Check mode estimates the QR code's readability from the image and checks contrast, margins, and damage.",
+  "guide.export_title": "What can I download or print?",
+  "guide.export_answer": "Download QR codes as PNG, JPG, SVG, or PDF, or pack multiple codes into a ZIP file. The barcode generator supports EAN-13, Code 128, Data Matrix, and other formats. Arrange QR codes or barcodes on A4 or US Letter label sheets and export them to PDF.",
+  "guide.offline_title": "Can I use QRForge offline? Are files uploaded?",
+  "guide.offline_answer": "Files are processed locally in your browser. Open QRForge online once in a browser with service worker support and let it finish caching before using it offline."
 };

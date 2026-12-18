@@ -394,5 +394,15 @@ QR_MESSAGES["de"] = {
   "app.input_file_error": "„{name}“ konnte nicht verarbeitet werden. Prüfen Sie das Format und versuchen Sie es erneut.",
   "barcode.render_error": "Der Barcode konnte nicht erstellt werden. Prüfen Sie Inhalt und Maße.",
   "app.label_export_failed": "Das Etiketten-PDF konnte nicht exportiert werden. Versuchen Sie es erneut.",
-  "app.row_encode_error": "Diese Zeile konnte nicht codiert werden."
+  "app.row_encode_error": "Diese Zeile konnte nicht codiert werden.",
+  "guide.title": "Funktionen und Verwendung",
+  "guide.summary": "QRForge ist ein kostenloses Browser-Werkzeug für QR- und Barcodes. Es erstellt QR-Codes im Stapel, liest und prüft Codes aus Bildern, erzeugt Barcodes und exportiert druckfertige Etiketten-PDFs.",
+  "guide.generate_title": "Wie erstelle ich einzelne QR-Codes oder ganze Stapel?",
+  "guide.generate_answer": "Erstellen Sie einen QR-Code für eine URL, Text, WLAN, einen vCard-Kontakt, eine E-Mail, eine Telefonnummer oder eine SMS. Für Stapel fügen Sie eine Liste ein oder importieren CSV, Excel (.xlsx) oder TXT. Pro Stapel sind bis zu 500 Codes möglich.",
+  "guide.scan_title": "Wie kann ich QR-Codes scannen und prüfen?",
+  "guide.scan_answer": "Lesen Sie QR- und Barcodes mit der Kamera oder aus einem Bild. Ein Bild kann mehrere QR-Codes enthalten. Der Prüfmodus schätzt anhand des Bildes die Lesbarkeit eines QR-Codes und untersucht Kontrast, Rand und Beschädigungen.",
+  "guide.export_title": "Welche Dateien und Etiketten kann ich ausgeben?",
+  "guide.export_answer": "QR-Codes können Sie als PNG, JPG, SVG oder PDF herunterladen oder in einer ZIP-Datei bündeln. Der Barcode-Generator unterstützt unter anderem EAN-13, Code 128 und Data Matrix. QR- und Barcodes lassen sich auf A4- oder US-Letter-Etikettenbögen anordnen und als PDF exportieren.",
+  "guide.offline_title": "Kann ich QRForge offline nutzen? Werden Dateien hochgeladen?",
+  "guide.offline_answer": "Die Dateien werden im Browser verarbeitet. Öffnen Sie QRForge einmal online in einem Browser mit Service-Worker-Unterstützung. Sobald der Cache bereit ist, können Sie die App offline nutzen."
 };

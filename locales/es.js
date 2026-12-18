@@ -394,5 +394,15 @@ QR_MESSAGES["es"] = {
   "app.input_file_error": "No se pudo procesar «{name}». Comprueba el formato y vuelve a intentarlo.",
   "barcode.render_error": "No se pudo crear el código de barras. Comprueba el contenido y las dimensiones.",
   "app.label_export_failed": "No se pudo exportar el PDF de etiquetas. Inténtalo de nuevo.",
-  "app.row_encode_error": "No se pudo codificar esta fila."
+  "app.row_encode_error": "No se pudo codificar esta fila.",
+  "guide.title": "Funciones y uso",
+  "guide.summary": "QRForge es una herramienta gratuita para crear códigos QR y de barras desde el navegador. Permite generar códigos QR por lotes, escanear y comprobar códigos en imágenes, generar códigos de barras y exportar etiquetas en PDF para imprimir.",
+  "guide.generate_title": "¿Cómo creo un código QR o un lote?",
+  "guide.generate_answer": "Crea un código QR para una URL, texto, una red Wi-Fi, un contacto vCard, un correo electrónico, un número de teléfono o un SMS. Para crear un lote, pega una lista o importa un archivo CSV, Excel (.xlsx) o TXT. Cada lote admite hasta 500 códigos.",
+  "guide.scan_title": "¿Cómo escaneo y compruebo un código QR?",
+  "guide.scan_answer": "Usa la cámara o importa una imagen para leer códigos QR y de barras. Una imagen puede contener varios códigos QR. El modo de comprobación estima la legibilidad del código QR a partir de la imagen y revisa el contraste, los márgenes y los daños.",
+  "guide.export_title": "¿Qué archivos y etiquetas puedo descargar?",
+  "guide.export_answer": "Descarga los códigos QR como PNG, JPG, SVG o PDF, o agrupa varios en un ZIP. El generador de códigos de barras admite EAN-13, Code 128, Data Matrix y otros formatos. Puedes colocar códigos QR y de barras en hojas de etiquetas A4 o Carta y exportarlas en PDF.",
+  "guide.offline_title": "¿Puedo usar QRForge sin conexión? ¿Se suben los archivos?",
+  "guide.offline_answer": "Los archivos se procesan en el navegador. Abre QRForge una vez con conexión en un navegador compatible con service workers y deja que se complete el almacenamiento en caché para usarlo sin conexión."
 };

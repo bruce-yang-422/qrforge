@@ -394,5 +394,15 @@ QR_MESSAGES["pt-BR"] = {
   "app.input_file_error": "Não foi possível processar “{name}”. Confira o formato e tente novamente.",
   "barcode.render_error": "Não foi possível criar o código de barras. Confira o conteúdo e as dimensões.",
   "app.label_export_failed": "Não foi possível exportar o PDF de etiquetas. Tente novamente.",
-  "app.row_encode_error": "Não foi possível codificar esta linha."
+  "app.row_encode_error": "Não foi possível codificar esta linha.",
+  "guide.title": "Recursos e como usar",
+  "guide.summary": "QRForge é uma ferramenta gratuita para códigos QR e de barras no navegador. Cria códigos QR em lote, lê e verifica códigos em imagens, gera códigos de barras e exporta PDFs de etiquetas para impressão.",
+  "guide.generate_title": "Como criar um código QR ou um lote?",
+  "guide.generate_answer": "Crie um código QR para URL, texto, Wi-Fi, contato vCard, e-mail, telefone ou SMS. Para criar um lote, cole uma lista ou importe um arquivo CSV, Excel (.xlsx) ou TXT. Cada lote pode ter até 500 códigos.",
+  "guide.scan_title": "Como ler e verificar um código QR?",
+  "guide.scan_answer": "Use a câmera ou importe uma imagem para ler códigos QR e de barras. Uma imagem pode conter vários códigos QR. O modo de verificação estima a legibilidade do código QR pela imagem e analisa o contraste, as margens e os danos.",
+  "guide.export_title": "Quais arquivos e etiquetas posso exportar?",
+  "guide.export_answer": "Baixe códigos QR em PNG, JPG, SVG ou PDF, ou reúna vários em um arquivo ZIP. O gerador de códigos de barras aceita EAN-13, Code 128, Data Matrix e outros formatos. Você pode organizar códigos QR ou de barras em folhas de etiquetas A4 ou Carta e exportá-las em PDF.",
+  "guide.offline_title": "Posso usar o QRForge offline? Os arquivos são enviados?",
+  "guide.offline_answer": "Os arquivos são processados no navegador. Abra o QRForge uma vez com conexão em um navegador compatível com service workers e aguarde o armazenamento em cache para usar a ferramenta offline."
 };

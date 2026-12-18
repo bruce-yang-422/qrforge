@@ -1119,6 +1119,58 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .detect-table { font-size: .75rem; }
 .detect-note, .detect-figure figcaption { font-size: .6875rem; }
 
+/* Product guide */
+.product-guide {
+  margin-top: var(--grid-gap);
+  border-top: 1px solid var(--line);
+}
+.product-guide > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding: .375rem .75rem;
+  border-radius: var(--control-r);
+  cursor: pointer;
+  list-style: none;
+}
+.product-guide > summary::-webkit-details-marker { display: none; }
+.product-guide > summary::after {
+  content: "";
+  flex: none;
+  width: .4rem;
+  height: .4rem;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.product-guide[open] > summary::after { transform: rotate(225deg); }
+.product-guide h2 {
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.product-guide > summary:hover h2 { color: var(--brand-dark); }
+.guide-content { padding: .5rem .75rem 1rem; }
+.guide-summary { max-width: 74ch; margin-bottom: var(--grid-gap); }
+.guide-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+.guide-topics h3 {
+  margin-bottom: .375rem;
+  color: var(--ink);
+  font-size: .875rem;
+}
+.guide-content p {
+  color: var(--text);
+  font-size: .8125rem;
+  line-height: 1.65;
+}
+
 /* Footer */
 .app-footer { position: static; justify-content: center; gap: .25rem .75rem; margin: 0; padding: 1.5rem 0 .5rem; font-size: .6875rem; color: var(--muted); text-align: center; }
 .app-footer a { color: var(--text); }
@@ -1160,6 +1212,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 }
 
 @media (max-width: 680px) {
+  .guide-topics { grid-template-columns: minmax(0, 1fr); }
   .nav-row, .scan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs, .subtabs { grid-column: 1 / -1; }
   .tabs button { gap: .3rem; }

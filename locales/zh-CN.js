@@ -394,5 +394,15 @@ QR_MESSAGES["zh-CN"] = {
   "app.input_file_error": "无法处理“{name}”。请检查文件格式后重试。",
   "barcode.render_error": "无法生成条形码。请检查内容和尺寸。",
   "app.label_export_failed": "无法导出标签 PDF，请重试。",
-  "app.row_encode_error": "这行数据无法编码。"
+  "app.row_encode_error": "这行数据无法编码。",
+  "guide.title": "功能与使用说明",
+  "guide.summary": "QRForge 是免费的网页版二维码与条形码工具，可批量生成二维码、从图片扫描与检测二维码、制作条形码，并导出可打印的标签 PDF。",
+  "guide.generate_title": "如何生成单个或批量二维码？",
+  "guide.generate_answer": "可为网址、纯文本、Wi-Fi、电子名片（vCard）、电子邮件、电话或短信生成单个二维码。批量模式支持粘贴列表或导入 CSV、Excel（.xlsx）、TXT 文件，每批最多生成 500 个。",
+  "guide.scan_title": "如何扫描和检测二维码？",
+  "guide.scan_answer": "使用相机或导入图片即可扫描二维码与条形码，一张图片可读取多个二维码。检测模式根据图片估算二维码的可读性，并检查对比度、留白与破损。",
+  "guide.export_title": "可以导出哪些文件和标签？",
+  "guide.export_answer": "二维码可下载为 PNG、JPG、SVG 或 PDF，多个二维码可打包为 ZIP。条形码生成器支持 EAN-13、Code 128、Data Matrix 等格式。二维码与条形码都可排版为 A4 或 Letter 标签纸 PDF。",
+  "guide.offline_title": "能离线使用吗？会上传文件吗？",
+  "guide.offline_answer": "文件只在浏览器中处理，不会上传。使用支持 Service Worker 的浏览器，联网打开 QRForge 并等待缓存完成，即可离线使用。"
 };

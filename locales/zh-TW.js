@@ -385,8 +385,8 @@ QR_MESSAGES["zh-TW"] = {
   "colors.light_green": "淺綠",
   "colors.light_yellow": "淺黃",
   "colors.light_pink": "淺粉",
-  "ui.page_title": "QRForge — QR Code、條碼產生與掃描工具",
-  "ui.page_description": "離線產生、掃描與檢測 QR Code 和條碼，支援批次匯入與標籤列印。檔案在裝置上處理。",
+  "ui.page_title": "QRForge｜免費 QR Code 產生器、掃描與條碼工具",
+  "ui.page_description": "用 QRForge 免費產生、掃描與檢測 QR Code（二維碼），從 CSV、Excel 或 TXT 批次產生，並製作條碼與標籤 PDF。資料在瀏覽器內處理，快取完成後可離線使用。",
   "ui.language": "語言",
   "print.herwood": "鶴屋",
   "print.longder": "龍德",
@@ -394,5 +394,15 @@ QR_MESSAGES["zh-TW"] = {
   "app.input_file_error": "無法處理「{name}」。請確認檔案格式後再試。",
   "barcode.render_error": "無法產生條碼。請檢查輸入內容與尺寸。",
   "app.label_export_failed": "無法匯出標籤 PDF，請重試。",
-  "app.row_encode_error": "這筆資料無法編碼。"
+  "app.row_encode_error": "這筆資料無法編碼。",
+  "guide.title": "功能與使用說明",
+  "guide.summary": "QRForge 是免費的網頁版 QR Code（二維碼）與條碼工具，可產生、掃描與檢測 QR Code，也能製作條碼、批次產生 QR Code，並輸出可列印的標籤 PDF。",
+  "guide.generate_title": "如何產生單張或批次 QR Code？",
+  "guide.generate_answer": "單張可為網址、純文字、Wi-Fi、電子名片（vCard）、Email、電話或簡訊建立 QR Code。批次模式可貼上清單或匯入 CSV、Excel（.xlsx）及 TXT，每批最多產生 500 張。",
+  "guide.scan_title": "如何掃描與檢測 QR Code？",
+  "guide.scan_answer": "可使用相機或匯入圖片掃描 QR Code 與條碼。一張圖片可讀取多個 QR Code。檢測模式可從圖片估算 QR Code 的可讀性，並檢查對比、留白與損傷。",
+  "guide.export_title": "可輸出哪些檔案與標籤？",
+  "guide.export_answer": "QR Code 可下載為 PNG、JPG、SVG 或 PDF，多張可打包成 ZIP。條碼產生器支援 EAN-13、Code 128、Data Matrix 等格式。QR Code 與條碼都能排入 A4 或 Letter 標籤紙 PDF。",
+  "guide.offline_title": "可以離線使用嗎？檔案會上傳嗎？",
+  "guide.offline_answer": "檔案只在瀏覽器內處理，不會上傳。在支援 Service Worker 的瀏覽器首次連線開啟 QRForge，快取完成後即可離線使用。"
 };

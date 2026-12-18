@@ -394,5 +394,15 @@ QR_MESSAGES["ko"] = {
   "app.input_file_error": "‘{name}’을(를) 처리하지 못했습니다. 파일 형식을 확인하고 다시 시도하세요.",
   "barcode.render_error": "바코드를 생성하지 못했습니다. 내용과 크기를 확인하세요.",
   "app.label_export_failed": "라벨 PDF를 내보내지 못했습니다. 다시 시도하세요.",
-  "app.row_encode_error": "이 행을 코드로 변환하지 못했습니다."
+  "app.row_encode_error": "이 행을 코드로 변환하지 못했습니다.",
+  "guide.title": "기능과 사용법",
+  "guide.summary": "QRForge는 브라우저에서 사용하는 무료 QR 코드 및 바코드 도구입니다. QR 코드를 일괄 생성하고 이미지에서 코드의 스캔과 검사를 할 수 있으며, 바코드와 인쇄용 라벨 PDF도 만들 수 있습니다.",
+  "guide.generate_title": "QR 코드를 하나씩 또는 여러 개 만들려면 어떻게 하나요?",
+  "guide.generate_answer": "URL, 일반 텍스트, Wi-Fi, 연락처(vCard), 이메일, 전화번호, 문자 메시지용 QR 코드를 만들 수 있습니다. 목록을 붙여 넣거나 CSV, Excel(.xlsx), TXT를 가져오면 한 번에 최대 500개의 코드를 만들 수 있습니다.",
+  "guide.scan_title": "QR 코드는 어떻게 스캔하고 검사하나요?",
+  "guide.scan_answer": "카메라나 이미지를 사용해 QR 코드와 바코드를 읽을 수 있습니다. 이미지 한 장에서 여러 QR 코드를 읽을 수도 있습니다. 검사 모드에서는 이미지로 판독 가능성을 추정하고 대비, 여백, 손상 여부를 확인합니다.",
+  "guide.export_title": "어떤 파일과 라벨을 내보낼 수 있나요?",
+  "guide.export_answer": "QR 코드는 PNG, JPG, SVG, PDF로 저장하거나 여러 개를 ZIP으로 묶을 수 있습니다. 바코드 생성기는 EAN-13, Code 128, Data Matrix 등을 지원합니다. QR 코드와 바코드는 A4 또는 미국 Letter 규격의 라벨 PDF로도 내보낼 수 있습니다.",
+  "guide.offline_title": "오프라인으로 쓸 수 있나요? 파일이 업로드되나요?",
+  "guide.offline_answer": "파일은 브라우저 안에서만 처리됩니다. 서비스 워커를 지원하는 브라우저에서 인터넷에 연결한 상태로 QRForge를 연 뒤 캐시가 준비되면 오프라인에서도 사용할 수 있습니다."
 };

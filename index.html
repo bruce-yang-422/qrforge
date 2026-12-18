@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="ui.page_title">QRForge — 免費 QR Code（二維碼）產生器、掃描與條碼工具</title>
-  <meta name="description" data-i18n-content="ui.page_description" content="免安裝、可離線的 QR Code（二維碼）與條碼工具：免費產生、批次製作、掃描與檢測 QR Code，並可製作 EAN-13、Code 128 等條碼。檔案只在你的裝置上處理，不會上傳。" />
+  <title data-i18n="ui.page_title">QRForge｜免費 QR Code 產生器、掃描與條碼工具</title>
+  <meta name="description" data-i18n-content="ui.page_description" content="用 QRForge 免費產生、掃描與檢測 QR Code（二維碼），從 CSV、Excel 或 TXT 批次產生，並製作條碼與標籤 PDF。資料在瀏覽器內處理，快取完成後可離線使用。" />
   <link rel="canonical" href="https://qrforge.stack-base.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="application-name" content="QRForge" />
@@ -13,46 +13,112 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="QRForge" />
   <meta property="og:url" content="https://qrforge.stack-base.com/" />
-  <meta property="og:title" content="QRForge — 免費 QR Code（二維碼）產生器、掃描與條碼工具" />
-  <meta property="og:description" content="免安裝、可離線，免費產生、批次製作、掃描與檢測 QR Code，並可製作條碼。檔案只在你的裝置上處理，不會上傳。" />
-  <meta property="og:image" content="https://qrforge.stack-base.com/assets/brand/qrforge-og-1200x630.png" />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:title" content="QRForge｜免費 QR Code 產生器、掃描與條碼工具" />
+  <meta property="og:description" content="在瀏覽器內產生單張或批次 QR Code、掃描與檢測 QR Code、製作條碼與標籤 PDF。檔案只在裝置上處理。" />
+  <meta property="og:image" content="https://qrforge.stack-base.com/assets/brand/qrforge-og-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="QRForge — QR Code（二維碼）與條碼工具，支援網址、文字、WiFi、電子名片等內容" />
+  <meta property="og:image:alt" content="QRForge 的深藍色分享圖，標示產生、批次匯入、掃描與檢測功能，右側有可開啟網站的 QR Code。" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="QRForge — 免費 QR Code（二維碼）產生器、掃描與條碼工具" />
-  <meta name="twitter:description" content="免安裝、可離線，免費產生、批次製作、掃描與檢測 QR Code，並可製作條碼。檔案只在你的裝置上處理，不會上傳。" />
-  <meta name="twitter:image" content="https://qrforge.stack-base.com/assets/brand/qrforge-og-1200x630.png" />
-  <meta name="twitter:image:alt" content="QRForge — QR Code（二維碼）與條碼工具，支援網址、文字、WiFi、電子名片等內容" />
+  <meta name="twitter:title" content="QRForge｜免費 QR Code 產生器、掃描與條碼工具" />
+  <meta name="twitter:description" content="在瀏覽器內產生單張或批次 QR Code、掃描與檢測 QR Code、製作條碼與標籤 PDF。檔案只在裝置上處理。" />
+  <meta name="twitter:image" content="https://qrforge.stack-base.com/assets/brand/qrforge-og-1200x630.jpg" />
+  <meta name="twitter:image:alt" content="QRForge 的深藍色分享圖，標示產生、批次匯入、掃描與檢測功能，右側有可開啟網站的 QR Code。" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "QRForge",
-    "url": "https://qrforge.stack-base.com/",
-    "description": "免安裝、可離線的 QR Code（二維碼）與條碼工具。檔案只在你的裝置上處理，不會上傳。",
-    "image": [
-      "https://qrforge.stack-base.com/assets/brand/qrforge-promo-1x1-1254x1254.webp",
-      "https://qrforge.stack-base.com/assets/brand/qrforge-promo-4x3-1448x1086.webp",
-      "https://qrforge.stack-base.com/assets/brand/qrforge-og-1200x630.webp"
-    ],
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Requires JavaScript",
-    "inLanguage": ["zh-TW", "en"],
-    "isAccessibleForFree": true,
-    "license": "https://github.com/bruce-yang-422/qrforge/blob/main/LICENSE",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "featureList": [
-      "產生網址、文字與 WiFi 的 QR Code",
-      "從 CSV、Excel、TXT 批次產生 QR Code",
-      "掃描與檢測 QR Code",
-      "製作 EAN-13、EAN-8、UPC-A、UPC-E、ISBN、Code 128、ITF-14、GS1-128、SSCC-18 與 Data Matrix 條碼",
-      "可安裝並離線使用"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://qrforge.stack-base.com/#website",
+        "url": "https://qrforge.stack-base.com/",
+        "name": "QRForge"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://qrforge.stack-base.com/#webpage",
+        "url": "https://qrforge.stack-base.com/",
+        "name": "QRForge｜免費 QR Code 產生器、掃描與條碼工具",
+        "description": "用 QRForge 免費產生、掃描與檢測 QR Code（二維碼），從 CSV、Excel 或 TXT 批次產生，並製作條碼與標籤 PDF。資料在瀏覽器內處理，快取完成後可離線使用。",
+        "inLanguage": "zh-TW",
+        "isPartOf": {
+          "@id": "https://qrforge.stack-base.com/#website"
+        },
+        "mainEntity": {
+          "@id": "https://qrforge.stack-base.com/#app"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://qrforge.stack-base.com/#share-image"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://qrforge.stack-base.com/#app",
+        "name": "QRForge",
+        "url": "https://qrforge.stack-base.com/",
+        "description": "QRForge 是免費的網頁版 QR Code（二維碼）與條碼工具，可產生、掃描與檢測 QR Code，也能製作條碼、批次產生 QR Code，並輸出可列印的標籤 PDF。",
+        "mainEntityOfPage": {
+          "@id": "https://qrforge.stack-base.com/#webpage"
+        },
+        "image": {
+          "@id": "https://qrforge.stack-base.com/#share-image"
+        },
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "需要啟用 JavaScript 的瀏覽器。離線使用需要瀏覽器支援 Service Worker。",
+        "inLanguage": [
+          "zh-TW",
+          "en",
+          "ja",
+          "ko",
+          "zh-CN",
+          "de",
+          "fr",
+          "es",
+          "pt-BR",
+          "pt-PT"
+        ],
+        "isAccessibleForFree": true,
+        "license": "https://github.com/bruce-yang-422/qrforge/blob/main/LICENSE",
+        "sameAs": "https://github.com/bruce-yang-422/qrforge",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        },
+        "screenshot": [
+          "https://qrforge.stack-base.com/assets/brand/qrforge-promo-1x1-1254x1254.webp",
+          "https://qrforge.stack-base.com/assets/brand/qrforge-promo-4x3-1448x1086.webp"
+        ],
+        "keywords": [
+          "QR Code 產生器",
+          "二維碼掃描",
+          "批次產生 QR Code",
+          "Wi-Fi QR Code",
+          "電子名片 QR Code",
+          "條碼產生器",
+          "標籤列印"
+        ],
+        "featureList": [
+          "為網址、純文字、Wi-Fi、電子名片（vCard）、Email、電話與簡訊產生 QR Code",
+          "匯入 CSV、Excel（.xlsx）或 TXT，每批最多產生 500 張 QR Code",
+          "用相機或圖片掃描 QR Code 與條碼，從圖片檢查 QR Code 的對比、留白與損傷",
+          "QR Code 可輸出 PNG、JPG、SVG 或 PDF，QR Code 與條碼都可排入 A4 或 Letter 標籤紙 PDF",
+          "檔案在瀏覽器內處理，快取完成後可離線使用"
+        ]
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://qrforge.stack-base.com/#share-image",
+        "contentUrl": "https://qrforge.stack-base.com/assets/brand/qrforge-og-1200x630.jpg",
+        "encodingFormat": "image/jpeg",
+        "width": 1200,
+        "height": 630,
+        "caption": "QRForge 的深藍色分享圖，標示產生、批次匯入、掃描與檢測功能，右側有可開啟網站的 QR Code。"
+      }
     ]
   }
   </script>
@@ -67,7 +133,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=45" />
+  <link rel="stylesheet" href="css/style.css?v=48" />
 
   <!-- Local libraries keep all features available offline. -->
   <script src="libs/qrcode.min.js"></script>
@@ -95,7 +161,7 @@
       <img src="assets/icons/icon-192.png" alt="" width="44" height="44" />
       <div>
         <h1>QRForge</h1>
-        <p data-i18n="ui.qr_code_and_barcode_tools"></p>
+        <p data-i18n="ui.qr_code_and_barcode_tools">QR Code 與條碼工具</p>
       </div>
     </div>
     <div class="header-actions">
@@ -673,6 +739,33 @@
     </div>
   </section>
 
+  <details class="product-guide" id="guide">
+    <summary>
+      <h2 id="guide-title" data-i18n="guide.title">功能與使用說明</h2>
+    </summary>
+    <div class="guide-content">
+      <p class="guide-summary" data-i18n="guide.summary">QRForge 是免費的網頁版 QR Code（二維碼）與條碼工具，可產生、掃描與檢測 QR Code，也能製作條碼、批次產生 QR Code，並輸出可列印的標籤 PDF。</p>
+      <div class="guide-topics">
+        <section aria-labelledby="guide-generate">
+          <h3 id="guide-generate" data-i18n="guide.generate_title">如何產生單張或批次 QR Code？</h3>
+          <p data-i18n="guide.generate_answer">單張可為網址、純文字、Wi-Fi、電子名片（vCard）、Email、電話或簡訊建立 QR Code。批次模式可貼上清單或匯入 CSV、Excel（.xlsx）及 TXT，每批最多產生 500 張。</p>
+        </section>
+        <section aria-labelledby="guide-scan">
+          <h3 id="guide-scan" data-i18n="guide.scan_title">如何掃描與檢測 QR Code？</h3>
+          <p data-i18n="guide.scan_answer">可使用相機或匯入圖片掃描 QR Code 與條碼。一張圖片可讀取多個 QR Code。檢測模式可從圖片估算 QR Code 的可讀性，並檢查對比、留白與損傷。</p>
+        </section>
+        <section aria-labelledby="guide-export">
+          <h3 id="guide-export" data-i18n="guide.export_title">可輸出哪些檔案與標籤？</h3>
+          <p data-i18n="guide.export_answer">QR Code 可下載為 PNG、JPG、SVG 或 PDF，多張可打包成 ZIP。條碼產生器支援 EAN-13、Code 128、Data Matrix 等格式。QR Code 與條碼都能排入 A4 或 Letter 標籤紙 PDF。</p>
+        </section>
+        <section aria-labelledby="guide-offline">
+          <h3 id="guide-offline" data-i18n="guide.offline_title">可以離線使用嗎？檔案會上傳嗎？</h3>
+          <p data-i18n="guide.offline_answer">檔案只在瀏覽器內處理，不會上傳。在支援 Service Worker 的瀏覽器首次連線開啟 QRForge，快取完成後即可離線使用。</p>
+        </section>
+      </div>
+    </div>
+  </details>
+
   </main>
 
   <!-- Full-screen camera, so nothing has to be scrolled into view. -->
@@ -703,31 +796,31 @@
 </div><!-- /.page-wrap -->
 
 <!-- App logic -->
-<script src="js/i18n.js?v=45"></script>
-<script src="locales/zh-TW.js?v=45"></script>
-<script src="locales/en.js?v=45"></script>
-<script src="locales/ja.js?v=45"></script>
-<script src="locales/ko.js?v=45"></script>
-<script src="locales/zh-CN.js?v=45"></script>
-<script src="locales/de.js?v=45"></script>
-<script src="locales/fr.js?v=45"></script>
-<script src="locales/es.js?v=45"></script>
-<script src="locales/pt-BR.js?v=45"></script>
-<script src="locales/pt-PT.js?v=45"></script>
+<script src="js/i18n.js?v=48"></script>
+<script src="locales/zh-TW.js?v=48"></script>
+<script src="locales/en.js?v=48"></script>
+<script src="locales/ja.js?v=48"></script>
+<script src="locales/ko.js?v=48"></script>
+<script src="locales/zh-CN.js?v=48"></script>
+<script src="locales/de.js?v=48"></script>
+<script src="locales/fr.js?v=48"></script>
+<script src="locales/es.js?v=48"></script>
+<script src="locales/pt-BR.js?v=48"></script>
+<script src="locales/pt-PT.js?v=48"></script>
 <script>QRI18n.start();</script>
-<script src="js/print.js?v=45"></script>
-<script src="js/share.js?v=45"></script>
-<script src="js/tabs.js?v=45"></script>
-<script src="js/qr-extras.js?v=45"></script>
-<script src="js/app.js?v=45"></script>
-<script src="js/qr-analyze.js?v=45"></script>
-<script src="js/qr-multi.js?v=45"></script>
-<script src="js/scanner.js?v=45"></script>
-<script src="js/barcode-rules.js?v=45"></script>
-<script src="js/barcode.js?v=45"></script>
-<script src="js/dock.js?v=45"></script>
+<script src="js/print.js?v=48"></script>
+<script src="js/share.js?v=48"></script>
+<script src="js/tabs.js?v=48"></script>
+<script src="js/qr-extras.js?v=48"></script>
+<script src="js/app.js?v=48"></script>
+<script src="js/qr-analyze.js?v=48"></script>
+<script src="js/qr-multi.js?v=48"></script>
+<script src="js/scanner.js?v=48"></script>
+<script src="js/barcode-rules.js?v=48"></script>
+<script src="js/barcode.js?v=48"></script>
+<script src="js/dock.js?v=48"></script>
 <script>QRTabs.start();</script>
-<script src="js/share-target.js?v=45"></script>
-<script src="js/pwa.js?v=45"></script>
+<script src="js/share-target.js?v=48"></script>
+<script src="js/pwa.js?v=48"></script>
 </body>
 </html>

@@ -394,5 +394,15 @@ QR_MESSAGES["fr"] = {
   "app.input_file_error": "Impossible de traiter « {name} ». Vérifiez le format et réessayez.",
   "barcode.render_error": "Impossible de créer le code-barres. Vérifiez le contenu et les dimensions.",
   "app.label_export_failed": "Impossible d’exporter le PDF d’étiquettes. Réessayez.",
-  "app.row_encode_error": "Cette ligne n’a pas pu être encodée."
+  "app.row_encode_error": "Cette ligne n’a pas pu être encodée.",
+  "guide.title": "Fonctions et mode d’emploi",
+  "guide.summary": "QRForge est un outil gratuit dans le navigateur pour les codes QR et les codes-barres. Il crée des codes QR par lot, lit et vérifie des codes à partir d’images, génère des codes-barres et exporte des planches d’étiquettes en PDF.",
+  "guide.generate_title": "Comment créer un code QR ou un lot ?",
+  "guide.generate_answer": "Créez un code QR pour une URL, du texte, un réseau Wi-Fi, un contact vCard, un e-mail, un numéro de téléphone ou un SMS. Pour un lot, collez une liste ou importez un fichier CSV, Excel (.xlsx) ou TXT. Chaque lot peut contenir jusqu’à 500 codes.",
+  "guide.scan_title": "Comment scanner et vérifier un code QR ?",
+  "guide.scan_answer": "Utilisez la caméra ou importez une image pour lire des codes QR et des codes-barres. Une image peut contenir plusieurs codes QR. Le mode de vérification estime la lisibilité du code QR à partir de l’image et examine le contraste, les marges et les dommages.",
+  "guide.export_title": "Quels fichiers et étiquettes puis-je exporter ?",
+  "guide.export_answer": "Téléchargez les codes QR en PNG, JPG, SVG ou PDF, ou regroupez-les dans une archive ZIP. Le générateur de codes-barres prend notamment en charge EAN-13, Code 128 et Data Matrix. Disposez vos codes QR et codes-barres sur des planches A4 ou Lettre US et exportez-les en PDF.",
+  "guide.offline_title": "Puis-je utiliser QRForge hors ligne ? Les fichiers sont-ils envoyés ?",
+  "guide.offline_answer": "Les fichiers restent sur votre appareil. Ouvrez QRForge une première fois en ligne dans un navigateur compatible avec les service workers. L’outil fonctionne hors ligne une fois la mise en cache terminée."
 };

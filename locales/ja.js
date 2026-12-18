@@ -394,5 +394,15 @@ QR_MESSAGES["ja"] = {
   "app.input_file_error": "「{name}」を処理できませんでした。形式を確認してやり直してください。",
   "barcode.render_error": "バーコードを作成できませんでした。内容と寸法を確認してください。",
   "app.label_export_failed": "ラベルのPDFを出力できませんでした。もう一度お試しください。",
-  "app.row_encode_error": "この行をコードに変換できませんでした。"
+  "app.row_encode_error": "この行をコードに変換できませんでした。",
+  "guide.title": "機能と使い方",
+  "guide.summary": "QRForgeは、ブラウザーで使える無料のQRコード・バーコードツールです。QRコードの一括作成、画像の読み取りと診断、バーコードの作成、印刷用ラベルPDFの出力ができます。",
+  "guide.generate_title": "QRコードを1件ずつ、または一括で作るには？",
+  "guide.generate_answer": "URL、テキスト、Wi-Fi、連絡先（vCard）、メール、電話番号、SMSからQRコードを作成できます。一括作成ではリストを貼り付けるか、CSV、Excel（.xlsx）、TXTを読み込むと、一度に最大500件を作成できます。",
+  "guide.scan_title": "QRコードを読み取ったり診断したりするには？",
+  "guide.scan_answer": "カメラや画像からQRコードとバーコードを読み取れます。1枚の画像に複数のQRコードがあっても読み取れます。診断モードでは、画像から読み取りやすさを推定し、コントラストや余白、損傷を調べます。",
+  "guide.export_title": "どの形式で保存・印刷できますか？",
+  "guide.export_answer": "QRコードはPNG、JPG、SVG、PDFで保存できます。複数のコードはZIPにまとめられます。バーコードはEAN-13、Code 128、Data Matrixなどに対応しています。QRコードやバーコードをA4または米国レターのラベル用紙に並べてPDFで出力できます。",
+  "guide.offline_title": "オフラインで使えますか？ファイルは送信されますか？",
+  "guide.offline_answer": "ファイルはブラウザー内で処理され、外部には送信されません。Service Workerに対応するブラウザーで一度オンラインで開き、キャッシュが完了するとオフラインで使えます。"
 };

@@ -394,5 +394,15 @@ QR_MESSAGES["pt-PT"] = {
   "app.input_file_error": "Não foi possível processar «{name}». Verifique o formato e tente novamente.",
   "barcode.render_error": "Não foi possível criar o código de barras. Verifique o conteúdo e as dimensões.",
   "app.label_export_failed": "Não foi possível exportar o PDF de etiquetas. Tente novamente.",
-  "app.row_encode_error": "Não foi possível codificar esta linha."
+  "app.row_encode_error": "Não foi possível codificar esta linha.",
+  "guide.title": "Funcionalidades e utilização",
+  "guide.summary": "O QRForge é uma ferramenta gratuita para códigos QR e de barras no navegador. Cria códigos QR em lote, lê e verifica códigos em imagens, gera códigos de barras e exporta etiquetas em PDF para impressão.",
+  "guide.generate_title": "Como criar um código QR ou um lote?",
+  "guide.generate_answer": "Crie um código QR para um URL, texto, Wi-Fi, um contacto vCard, um e-mail, um número de telefone ou um SMS. Para criar um lote, cole uma lista ou importe um ficheiro CSV, Excel (.xlsx) ou TXT. Cada lote pode ter até 500 códigos.",
+  "guide.scan_title": "Como ler e verificar um código QR?",
+  "guide.scan_answer": "Use a câmara ou importe uma imagem para ler códigos QR e de barras. Uma imagem pode conter vários códigos QR. O modo de verificação estima a legibilidade do código QR a partir da imagem e analisa o contraste, as margens e os danos.",
+  "guide.export_title": "Que ficheiros e etiquetas posso exportar?",
+  "guide.export_answer": "Descarregue códigos QR em PNG, JPG, SVG ou PDF, ou reúna vários num ficheiro ZIP. O gerador de códigos de barras aceita EAN-13, Code 128, Data Matrix e outros formatos. Pode organizar códigos QR ou de barras em folhas de etiquetas A4 ou Carta e exportá-las em PDF.",
+  "guide.offline_title": "Posso usar o QRForge offline? Os ficheiros são enviados?",
+  "guide.offline_answer": "Os ficheiros são processados no navegador. Abra o QRForge uma vez com ligação à Internet num navegador com suporte para service workers. Pode usar a ferramenta offline quando a cache estiver pronta."
 };
